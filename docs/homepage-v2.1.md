@@ -1,0 +1,2 @@
+# Homepage v2.1
+Typography: lining numerals for brand and headings, tabular Inter numerals for module indices. Soft tapered grain motifs and aligned module headings. The approved hero illustration is loaded from frontend/public/brand/ct5k-hero.webp. The illustration is supplied separately as a transparent WebP crop; place it at that path, then commit it. Until that file exists the previous CSS art is shown as a fallback. Layout, routes, palette and five font roles remain unchanged. Browser and build verification pending.
