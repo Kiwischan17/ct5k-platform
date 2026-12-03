@@ -81,4 +81,5 @@ export const csaLabels:Record<string,string>={
 export const csaCodes=Object.keys(csaLabels).sort();
 export const csaAncestors=(code:string)=>[1,3,5].filter(n=>n<=code.length).map(n=>code.slice(0,n)).filter(c=>c in csaLabels);
 export const csaPath=(code:string)=>csaAncestors(code).map(c=>csaLabels[c]);
-export const csaChildren=(parent:string)=>csaCodes.filter(c=>c.length===(parent.length===0?1:parent.length===1?3:5)&&c.startsWith(parent));
+// Leaf codes have no children. Never return the parent itself.
+export const csaChildren=(parent:string):string[]=>{const length=parent.length===0?1:parent.length===1?3:parent.length===3?5:0;return length?csaCodes.filter(c=>c.length===length&&c.startsWith(parent)):[]};
