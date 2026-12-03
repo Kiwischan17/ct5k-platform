@@ -3,11 +3,11 @@ import {csaLabels,csaPath,csaAncestors} from './csa';
 export type Cell=string|number|boolean|null;
 export type Observation=Record<string,Cell>;
 export type Column={key:string;label:string;role:'dimension'|'time'|'value'|'unit'|'status'|'source';filter?:boolean};
-export type Metadata={id:string;title:string;description:string;csaCodes:string[];topicPath:string[];indicators:string[];geography:string[];frequency:string;years:number[];source:string;sourceFile:string;sheet:string;unit?:string;updated?:string;sourceUrl?:string;notes:string[];columns:Column[];rowCount:number};
+export type Metadata={id:string;title:string;description:string;csaCodes:string[];csaVersion?:string;topicPath:string[];indicators:string[];geography:string[];frequency:string;years:number[];source:string;sourceFile:string;sheet:string;unit?:string;updated?:string;sourceUrl?:string;notes:string[];columns:Column[];rowCount:number};
 export interface DatasetProvider {list():Promise<Metadata[]>;read(id:string):Promise<Observation[]>}
 const metas=import.meta.glob<Metadata>('./registry/*/metadata.json',{eager:true,import:'default'});
 const tables=import.meta.glob<Observation[]>('./registry/*/rows.json',{import:'default'});
-const byId=new Map(Object.values(metas).map(m=>{const codes=(m.csaCodes??[]).filter(c=>c in csaLabels);return [m.id,{...m,csaCodes:codes,topicPath:codes.length?csaPath(codes[0]):['Chưa phân loại']}] as const}));
+const byId=new Map(Object.values(metas).map(m=>{const codes=(m.csaCodes??[]).filter(c=>Object.hasOwn(csaLabels,c));return [m.id,{...m,csaCodes:codes,topicPath:codes.length?csaPath(codes[0]):['Chưa phân loại']}] as const}));
 export function datasetTopics(m:Metadata){return m.csaCodes.length?[...new Set(m.csaCodes.flatMap(csaAncestors))]:['unclassified']}
 export const provider:DatasetProvider={
  async list(){return [...byId.values()]},
