@@ -1,2 +1,3 @@
-# Homepage v2.1
-Typography: lining numerals for brand and headings, tabular Inter numerals for module indices. Soft tapered grain motifs and aligned module headings. The approved hero illustration is loaded from frontend/public/brand/ct5k-hero.webp. The illustration is supplied separately as a transparent WebP crop; place it at that path, then commit it. Until that file exists the previous CSS art is shown as a fallback. Layout, routes, palette and five font roles remain unchanged. Browser and build verification pending.
+# Homepage v2.1.1
+The CSS is loaded after shared styles. Brand name uses Raleway lining numerals; the original supplied Raleway font includes GSUB lnum for five.lf. The hero grain motif reserves inline space and discovery headings have aligned numbers. At tablet widths the module row wraps.
+The approved cropped WebP must exist at frontend/public/brand/ct5k-hero.webp; the GitHub branch does not yet contain this binary. Add the supplied image and commit it before deployment. The CSS illustration remains a fallback only. Browser/build verification pending. No change to approved content, font roles or colors.

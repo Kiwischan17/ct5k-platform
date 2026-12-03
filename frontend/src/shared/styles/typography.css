@@ -30,3 +30,6 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); }
 .type-kpi-sm { font-family: var(--font-data); font-size: 1.25rem; font-weight: 600; line-height: 1.4; font-variant-numeric: tabular-nums; }
 .type-table-data { font-family: var(--font-data); font-size: 0.875rem; font-weight: 400; line-height: 1.4285714285714286; font-variant-numeric: tabular-nums; }
 .type-chart-label { font-family: var(--font-data); font-size: 0.75rem; font-weight: 400; line-height: 1.3333333333333333; font-variant-numeric: tabular-nums; }
+
+/* Lining numerals: keep digits aligned with cap height in Raleway headings. */
+h1,h2,h3,h4,h5,h6,.brand-name,.type-heading-1,.type-heading-2,.type-heading-3,.type-heading-4,.type-heading-5,.type-heading-6 {font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;}
