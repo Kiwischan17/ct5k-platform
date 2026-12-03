@@ -1,0 +1,2 @@
+# Homepage v2
+Approved composition: white hero, brand illustration with five capabilities, two working CTA links, three manually selectable intro slides, five open columns and responsive layout. CSS/SVG illustration with existing logo asset, not a raster screenshot of the page. Existing five font roles and palette retained. Header search and navigation retained. Notification/account controls are not added until their services exist. Original full-resolution logo replacement and visual browser verification pending. No M1–M5 backend changes.
