@@ -1,8 +1,19 @@
 @import './colors.css';
-.ct5k-icon { display:inline-block; flex-shrink:0; vertical-align:middle; fill:currentColor; color:inherit; }
-.ct5k-icon--active { color:var(--color-ocean); }
-.ct5k-icon-control { color:var(--color-navy); }
-.ct5k-icon-control:not(:disabled):hover { color:var(--color-ocean); background:var(--color-hover-bg); }
-.ct5k-icon-control[aria-current="page"], .ct5k-icon-control[aria-pressed="true"] { color:var(--color-ocean); background:var(--color-active-bg); }
-.ct5k-icon-control:disabled { color:var(--color-disabled-icon); background:var(--color-disabled-bg); }
-.ct5k-icon-control:focus-visible { outline:2px solid var(--color-ocean); outline-offset:2px; }
+.material-symbols-rounded.ct5k-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  color: inherit;
+  font-size: var(--ct5k-icon-size, 24px);
+  line-height: 1;
+  font-weight: 400;
+  font-variation-settings: 'FILL' var(--ct5k-icon-fill, 0), 'wght' 400, 'GRAD' 0, 'opsz' var(--ct5k-icon-opsz, 24);
+  user-select: none;
+}
+.material-symbols-rounded.ct5k-icon--active { color: var(--color-ocean); }
+.ct5k-icon-control { color: var(--color-navy); }
+.ct5k-icon-control:not(:disabled):hover { color: var(--color-ocean); background: var(--color-hover-bg); }
+.ct5k-icon-control[aria-current="page"], .ct5k-icon-control[aria-pressed="true"] { color: var(--color-ocean); background: var(--color-active-bg); }
+.ct5k-icon-control:disabled { color: var(--color-disabled-icon); background: var(--color-disabled-bg); }
+.ct5k-icon-control:disabled .ct5k-icon { color: inherit; }
+.ct5k-icon-control:focus-visible { outline: 2px solid var(--color-ocean); outline-offset: 2px; }

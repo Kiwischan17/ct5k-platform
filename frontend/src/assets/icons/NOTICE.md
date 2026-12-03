@@ -1,1 +1,1 @@
-Material Symbols Rounded by Google, Apache-2.0. Source: https://github.com/google/material-design-icons/tree/master/symbols/web . Selected 24px SVG path geometry is embedded in iconRegistry.ts; CT5K controls rendering size and color.
+Material Symbols by Google, Apache License 2.0. Source: https://github.com/google/material-design-icons . CT5K now obtains Rounded WOFF2 via the community-maintained npm package material-symbols (https://github.com/marella/material-symbols). No standalone static SVG assets are used by the shared component.
