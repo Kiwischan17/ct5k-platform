@@ -1,0 +1,8 @@
+@import './colors.css';
+.ct5k-icon { display:inline-block; flex-shrink:0; vertical-align:middle; fill:currentColor; color:inherit; }
+.ct5k-icon--active { color:var(--color-ocean); }
+.ct5k-icon-control { color:var(--color-navy); }
+.ct5k-icon-control:not(:disabled):hover { color:var(--color-ocean); background:var(--color-hover-bg); }
+.ct5k-icon-control[aria-current="page"], .ct5k-icon-control[aria-pressed="true"] { color:var(--color-ocean); background:var(--color-active-bg); }
+.ct5k-icon-control:disabled { color:var(--color-disabled-icon); background:var(--color-disabled-bg); }
+.ct5k-icon-control:focus-visible { outline:2px solid var(--color-ocean); outline-offset:2px; }

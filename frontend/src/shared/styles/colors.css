@@ -1,0 +1,11 @@
+:root {
+  --color-navy: #1B365D;
+  --color-ocean: #005A9C;
+  --color-sky: #60C1E5;
+  --color-cyan: #A0E0EF;
+  --color-white: #FFFFFF;
+  --color-active-bg: #E7F0FA;
+  --color-hover-bg: #F0F8FC;
+  --color-disabled-bg: #F3F4F6;
+  --color-disabled-icon: #A1A1AA;
+}
