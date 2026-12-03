@@ -2,7 +2,7 @@
 /* Shared footer */
 .site-footer {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(8rem, .63fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
   gap: 1.5rem clamp(2rem, 5vw, 5rem);
   max-width: 72rem;
@@ -58,11 +58,8 @@
   display: grid;
   align-items: start;
   justify-items: start;
-  gap: .25rem 1.5rem;
-}
-
-nav.footer-group {
-  grid-template-columns: repeat(2, max-content);
+  gap: .25rem clamp(1rem, 3vw, 3rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .footer-group h2 {
@@ -88,16 +85,6 @@ nav.footer-group {
   text-underline-offset: .2em;
 }
 
-.footer-about p {
-  margin: .25rem 0 0;
-  font: 400 .8125rem/1.6 var(--font-body);
-}
-
-.footer-about strong {
-  font-weight: 600;
-  color: var(--ink);
-}
-
 .footer-bottom {
   grid-column: 1 / -1;
   display: flex;
@@ -109,7 +96,11 @@ nav.footer-group {
   border-top: 1px solid var(--line);
 }
 
-.footer-bottom small {
+.footer-credit {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .125rem .4rem;
   font: 400 .8125rem/1.5 var(--font-body);
 }
 
@@ -118,36 +109,24 @@ nav.footer-group {
   color: var(--color-ocean);
 }
 
-@media (max-width: 62rem) {
+@media (max-width: 60rem) {
   .app-shell .site-footer {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  }
-  .app-shell .footer-intro {
-    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 44rem) {
   .site-footer {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
   }
-  .footer-intro {
-    grid-column: 1 / -1;
-  }
-}
 
-@media (max-width: 36rem) {
-  .site-footer,
-  .app-shell .site-footer {
+  .footer-group {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 1rem;
   }
-  nav.footer-group {
-    grid-template-columns: 1fr;
-  }
+
   .footer-group a,
   .footer-bottom a {
-    min-height: 2rem;
+    min-height: 2.25rem;
   }
 }
