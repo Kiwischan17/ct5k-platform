@@ -1,0 +1,9 @@
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import {BrowserRouter} from 'react-router-dom';
+import App from './app/App';
+import './shared/styles/colors.css';
+import './shared/styles/typography.css';
+import './shared/styles/base.css';
+import 'material-symbols/rounded.css';
+createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter><App/></BrowserRouter></React.StrictMode>);
