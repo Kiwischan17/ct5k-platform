@@ -7,5 +7,6 @@ import './shared/styles/typography.css';
 import './shared/styles/base.css';
 import './features/home/home.css';
 import './features/datasets/datasets.css';
+import './features/analytics/analytics.css';
 import 'material-symbols/rounded.css';
 createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter><App/></BrowserRouter></React.StrictMode>);

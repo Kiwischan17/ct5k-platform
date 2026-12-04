@@ -1,0 +1,2 @@
+const API=(import.meta.env.VITE_API_URL||'http://127.0.0.1:8000').replace(/\/$/,'');
+export async function request<T>(path:string,body:unknown):Promise<T>{let r:Response;try{r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(30000)})}catch{throw Error('Không kết nối được API Python. Khởi chạy backend hoặc kiểm tra VITE_API_URL.')}const data=await r.json();if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:'API không xử lý được yêu cầu.');return data as T}
