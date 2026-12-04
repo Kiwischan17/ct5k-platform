@@ -1,6 +1,7 @@
 import {normalize,type Metadata} from '../datasets/dataSource';
 import {type Source} from './sources';
 import {type Answer} from './analyze';
+import type {ProcessingMode} from './processingMode';
 import {requestedYears,factualRequest,methodRequest} from './discovery';
 export type AIProvider={id:string;name:string;model:string};
 export type Artifact={title:string;sections:{title:string;body:string}[];sources:string[];gaps:string[];next:string[]};
@@ -26,7 +27,7 @@ export function makeContext(q:string,sources:Source[],catalog:Metadata[],scope:s
  if(scope==='both')out.push({id:'outside-suggestions',label:'Nguồn ngoài đề xuất, chưa truy xuất',text:'Có thể đề xuất Cơ quan Thống kê quốc gia, Bộ Công Thương, World Bank và nguồn phù hợp. Không có tra cứu web trực tiếp.'});
  let bytes=0;return out.filter(x=>{const n=new TextEncoder().encode(JSON.stringify(x)).length;if(bytes+n>30000)return false;bytes+=n;return true});
 }
-export async function requestAI(intent:Intent,question:string,context:Context[],allowed:string[],history='',draft=''):Promise<ResponseAI>{
- const res=await fetch('/api/m4',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(47000),body:JSON.stringify({intent,question,context:context.map(({id,text})=>({id,text})),allowed,consent:true,history:history.slice(-4500),draft:draft.slice(0,8000)})});
+export async function requestAI(intent:Intent,question:string,context:Context[],allowed:string[],history='',draft='',mode:ProcessingMode='auto'):Promise<ResponseAI>{
+ const res=await fetch('/api/m4',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(47000),body:JSON.stringify({intent,mode,question,context:context.map(({id,text})=>({id,text})),allowed,consent:true,history:history.slice(-4500),draft:draft.slice(0,8000)})});
  const data=await res.json();if(!res.ok||!data.artifact)throw Error(data.error||'Dịch vụ AI chưa phản hồi.');return data as ResponseAI;
 }
