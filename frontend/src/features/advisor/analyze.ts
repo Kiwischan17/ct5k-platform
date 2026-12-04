@@ -16,6 +16,8 @@ export type Answer = {
   chart?: 'line' | 'bar';
   context?: {group: string; metric: string};
   ai?: string;
+  seriesProfile?: import('./verifiedResponse').SeriesProfile;
+  alignment?: import('./verifiedResponse').Alignment;
   sectorProfile?: {years:number[];unit:string;records:{name:string;values:number[];cagr:number|null;mean:number|null;sd:number|null;rates:number[];refs:string[]}[]};
 };
 type Preferences = {
