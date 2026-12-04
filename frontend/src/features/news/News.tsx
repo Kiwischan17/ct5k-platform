@@ -1,7 +1,7 @@
 import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
 import {Link, NavLink, useLocation, useSearchParams} from 'react-router-dom';
 import {Glyph} from '../../shared/components/ui';
-import {industries, sources, topics, type Topic} from './catalog.mjs';
+import {industries, sources, topics, type SourceId, type Topic} from './catalog.mjs';
 import {
   downloadContext, filterArticles, formatDate, getFilters, mergeArticles, readArticles, readState,
   relatedDataset, timeline, topicCounts, withinRange, writeState,
@@ -21,14 +21,15 @@ const checkedDate = new Intl.DateTimeFormat('vi-VN', {
   timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'short', timeStyle: 'short',
 });
 const pageSize = 9;
+const feedSources = Object.values(sources).filter(source => source.feed).length;
 
 function urlFor(filters: Record<string, string>) {
   return '/news?' + new URLSearchParams(filters).toString();
 }
 
-type Feed = {items: Article[]; checkedAt: string | null; status: 'loading' | 'live' | 'archive'};
+type Feed = {items: Article[]; checkedAt: string | null; liveSources: SourceId[]; status: 'loading' | 'live' | 'archive'};
 function useFeed() {
-  const [feed, setFeed] = useState<Feed>({items: mergeArticles([]), checkedAt: null, status: 'loading'});
+  const [feed, setFeed] = useState<Feed>({items: mergeArticles([]), checkedAt: null, liveSources: [], status: 'loading'});
   const running = useRef<AbortController | null>(null);
 
   async function refresh() {
@@ -37,13 +38,14 @@ function useFeed() {
     running.current = controller;
     setFeed(value => ({...value, status: 'loading'}));
     try {
-      const response = await fetch('/api/news', {signal: AbortSignal.any([controller.signal, AbortSignal.timeout(8500)])});
+      const response = await fetch('/api/news', {signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10000)])});
       if (!response.ok) throw Error('Feed unavailable');
       const body = await response.json();
       const live = readArticles(body.articles);
       if (!live.length) throw Error('Feed empty');
       const checkedAt = typeof body.checkedAt === 'string' && Number.isFinite(Date.parse(body.checkedAt)) ? body.checkedAt : new Date().toISOString();
-      if (!controller.signal.aborted) setFeed({items: mergeArticles(live), checkedAt, status: 'live'});
+      const liveSources = [...new Set(live.map(article => article.source))];
+      if (!controller.signal.aborted) setFeed({items: mergeArticles(live), checkedAt, liveSources, status: 'live'});
     } catch {
       if (!controller.signal.aborted) setFeed(value => ({...value, status: 'archive'}));
     }
@@ -61,29 +63,50 @@ function Blank({icon, title, children}: {icon: string; title: string; children: 
   </section>;
 }
 
+function SourceMark({id}: {id: SourceId}) {
+  return <span className="mk-source-mark" data-source={id} aria-hidden="true">{sources[id].mark}</span>;
+}
+
+function ArticlePhoto({article, variant = 'card'}: {article: Article; variant?: 'card' | 'hero' | 'rail'}) {
+  const [broken, setBroken] = useState<string[]>([]);
+  const compact = variant === 'rail';
+  const candidates = compact ? [article.thumbnail, article.image] : [article.image, article.thumbnail];
+  const image = candidates.find(url => url && !broken.includes(url));
+  return <figure className={`mk-photo mk-photo-${variant}`} data-topic={article.topics[0]}>
+    {image ? <img src={image} alt="" decoding="async" loading={variant === 'hero' ? 'eager' : 'lazy'}
+      fetchPriority={variant === 'hero' ? 'high' : undefined} referrerPolicy="no-referrer"
+      onError={() => setBroken(urls => [...urls, image])}/>
+      : <span className="mk-photo-placeholder" aria-hidden="true"><Glyph name={topics[article.topics[0]].icon}/></span>}
+    {image && !compact && <figcaption>Ảnh: {sources[article.source].short}</figcaption>}
+  </figure>;
+}
+
 function ArticleTile({article, saved, onSave, onOpen, lead = false}: {
   article: Article; saved: boolean; onSave: (article: Article) => void; onOpen: (article: Article) => void; lead?: boolean;
 }) {
   const dataset = relatedDataset(article);
   return <article className={`mk-article ${lead ? 'mk-lead' : ''}`}>
-    <div className="mk-article-head">
-      <span className="mk-icon"><Glyph name={topics[article.topics[0]].icon}/></span>
-      <div><strong>{sources[article.source].short}</strong><time dateTime={article.published}>{formatDate(article.published)}</time></div>
-      <button type="button" className="mk-save" aria-pressed={saved}
-        aria-label={saved ? 'Bỏ lưu tin' : 'Lưu tin'} title={saved ? 'Bỏ lưu tin' : 'Lưu tin'}
-        onClick={() => onSave(article)}><Glyph name={saved ? 'bookmark_added' : 'bookmark_border'}/></button>
-    </div>
-    <h3><a href={article.url} target="_blank" rel="noreferrer" onClick={() => onOpen(article)}>{article.title}</a></h3>
-    {article.summary && <p>{article.summary}</p>}
-    <div className="mk-tags">
-      {article.topics.slice(0, 3).map(topic => <Link key={topic} to={urlFor({topic})}>{topics[topic].label}</Link>)}
-    </div>
-    <div className="mk-article-actions">
-      <a href={article.url} target="_blank" rel="noreferrer" onClick={() => onOpen(article)}
-        aria-label={`Đọc bài gốc · ${article.title}`}>Đọc bài gốc <Glyph name="open_in_new"/></a>
-      {dataset && <Link to={`/datasets/${dataset}`} title="Mở bộ V05.01 trong Kho dữ liệu">Dữ liệu liên quan</Link>}
-      <button type="button" className="mk-inline" onClick={() => downloadContext(article)}
-        aria-label={`Tải ngữ cảnh cho M4 · ${article.title}`}>Tải ngữ cảnh cho M4</button>
+    <ArticlePhoto article={article} variant={lead ? 'hero' : 'card'}/>
+    <div className="mk-article-copy">
+      <div className="mk-article-head">
+        <SourceMark id={article.source}/>
+        <div><strong>{sources[article.source].short}</strong><time dateTime={article.published}>{formatDate(article.published)}</time></div>
+        <button type="button" className="mk-save" aria-pressed={saved}
+          aria-label={saved ? 'Bỏ lưu tin' : 'Lưu tin'} title={saved ? 'Bỏ lưu tin' : 'Lưu tin'}
+          onClick={() => onSave(article)}><Glyph name={saved ? 'bookmark_added' : 'bookmark_border'}/></button>
+      </div>
+      <h3><a href={article.url} target="_blank" rel="noreferrer" onClick={() => onOpen(article)}>{article.title}</a></h3>
+      {article.summary && <p>{article.summary}</p>}
+      <div className="mk-tags">
+        {article.topics.slice(0, 3).map(topic => <Link key={topic} to={urlFor({topic})}>{topics[topic].label}</Link>)}
+      </div>
+      <div className="mk-article-actions">
+        <a href={article.url} target="_blank" rel="noreferrer" onClick={() => onOpen(article)}
+          aria-label={`Đọc bài gốc · ${article.title}`}>Đọc bài gốc <Glyph name="open_in_new"/></a>
+        {dataset && <Link to={`/datasets/${dataset}`} title="Mở bộ V05.01 trong Kho dữ liệu">Dữ liệu liên quan</Link>}
+        <button type="button" className="mk-inline" onClick={() => downloadContext(article)}
+          aria-label={`Tải ngữ cảnh cho M4 · ${article.title}`}>Tải ngữ cảnh cho M4</button>
+      </div>
     </div>
   </article>;
 }
@@ -91,13 +114,20 @@ function ArticleTile({article, saved, onSave, onOpen, lead = false}: {
 function SearchFilters({filters, setFilter, clear}: {
   filters: Filters; setFilter: (name: string, value: string) => void; clear: () => void;
 }) {
+  const [expanded, setExpanded] = useState(false);
+  const active = [filters.topic, filters.industry, filters.source, filters.range].filter(Boolean).length;
   return <section className="mk-filters" aria-label="Tìm kiếm và lọc bản tin">
-    <label className="mk-search">
-      <Glyph name="search"/>
-      <input type="search" aria-label="Tìm tin thị trường" value={filters.query} maxLength={130}
-        onChange={event => setFilter('q', event.target.value)} placeholder="Tìm tin, nguồn hoặc ngành"/>
-    </label>
-    <div className="mk-selects">
+    <div className="mk-filter-top">
+      <label className="mk-search">
+        <Glyph name="search"/>
+        <input type="search" aria-label="Tìm tin thị trường" value={filters.query} maxLength={130}
+          onChange={event => setFilter('q', event.target.value)} placeholder="Tìm bài viết"/>
+      </label>
+      <button type="button" className="mk-button mk-filter-toggle" aria-expanded={expanded} aria-controls="mk-filter-fields"
+        onClick={() => setExpanded(value => !value)}><Glyph name="tune"/> Bộ lọc{active > 0 ? ` · ${active}` : ''}</button>
+      {(filters.query || active > 0) && <button className="mk-inline" type="button" onClick={clear}>Xóa bộ lọc</button>}
+    </div>
+    <div className="mk-selects" id="mk-filter-fields" hidden={!expanded}>
       <label>Chủ đề<select value={filters.topic} onChange={event => setFilter('topic', event.target.value)}>
         <option value="">Tất cả chủ đề</option>
         {Object.entries(topics).map(([key, value]) => <option key={key} value={key}>{value.label}</option>)}
@@ -116,7 +146,6 @@ function SearchFilters({filters, setFilter, clear}: {
         <option value="30">30 ngày gần đây</option>
         <option value="90">90 ngày gần đây</option>
       </select></label>
-      {Object.values(filters).some(Boolean) && <button className="mk-inline" type="button" onClick={clear}>Xóa bộ lọc</button>}
     </div>
   </section>;
 }
@@ -136,14 +165,14 @@ function Pulse({items}: {items: Article[]}) {
 export default function News() {
   const {pathname} = useLocation();
   const [params, setParams] = useSearchParams();
-  const {items, checkedAt, status, refresh} = useFeed();
+  const {items, checkedAt, liveSources, status, refresh} = useFeed();
   const [user, setUser] = useState(readState);
   const [notice, setNotice] = useState('');
   const [limit, setLimit] = useState(pageSize);
-  const [followingOnly, setFollowingOnly] = useState(false);
   const [alerts, setAlerts] = useState(false);
   const filters = getFilters(params);
   const section = pathname.split('/').filter(Boolean)[1] ?? '';
+  const followingOnly = params.get('following') === '1';
   const visible = useMemo(() => filterArticles(items, getFilters(params)), [items, params]);
   const follows = new Set(user.follows.map(entry => entry.topic));
   const matchingFollow = (article: Article) => article.topics.some(topic => follows.has(topic));
@@ -162,7 +191,6 @@ export default function News() {
 
   function clearFilters() {
     setLimit(pageSize);
-    setFollowingOnly(false);
     setParams({}, {replace: true});
   }
 
@@ -196,23 +224,31 @@ export default function News() {
 
   const tile = (article: Article, lead = false) => <ArticleTile key={article.id} article={article} lead={lead}
     saved={savedIds.has(article.id)} onSave={save} onOpen={open}/>;
-  const lead = !followingOnly && !Object.values(filters).some(Boolean) ? news.find(article => article.featured) : null;
-  const headlines = lead ? news.filter(article => article.id !== lead.id).slice(0, 3) : [];
+  const noFilters = !followingOnly && !Object.values(filters).some(Boolean);
+  const lead = noFilters ? news.find(article => article.featured && article.image && withinRange(article, '7'))
+    ?? news.find(article => article.image) ?? news.find(article => article.featured) ?? news[0] : null;
+  const used = new Set([lead?.source]);
+  const headlines = lead ? news.filter(article => {
+    if (used.has(article.source)) return false;
+    used.add(article.source);
+    return true;
+  }).slice(0, 4) : [];
   const featuredIds = new Set([lead?.id, ...headlines.map(article => article.id)]);
   const listed = news.filter(article => !featuredIds.has(article.id));
   const isHistory = params.get('view') === 'history';
-  const personal = isHistory ? user.history.map(item => item.article) : user.saved;
+  const personal = (isHistory ? user.history.map(item => item.article) : user.saved)
+    .map(article => items.find(item => item.id === article.id) ?? article);
   const feedState = status === 'loading' ? 'Đang kiểm tra nguồn RSS…' : status === 'live' && checkedAt
-    ? `RSS Báo Chính phủ · ${checkedDate.format(new Date(checkedAt))}`
-    : checkedAt ? `RSS tạm gián đoạn · Lần nhận tin gần nhất ${checkedDate.format(new Date(checkedAt))}` : 'Bản tin đã chọn lọc · 04/12/2026';
+    ? `${liveSources.length}/${feedSources} nguồn RSS · ${checkedDate.format(new Date(checkedAt))}`
+    : checkedAt ? `RSS tạm gián đoạn · Lần nhận tin gần nhất ${checkedDate.format(new Date(checkedAt))}` : 'Bản tin đã lưu · 04/12/2026';
 
   return <div className="mk-page">
     <div className="mk-hero">
       <div>
         <h1>Tin tức và cập nhật thị trường</h1>
-        <p>Theo dõi kinh tế, tiêu dùng và doanh nghiệp Việt Nam từ các nguồn có thể đối chiếu.</p>
+        <p>Tin kinh tế, tiêu dùng và doanh nghiệp Việt Nam.</p>
       </div>
-      <Pulse items={items}/>
+      {section === 'analytics' && <Pulse items={items}/>}
     </div>
     <nav className="mk-nav" aria-label="Điều hướng thị trường">
       {tabs.map(tab => <NavLink key={tab.path} to={tab.path} end><Glyph name={tab.icon}/>{tab.label}</NavLink>)}
@@ -247,17 +283,19 @@ export default function News() {
       </div>}
       <div className="mk-section-title mk-feed-title">
         <h2>Bản tin thị trường <small>{number.format(news.length)} tin</small></h2>
-        <button className="mk-button" type="button" aria-pressed={followingOnly} onClick={() => {setFollowingOnly(value => !value);setLimit(pageSize);}}>
+        <button className="mk-button" type="button" aria-pressed={followingOnly} onClick={() => setFilter('following', followingOnly ? '' : '1')}>
           <Glyph name="notifications"/> Đang theo dõi
         </button>
       </div>
       {lead && <div className="mk-feature">
         {tile(lead, true)}
         {headlines.length > 0 && <section className="mk-panel mk-headlines">
-          <h2>Tin mới</h2>
+          <h2>Mới từ các nguồn</h2>
           <ul>{headlines.map(article => <li key={article.id}>
-            <small>{sources[article.source].short} · {formatDate(article.published)}</small>
-            <a href={article.url} target="_blank" rel="noreferrer" onClick={() => open(article)}>{article.title}</a>
+            <a href={article.url} target="_blank" rel="noreferrer" onClick={() => open(article)}>
+              <ArticlePhoto article={article} variant="rail"/>
+              <span><small>{sources[article.source].short} · {formatDate(article.published)}</small><strong>{article.title}</strong></span>
+            </a>
             <button className="mk-save" type="button" aria-pressed={savedIds.has(article.id)}
               aria-label={savedIds.has(article.id) ? 'Bỏ lưu tin' : 'Lưu tin'} onClick={() => save(article)}>
               <Glyph name={savedIds.has(article.id) ? 'bookmark_added' : 'bookmark_border'}/>
@@ -288,7 +326,7 @@ export default function News() {
           : <Blank icon={isHistory ? 'history' : 'bookmark_border'} title={isHistory ? 'Chưa có bài đã mở' : 'Chưa lưu tin nào'}>
             <Link className="mk-button" to="/news">Về bản tin</Link>
           </Blank>}
-      </> : section === 'sources' ? <Sources items={items} status={status}/>
+      </> : section === 'sources' ? <Sources items={items} status={status} liveSources={liveSources}/>
       : <Blank icon="search_off" title="Không tìm thấy mục này"><Link className="mk-button" to="/news">Về bản tin</Link></Blank>}
   </div>;
 }
@@ -373,20 +411,27 @@ function Analytics({items, range}: {items: Article[]; range: string}) {
   </div>;
 }
 
-function Sources({items, status}: {items: Article[]; status: Feed['status']}) {
+function Sources({items, status, liveSources}: {items: Article[]; status: Feed['status']; liveSources: SourceId[]}) {
   return <>
     <div className="mk-section-title mk-feed-title"><h2>Danh mục nguồn tin</h2></div>
     <div className="mk-grid">
-      {Object.entries(sources).map(([key, source]) => <article className="mk-panel mk-source" key={key}>
-        <span className="mk-icon"><Glyph name={source.feed ? 'rss_feed' : 'source'}/></span>
-        <h3>{source.name}</h3>
-        <p>{source.description}</p>
-        <small>{source.feed && status === 'live' ? 'Kết nối RSS · ' : 'Tin chọn lọc · '}{items.filter(article => article.source === key).length} tin hiện có</small>
-        <div className="mk-article-actions">
-          <Link to={urlFor({source: key})}>Tin từ nguồn này</Link>
-          <a href={source.url} target="_blank" rel="noreferrer">Trang nguồn <Glyph name="open_in_new"/></a>
-        </div>
-      </article>)}
+      {(Object.entries(sources) as [SourceId, (typeof sources)[SourceId]][]).map(([key, source]) => {
+        const count = items.filter(article => article.source === key).length;
+        const mode = source.feed ? status === 'loading' ? 'Đang kiểm tra RSS'
+          : status === 'live' && liveSources.includes(key) ? 'RSS đang cập nhật' : 'Bản tin đã lưu'
+          : 'Tin chọn lọc';
+        return <article className="mk-panel mk-source" key={key}>
+          <SourceMark id={key}/>
+          <h3>{source.name}</h3>
+          <p>{source.description}</p>
+          <small>{mode} · {count} tin</small>
+          <div className="mk-article-actions">
+            <Link to={urlFor({source: key})}>Tin từ nguồn này</Link>
+            <a href={source.url} target="_blank" rel="noreferrer">Trang nguồn <Glyph name="open_in_new"/></a>
+            {source.rssPage && <a href={source.rssPage} target="_blank" rel="noreferrer">Thông tin RSS</a>}
+          </div>
+        </article>;
+      })}
     </div>
   </>;
 }

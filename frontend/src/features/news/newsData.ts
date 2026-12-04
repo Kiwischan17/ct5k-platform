@@ -1,9 +1,9 @@
-import {canonicalLink, fold, industries, sources, topics, type Industry, type SourceId, type Topic} from './catalog.mjs';
+import {canonicalLink, fold, industries, publisherImage, sources, topics, type Industry, type SourceId, type Topic} from './catalog.mjs';
 import archive from './snapshot.json';
 
 export type Article = {
   id: string; url: string; title: string; source: SourceId; published: string;
-  topics: Topic[]; industry: Industry; summary?: string; dataset?: string; featured?: boolean;
+  topics: Topic[]; industry: Industry; summary?: string; dataset?: string; featured?: boolean; image?: string; thumbnail?: string;
 };
 export type Filters = {
   query: string; source: string; topic: string; industry: string; range: string; dataset: string;
@@ -43,6 +43,8 @@ export function readArticles(items: unknown): Article[] {
       summary: typeof item.summary === 'string' ? item.summary.slice(0, 480) : undefined,
       dataset: item.dataset === 'nso-v05-01' ? item.dataset : undefined,
       featured: item.featured === true,
+      image: publisherImage(item.image, item.source) ?? undefined,
+      thumbnail: publisherImage(item.thumbnail, item.source) ?? undefined,
     }];
   });
 }
@@ -53,7 +55,8 @@ export function mergeArticles(live: Article[], curated = snapshot) {
   const articles = new Map(live.map(article => [article.id, article]));
   for (const article of curated) {
     const current = articles.get(article.id);
-    articles.set(article.id, current ? {...article, published: current.published} : article);
+    articles.set(article.id, current ? {...current, ...article, published: current.published, image: current.image ?? article.image,
+      thumbnail: current.thumbnail ?? article.thumbnail} : article);
   }
   return [...articles.values()].sort((a, b) => b.published.localeCompare(a.published));
 }
