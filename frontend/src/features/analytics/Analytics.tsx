@@ -60,24 +60,20 @@ function Results({f,saved,onRemove}:{f:Frame;saved:Saved[];onRemove:(id:number)=
 
 function DatasetInfo({f}:{f:Frame}){
  const m=f.metadata;
- const items:[string,string|undefined][]=[
-  ['Mã bảng',m?.tableCode],
-  ['Nguồn',f.source],
-  ['Chủ đề',m?.topicPath.at(-1)],
-  ['Đơn vị',m?.unit],
-  ['Thời gian',m?.years.length?period(m):undefined],
-  ['Tần suất',m?.frequency],
-  ['Phạm vi địa lý',m?.geography.join(', ')],
-  ['Cập nhật',m?.updated]
+ const items:[string,string,string|undefined][]=[
+  ['tag','Mã bảng',m?.tableCode],
+  ['database','Nguồn',f.source],
+  ['category','Chủ đề',m?.topicPath.at(-1)],
+  ['straighten','Đơn vị',m?.unit],
+  ['calendar_month','Thời gian',m?.years.length?period(m):undefined],
+  ['schedule','Tần suất',m?.frequency],
+  ['location_on','Địa lý',m?.geography.join(', ')],
+  ['update','Cập nhật',m?.updated]
  ];
  const sourceUrl=m?.sourcePage||m?.sourceUrl;
  const safeSource=sourceUrl&&/^https?:\/\//i.test(sourceUrl)?sourceUrl:undefined;
  return <Card title="Thông tin bộ dữ liệu">
- {m&&<p className="m2-meta-caption">Thông tin bảng gốc từ M1</p>}
- <dl className="m2-dataset-meta">{items.filter(([,v])=>!!v?.trim()).map(([label,v])=><div key={label}><dt>{label}</dt><dd title={v}>{v}</dd></div>)}</dl>
- {safeSource&&<a className="m2-source-link" href={safeSource} target="_blank" rel="noopener noreferrer">Xem nguồn công bố <Glyph name="open_in_new"/></a>}
- {!!m?.publicNotes?.length&&<div className="m2-source-cautions"><strong><Glyph name="info"/> Lưu ý khi phân tích</strong>{m.publicNotes.map((n,i)=><p key={i}>{n}</p>)}</div>}
- {(f.notes.length>0||!!m?.description)&&<details className="m2-dataset-notes"><summary>Ghi chú và phương pháp</summary>{m?.description&&<p>{m.description}</p>}{f.notes.map((n,i)=><p className="m2-note" key={i}>{n}</p>)}</details>}
+ <dl className="m2-dataset-meta">{items.filter(([, ,v])=>!!v?.trim()).map(([icon,label,v])=><div key={label}><dt><Glyph name={icon}/><span>{label}</span></dt><dd title={v}>{label==='Nguồn'&&safeSource?<a href={safeSource} target="_blank" rel="noopener noreferrer" className="m2-source-value">{v}<Glyph name="open_in_new"/></a>:v}</dd></div>)}</dl>
  </Card>
 }
 function PreviewWorkspace({f,source,version,onProfile,onRecognize}:{f:Frame;source:ReactNode;version:number;onProfile:()=>void;onRecognize:()=>void}){
