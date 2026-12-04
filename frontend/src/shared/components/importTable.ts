@@ -40,10 +40,27 @@ export function toFrame(name:string,sheet:Sheet,r:ImportRange):Frame{
 }
 export async function loadSheets(file:File):Promise<Sheet[]>{
  if(!file.size||file.size>20*1024*1024)throw Error('Tệp phải có dữ liệu và tối đa 20 MB.');
- if(/\.csv$/i.test(file.name)){const text=await file.text();const rows=parseCSV(text);if(rows.length>50003||width(rows)>150)throw Error('Giới hạn 50.000 dòng dữ liệu và 150 cột.');return [{name:'CSV',rows}]}
- if(!/\.xlsx$/i.test(file.name))throw Error('Chỉ hỗ trợ CSV và XLSX.');
+ // Detect the actual file content before trusting the filename.
+ const bytes=new Uint8Array(await file.arrayBuffer());
+ const zip=bytes[0]===0x50&&bytes[1]===0x4b&&((bytes[2]===3&&bytes[3]===4)||(bytes[2]===5&&bytes[3]===6)||(bytes[2]===7&&bytes[3]===8));
+ const ole=bytes[0]===0xd0&&bytes[1]===0xcf&&bytes[2]===0x11&&bytes[3]===0xe0;
+ if(ole)throw Error('Tệp Excel dạng cũ (.xls) hoặc được mã hóa. Hãy mở bằng Excel và lưu dưới dạng .xlsx không mật khẩu.');
+ if(!zip){
+  if(!/\.csv$/i.test(file.name))throw Error('Nội dung tệp không phải Excel XLSX hợp lệ. Kiểm tra định dạng hoặc xuất lại CSV.');
+  let text:string;
+  try{
+   const encoding=bytes[0]===0xff&&bytes[1]===0xfe?'utf-16le':bytes[0]===0xfe&&bytes[1]===0xff?'utf-16be':'utf-8';
+   text=new TextDecoder(encoding,{fatal:true}).decode(bytes);
+  }catch{throw Error('Không đọc được CSV dưới dạng UTF-8 hoặc UTF-16 có BOM. Hãy xuất lại CSV UTF-8 từ Excel.')}
+  if(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(text)||/^\s*(?:<!DOCTYPE\s+html|<html\b|%PDF-)/i.test(text))throw Error('Tệp chứa nội dung nhị phân hoặc trang web, không phải CSV. Hãy kiểm tra định dạng gốc.');
+  const rows=parseCSV(text);
+  if(rows.length>50003||width(rows)>150)throw Error('Giới hạn 50.000 dòng dữ liệu và 150 cột.');
+  return [{name:'CSV',rows}];
+ }
+ // A ZIP signature can be XLSX or another archive; only accept a workbook ExcelJS actually reads.
  const {Workbook}=await import('exceljs');const wb=new Workbook();
- try{await wb.xlsx.load(await file.arrayBuffer())}catch{throw Error('Không đọc được cấu trúc XLSX. Mở tệp bằng Excel hoặc LibreOffice, lưu lại dưới dạng Excel Workbook (.xlsx), hoặc xuất CSV rồi thử lại.')}
+ try{await wb.xlsx.load(bytes.buffer)}catch{throw Error('Tệp có cấu trúc ZIP/Excel nhưng không đọc được workbook XLSX. Hãy mở bằng Excel và lưu lại dưới dạng Excel Workbook (.xlsx), hoặc CSV UTF-8. Chỉ đổi đuôi tệp không chuyển đổi định dạng.')}
+
  let cells=0;const sheets:Sheet[]=[];
  for(const ws of wb.worksheets){
   if(!ws.rowCount||!ws.columnCount)continue;
