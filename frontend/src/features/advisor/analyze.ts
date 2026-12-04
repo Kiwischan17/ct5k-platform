@@ -16,6 +16,7 @@ export type Answer = {
   chart?: 'line' | 'bar';
   context?: {group: string; metric: string};
   ai?: string;
+  sectorProfile?: {years:number[];unit:string;records:{name:string;values:number[];cagr:number|null;mean:number|null;sd:number|null;rates:number[];refs:string[]}[]};
 };
 type Preferences = {
   operation?: Operation; metric?: string;
