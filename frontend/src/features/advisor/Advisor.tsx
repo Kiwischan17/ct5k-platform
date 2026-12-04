@@ -7,6 +7,7 @@ import {provider,period,readSelection,type Metadata} from '../datasets/dataSourc
 import {analyze,type Answer} from './analyze';
 import {sectorAnalysis} from './sectorAnalysis';
 import RichText from './RichText';
+import {discover,discoveryScore,requestedYears,methodRequest} from './discovery';
 import {systemSource,uploadedSource,frameSource,type Source} from './sources';
 import {makeContext,requestAI,serialize,type AIProvider,type Artifact,type Context,type ResponseAI} from './copilot';
 import spi from '../evaluation/spi-research-2024.json';
@@ -75,11 +76,36 @@ export default function Advisor(){
  function add(s:Source){setSources(old=>[...old.filter(x=>x.id!==s.id),s]);setSelected(old=>[...new Set([...old,s.id])])}
  async function addSystem(){const m=catalog.find(x=>x.id===choice);if(!m||loading)return;setLoading(true);setSourceError('');try{add(await systemSource(m))}catch(e){setSourceError(e instanceof Error?e.message:'Không đọc được nguồn.')}finally{setLoading(false)}}
  async function addFile(e:ChangeEvent<HTMLInputElement>){const file=e.target.files?.[0];e.target.value='';if(!file||loading)return;setSourceError('');if(/\.(csv|xlsx)$/i.test(file.name)){setImportFile(file);return}setLoading(true);try{add(await uploadedSource(file))}catch(e){setSourceError(e instanceof Error?e.message:'Không đọc được tệp.')}finally{setLoading(false)}}
- async function resolveSources(q:string,allowCatalog:boolean){const query=q.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase();if(!allowCatalog||!/(doanh nghiep.*(thanh lap|dang ky)|nso-v05-01|v05.01)/.test(query)||active.some(s=>s.id==='nso-v05-01'))return active;const m=catalog.find(x=>x.id==='nso-v05-01');if(!m)return active;const s=await systemSource(m);add(s);return [...active,s]}
- function calc(q:string,inputs:Source[]){const tables=inputs.filter(s=>s.kind==='table');for(const s of tables){try{const a=sectorAnalysis(s,q);if(a)return a}catch{/* retain basic analysis */}}const s=tables.length===1?tables[0]:tables.find(s=>q.toLowerCase().includes(s.title.toLowerCase())||q.includes(s.id));if(!s)return undefined;try{const a=analyze(inputs,s.id,q);return a.evidence.length?a:undefined}catch{return undefined}}
+ async function resolveSources(q:string,allowCatalog:boolean){
+  const query=q.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase();
+  if(!allowCatalog)return active;
+  const inputs=[...active];
+  if(!methodRequest(q)){
+   for(const m of discover(q,catalog))if(!inputs.some(s=>s.id===m.id)){const s=await systemSource(m);inputs.push(s);add(s)}
+  }
+  for(const model of models)if((model.id==='ct5k-spi'?/\bspi\b|chi so tiem nang nganh/:/\besg\b/).test(query)&&!inputs.some(s=>s.id===model.id)){inputs.push(model);add(model)}
+  return inputs;
+ }
+ function calc(q:string,inputs:Source[]){
+  if(methodRequest(q))return undefined;
+  const tables=inputs.filter(s=>s.kind==='table');
+  const query=q.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase();
+  const candidates=tables.map(s=>({s,score:s.metadata?discoveryScore(q,s.metadata):query.includes(s.title.toLowerCase())?90:0})).sort((a,b)=>b.score-a.score);
+  const chosen=candidates[0];
+  if(!chosen||candidates.length>1&&(chosen.score===0||chosen.score===candidates[1].score))return undefined;
+  const s=chosen.s;
+  if(s.metadata?.id==='nso-v05-01'&&/(doanh thu|loi nhuan|rut lui|giai the)/.test(query))return undefined;
+  const ys=requestedYears(q);
+  if(s.metadata&&ys.some(y=>!s.metadata!.years.includes(y)))return undefined;
+  try{
+   const profile=sectorAnalysis(s,q);if(profile)return profile;
+   const operation=/(bieu do|truc quan|xu huong|dien bien)/.test(query)&&ys.length>=2?'trend':undefined;
+   const a=analyze(inputs,s.id,q,{operation});return a.evidence.length?a:undefined;
+  }catch{return undefined}
+ }
  const hist=()=>{const recent=turns.slice(-4);return recent.map(t=>{const q=t.question.slice(0,400),answer=t.artifact?serialize(t.artifact):t.verified?.text??'';return 'Câu hỏi: '+q+'\nTrả lời: '+answer.slice(0,650)}).join('\n\n')};
  const count=(r:ResponseAI)=>setUsage(v=>v+r.usage.input+r.usage.output);
- async function ask(e:FormEvent){e.preventDefault();const q=question.trim();if(!q||busy)return;setBusy(true);setError('');setQuestion('');try{const inputs=await resolveSources(q,true),verified=calc(q,inputs),context=makeContext(q,inputs,catalog,'selected',verified);if(ready){const r=await requestAI('chat',q,context,allowed,hist());count(r);setTurns(old=>[...old,{id:crypto.randomUUID(),question:q,artifact:r.artifact,verified,context,provider:r.provider,model:r.model}])}else if(verified)setTurns(old=>[...old,{id:crypto.randomUUID(),question:q,verified,context}]);else{setError('Bật AI để trò chuyện hoặc chọn bảng dữ liệu để tính toán.');setQuestion(q)}}catch(e){setError(e instanceof Error?e.message:'Không xử lý được.');setQuestion(q)}finally{setBusy(false)}}
+ async function ask(e:FormEvent){e.preventDefault();const q=question.trim();if(!q||busy)return;setBusy(true);setError('');setQuestion('');try{const inputs=await resolveSources(q,true),verified=calc(q,inputs),context=makeContext(q,inputs,catalog,'selected',verified);if(ready){try{const r=await requestAI('chat',q,context,allowed,hist());count(r);setTurns(old=>[...old,{id:crypto.randomUUID(),question:q,artifact:r.artifact,verified,context,provider:r.provider,model:r.model}])}catch(e){if(!verified)throw e;setTurns(old=>[...old,{id:crypto.randomUUID(),question:q,verified,context}]);setError('AI chưa phản hồi; kết quả tính toán vẫn có sẵn.')}}else if(verified)setTurns(old=>[...old,{id:crypto.randomUUID(),question:q,verified,context}]);else{setError('Bật AI để trò chuyện hoặc chọn bảng dữ liệu để tính toán.');setQuestion(q)}}catch(e){setError(e instanceof Error?e.message:'Không xử lý được.');setQuestion(q)}finally{setBusy(false)}}
  function launch(kind:'advisor'|'report',seed=''){setGoal(seed);setAudience('');setYears('');setRequirements('');setDialog(kind);setError('')}
  async function generate(e:FormEvent){e.preventDefault();if(!dialog||!goal.trim()||busy||!ready)return;const kind=dialog,q=[goal,years&&'Thời kỳ: '+years,audience&&'Đối tượng đọc: '+audience,requirements&&'Yêu cầu: '+requirements].filter(Boolean).join('\n');setBusy(true);setError('');try{const inputs=await resolveSources(q,scope!=='selected'),verified=calc(q,inputs),context=makeContext(q,inputs,catalog,scope,verified);const r=await requestAI(kind,q,context,allowed,hist(),kind==='report'&&product?.kind==='advisor'?serialize(product.artifact):'');count(r);const p:Product={id:crypto.randomUUID(),kind,artifact:r.artifact,context,verified,provider:r.provider,model:r.model,question:q};setProducts(old=>[...old,p]);setOpened(p.id);setDialog(null);setEditing(false);setPanel('studio')}catch(e){setError(e instanceof Error?e.message:'Không tạo được sản phẩm.')}finally{setBusy(false)}}
  function edit(a:Artifact){setProducts(old=>old.map(p=>p.id===opened?{...p,artifact:a}:p))}
