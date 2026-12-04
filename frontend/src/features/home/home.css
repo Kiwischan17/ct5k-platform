@@ -47,11 +47,11 @@
 .discovery-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .discovery-item{display:grid;grid-template-columns:auto 1fr;gap:16px;border-right:1px solid #dce7ef;padding:0 clamp(12px,1.65vw,26px);align-items:start}
 .discovery-item:first-child{padding-left:0}.discovery-item:last-child{border:0;padding-right:0}
-.discovery-number{font:600 clamp(20px,2vw,30px) var(--font-data);color:#60C1E5;line-height:1.15}
+
 .discovery-item h3{font:700 clamp(18px,1.65vw,26px) var(--font-heading);line-height:1.25;white-space:nowrap}
 .discovery-item p{font-size:clamp(12px,1vw,15px);line-height:1.65;color:var(--color-navy);margin:18px 0 12px;min-height:84px}
 .discovery-item .glyph{font-size:23px;color:var(--color-ocean);transition:transform .18s}
-.discovery-item:hover .glyph{transform:translateX(5px)}
+.discovery-item:hover div .glyph{transform:translateX(5px)}
 .home-about{position:relative;background:#F0F8FC;margin-top:65px;padding:60px clamp(24px,6vw,108px) 76px}
 .home-about>svg{position:absolute;left:0;bottom:100%;width:100%;height:90px}
 .home-about>div{max-width:780px}
