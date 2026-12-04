@@ -9,7 +9,7 @@ Mở /news để xem bài nổi bật, tin mới từ từng nguồn và danh s�
 
 ## Nguồn tin
 
-Hàm `/api/news` đọc đồng thời năm kênh RSS công khai, mỗi kênh tối đa 30 bài. Tin được gắn chủ đề và lĩnh vực theo tiêu đề, rồi gộp với bài chọn lọc. Ngày giờ hiển thị theo múi giờ Việt Nam.
+Hàm `/api/news` đọc đồng thời tám kênh RSS công khai, mỗi kênh tối đa 40 bài. Tin được gắn chủ đề và lĩnh vực theo tiêu đề, rồi gộp với bài chọn lọc. Ngày giờ hiển thị theo múi giờ Việt Nam.
 
 | Nguồn | Chuyên mục | Cách cập nhật |
 | --- | --- | --- |
@@ -18,9 +18,12 @@ Hàm `/api/news` đọc đồng thời năm kênh RSS công khai, mỗi kênh t�
 | Tuổi Trẻ Online | Kinh doanh | RSS |
 | Báo Công Thương | Thị trường | RSS |
 | VnEconomy | Thị trường | RSS |
+| Dân trí | Kinh doanh | RSS |
+| Thanh Niên | Kinh tế | RSS |
+| VietNamNet | Kinh doanh | RSS |
 | Cục Thống kê | Báo cáo kinh tế – xã hội | Bài chọn lọc |
 | Bộ Công Thương | Thông tin điều hành thị trường | Bài chọn lọc |
 
-Ảnh lấy theo đường dẫn HTTPS do nhà xuất bản khai báo trong RSS và tải từ máy chủ của nguồn. Khi thiếu ảnh hoặc máy chủ từ chối tải, giao diện dùng biểu tượng chủ đề. Thẻ bài viết luôn ghi tên nguồn và có liên kết về bài gốc.
+Ảnh lấy theo đường dẫn HTTPS trong trường ảnh hoặc mô tả của RSS. Một số bài chọn lọc dùng ảnh chia sẻ khai báo trên trang bài gốc. Khi thiếu ảnh hoặc máy chủ từ chối tải, thẻ chuyển sang bố cục chữ. Mỗi nguồn dùng biểu trưng lấy từ trang chính thức. Thẻ bài viết ghi tên nguồn và có liên kết về bài gốc.
 
 Trang hiển thị số kênh RSS nhận được tin trong lần cập nhật, kể cả khi một số kênh gián đoạn. Khi toàn bộ RSS gián đoạn, trang giữ tin đã nhận trong phiên hoặc dùng bản tin lưu ngày 04/12/2026. Việc cập nhật và thông báo diễn ra trong ứng dụng khi mở trang hoặc chọn làm mới.

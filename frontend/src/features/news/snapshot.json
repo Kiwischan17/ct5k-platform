@@ -22,7 +22,8 @@
       "consumer"
     ],
     "industry": "retail",
-    "featured": true
+    "featured": true,
+    "image": "https://tphcm.cdnchinhphu.vn/zoom/1200_630/334895287454388224/2026/12/2/tieu-dung-thuong-mai-17962265890681494213549-182-0-1432-2000-crop-17962265981771481589407.jpg"
   },
   {
     "title": "CPI tháng 11 của TP.HCM giảm 1,25% so với tháng trước",
@@ -34,7 +35,8 @@
       "macro",
       "consumer"
     ],
-    "industry": "retail"
+    "industry": "retail",
+    "image": "https://tphcm.cdnchinhphu.vn/zoom/1200_630/334895287454388224/2026/12/2/cpi-17962261663671608017678-209-0-1459-2000-crop-17962261770191549680439.jpg"
   },
   {
     "title": "Xuất nhập khẩu năm 2026 có thể vượt 1.200 tỷ USD",
@@ -47,7 +49,8 @@
       "business",
       "macro"
     ],
-    "industry": "economy"
+    "industry": "economy",
+    "image": "https://bcp2.cdnchinhphu.vn/zoom/1200_630/334894974524682240/2026/12/2/base64-17961916407681254439612.png"
   },
   {
     "title": "Ngân hàng Nhà nước bổ sung hỗ trợ thanh khoản dịp cuối năm",
@@ -58,7 +61,8 @@
     "topics": [
       "finance"
     ],
-    "industry": "banking"
+    "industry": "banking",
+    "image": "https://vcdn1-kinhdoanh.vnecdn.net/2026/12/02/wm31-wm31-img9833179619880930146241-8691-3840-1796218531.jpg?w=1200&h=675&q=100&dpr=1&fit=crop&s=cid40mfsY8jnrGsbNqq7Tg"
   },
   {
     "title": "Điều hành giá xăng dầu ngày 26/11/2026",
@@ -70,7 +74,8 @@
       "policy",
       "consumer"
     ],
-    "industry": "energy"
+    "industry": "energy",
+    "image": "https://moit.gov.vn/upload/2005517/20261126/anh2e10-23432735_866f2.jpg"
   },
   {
     "title": "Kế hoạch quản trị xuất siêu và phòng ngừa rủi ro thương mại giai đoạn 2026–2030",
@@ -82,7 +87,8 @@
       "policy",
       "trade"
     ],
-    "industry": "manufacturing"
+    "industry": "manufacturing",
+    "image": "https://moit.gov.vn/upload/2005517/20261125/191ac62340d8c08699c9_ffd37.jpg"
   },
   {
     "title": "Bản tin thị trường nông, lâm, thủy sản đầu tháng 11",
@@ -105,7 +111,8 @@
       "consumer",
       "policy"
     ],
-    "industry": "retail"
+    "industry": "retail",
+    "image": "https://tphcm.cdnchinhphu.vn/zoom/1200_630/334895287454388224/2026/11/9/mua-ban-17942373912532040229961-0-0-937-1500-crop-17942374020451208380098.jpg"
   },
   {
     "title": "Diễn đàn ngành logistics bàn về số hóa và chuỗi cung ứng xanh",
@@ -117,7 +124,8 @@
       "trade",
       "green"
     ],
-    "industry": "logistics"
+    "industry": "logistics",
+    "image": "https://moit.gov.vn/upload/2005517/20261109/XNKVEN3_77320.jpg"
   },
   {
     "title": "Hà Nội chuẩn bị dự trữ hàng hóa cho mùa mua sắm và Tết",
@@ -129,7 +137,8 @@
       "consumer",
       "policy"
     ],
-    "industry": "retail"
+    "industry": "retail",
+    "image": "https://tl.cdnchinhphu.vn/zoom/600_315/344445545208135680/2026/11/6/63-1793950236147443194405-250-0-1500-2000-crop-17939505067251795522506.jpg"
   },
   {
     "title": "Báo cáo kinh tế – xã hội tháng 10 và 10 tháng năm 2026",
@@ -255,5 +264,77 @@
       "business"
     ],
     "industry": "economy"
+  },
+  {
+    "url": "https://dantri.com.vn/kinh-doanh/tien-do-moi-nhat-loat-du-an-cao-toc-cong-trinh-trong-diem-o-tphcm-20261204171903809.htm",
+    "title": "Tiến độ mới nhất loạt dự án cao tốc, công trình trọng điểm ở TPHCM",
+    "source": "dantri",
+    "published": "2026-12-04T10:33:45.000Z",
+    "image": "https://cdnphoto.dantri.com.vn/TzcS5bjrEiu7jrkUtKzdLQ-CVGs=/2026/12/04/cao-toc-1796378995574.png",
+    "thumbnail": "https://cdnphoto.dantri.com.vn/TzcS5bjrEiu7jrkUtKzdLQ-CVGs=/2026/12/04/cao-toc-1796378995574.png",
+    "topics": [
+      "general"
+    ],
+    "industry": "economy"
+  },
+  {
+    "url": "https://dantri.com.vn/kinh-doanh/vang-sjc-dao-chieu-giam-theo-gia-the-gioi-ve-1355-trieu-dongluong-20261204170159416.htm",
+    "title": "Vàng SJC đảo chiều giảm theo giá thế giới, về 135,5 triệu đồng/lượng",
+    "source": "dantri",
+    "published": "2026-12-04T10:19:43.000Z",
+    "image": "https://cdnphoto.dantri.com.vn/Os17hl60FlGFSVe4gRGf6P4TSfI=/2025/08/29/xoa-bo-co-che-doc-quyen-vang-mieng-gia-vang-sap-het-thoi-tau-luon-1756402092710.jpg",
+    "thumbnail": "https://cdnphoto.dantri.com.vn/Os17hl60FlGFSVe4gRGf6P4TSfI=/2025/08/29/xoa-bo-co-che-doc-quyen-vang-mieng-gia-vang-sap-het-thoi-tau-luon-1756402092710.jpg",
+    "topics": [
+      "general"
+    ],
+    "industry": "economy"
+  },
+  {
+    "url": "https://thanhnien.vn/trao-gan-260-giai-thuong-cuoc-thi-ve-tranh-du-lich-cung-muong-thanh-mua-5-185261204172935584.htm",
+    "title": "Trao gần 260 giải thưởng cuộc thi vẽ tranh ‘Du lịch cùng Mường Thanh’ mùa 5",
+    "source": "thanhnien",
+    "published": "2026-12-04T10:19:00.000Z",
+    "image": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/4/ctvt-anh-1-1796379614287420834759-0-0-1280-2048-crop-17963797136631493620415.jpg",
+    "thumbnail": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/4/ctvt-anh-1-1796379614287420834759-0-0-1280-2048-crop-17963797136631493620415.jpg",
+    "topics": [
+      "general"
+    ],
+    "industry": "economy"
+  },
+  {
+    "url": "https://thanhnien.vn/bo-xay-dung-yeu-cau-ra-soat-thoi-diem-chinh-thuc-khai-thac-san-bay-long-thanh-185261204171225229.htm",
+    "title": "Bộ Xây dựng yêu cầu rà soát thời điểm chính thức khai thác sân bay Long Thành",
+    "source": "thanhnien",
+    "published": "2026-12-04T10:15:00.000Z",
+    "image": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/4/bay-hieu-chuan-long-thanh-2-17962714869901437152476-0-66-756-1276-crop-1796379271873948292295.jpg",
+    "thumbnail": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/4/bay-hieu-chuan-long-thanh-2-17962714869901437152476-0-66-756-1276-crop-1796379271873948292295.jpg",
+    "topics": [
+      "general"
+    ],
+    "industry": "economy"
+  },
+  {
+    "url": "https://vietnamnet.vn/ngoc-bao-tailor-giu-nghe-qua-ba-the-he-mo-loi-bang-cong-nghe-2581943.html",
+    "title": "Ngọc Bảo Tailor: Giữ nghề qua ba thế hệ, mở lối bằng công nghệ",
+    "source": "vietnamnet",
+    "published": "2026-12-04T11:00:00.000Z",
+    "image": "https://static-images.vnncdn.net/vps_images_publish/000001/000003/2026/12/4/ngoc-bao-tailor-giu-nghe-qua-ba-the-he-mo-loi-bang-cong-nghe-2298.jpg?width=0&s=JSd9WjyTzTCKF0fwxXvV0g",
+    "thumbnail": "https://static-images.vnncdn.net/vps_images_publish/000001/000003/2026/12/4/ngoc-bao-tailor-giu-nghe-qua-ba-the-he-mo-loi-bang-cong-nghe-2298.jpg?width=0&s=JSd9WjyTzTCKF0fwxXvV0g",
+    "topics": [
+      "general"
+    ],
+    "industry": "technology"
+  },
+  {
+    "url": "https://vietnamnet.vn/bac-ninh-khai-mac-le-hoi-trai-cay-quang-ba-nong-san-mien-nui-2581883.html",
+    "title": "Bắc Ninh khai mạc Lễ hội trái cây, quảng bá nông sản vùng miền núi",
+    "source": "vietnamnet",
+    "published": "2026-12-04T10:57:17.000Z",
+    "image": "https://static-images.vnncdn.net/vps_images_publish/000001/000003/2026/12/4/bac-ninh-khai-mac-le-hoi-trai-cay-quang-ba-nong-san-vung-mien-nui-2320.jpg?width=0&s=xQlolaYzj6VArDigoo1PlA",
+    "thumbnail": "https://static-images.vnncdn.net/vps_images_publish/000001/000003/2026/12/4/bac-ninh-khai-mac-le-hoi-trai-cay-quang-ba-nong-san-vung-mien-nui-2320.jpg?width=0&s=xQlolaYzj6VArDigoo1PlA",
+    "topics": [
+      "general"
+    ],
+    "industry": "agriculture"
   }
 ]

@@ -20,7 +20,7 @@ const number = new Intl.NumberFormat('vi-VN');
 const checkedDate = new Intl.DateTimeFormat('vi-VN', {
   timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'short', timeStyle: 'short',
 });
-const pageSize = 9;
+const pageSize = 12;
 const feedSources = Object.values(sources).filter(source => source.feed).length;
 
 function urlFor(filters: Record<string, string>) {
@@ -63,8 +63,9 @@ function Blank({icon, title, children}: {icon: string; title: string; children: 
   </section>;
 }
 
-function SourceMark({id}: {id: SourceId}) {
-  return <span className="mk-source-mark" data-source={id} aria-hidden="true">{sources[id].mark}</span>;
+function SourceLogo({id}: {id: SourceId}) {
+  return <img className="mk-source-logo" src={`${import.meta.env.BASE_URL}news-sources/${sources[id].logo}`}
+    alt="" width={38} height={38} decoding="async"/>;
 }
 
 function ArticlePhoto({article, variant = 'card'}: {article: Article; variant?: 'card' | 'hero' | 'rail'}) {
@@ -72,12 +73,12 @@ function ArticlePhoto({article, variant = 'card'}: {article: Article; variant?: 
   const compact = variant === 'rail';
   const candidates = compact ? [article.thumbnail, article.image] : [article.image, article.thumbnail];
   const image = candidates.find(url => url && !broken.includes(url));
-  return <figure className={`mk-photo mk-photo-${variant}`} data-topic={article.topics[0]}>
-    {image ? <img src={image} alt="" decoding="async" loading={variant === 'hero' ? 'eager' : 'lazy'}
+  if (!image) return null;
+  return <figure className={`mk-photo mk-photo-${variant}`}>
+    <img src={image} alt="" decoding="async" loading={variant === 'hero' ? 'eager' : 'lazy'}
       fetchPriority={variant === 'hero' ? 'high' : undefined} referrerPolicy="no-referrer"
       onError={() => setBroken(urls => [...urls, image])}/>
-      : <span className="mk-photo-placeholder" aria-hidden="true"><Glyph name={topics[article.topics[0]].icon}/></span>}
-    {image && !compact && <figcaption>Ảnh: {sources[article.source].short}</figcaption>}
+    {!compact && <figcaption>Ảnh: {sources[article.source].short}</figcaption>}
   </figure>;
 }
 
@@ -89,7 +90,7 @@ function ArticleTile({article, saved, onSave, onOpen, lead = false}: {
     <ArticlePhoto article={article} variant={lead ? 'hero' : 'card'}/>
     <div className="mk-article-copy">
       <div className="mk-article-head">
-        <SourceMark id={article.source}/>
+        <SourceLogo id={article.source}/>
         <div><strong>{sources[article.source].short}</strong><time dateTime={article.published}>{formatDate(article.published)}</time></div>
         <button type="button" className="mk-save" aria-pressed={saved}
           aria-label={saved ? 'Bỏ lưu tin' : 'Lưu tin'} title={saved ? 'Bỏ lưu tin' : 'Lưu tin'}
@@ -232,7 +233,7 @@ export default function News() {
     if (used.has(article.source)) return false;
     used.add(article.source);
     return true;
-  }).slice(0, 4) : [];
+  }).slice(0, 5) : [];
   const featuredIds = new Set([lead?.id, ...headlines.map(article => article.id)]);
   const listed = news.filter(article => !featuredIds.has(article.id));
   const isHistory = params.get('view') === 'history';
@@ -294,7 +295,10 @@ export default function News() {
           <ul>{headlines.map(article => <li key={article.id}>
             <a href={article.url} target="_blank" rel="noreferrer" onClick={() => open(article)}>
               <ArticlePhoto article={article} variant="rail"/>
-              <span><small>{sources[article.source].short}, {formatDate(article.published)}</small><strong>{article.title}</strong></span>
+              <span className="mk-headline-copy">
+                <small><SourceLogo id={article.source}/>{sources[article.source].short}, {formatDate(article.published)}</small>
+                <strong>{article.title}</strong>
+              </span>
             </a>
             <button className="mk-save" type="button" aria-pressed={savedIds.has(article.id)}
               aria-label={savedIds.has(article.id) ? 'Bỏ lưu tin' : 'Lưu tin'} onClick={() => save(article)}>
@@ -421,7 +425,7 @@ function Sources({items, status, liveSources}: {items: Article[]; status: Feed['
           : status === 'live' && liveSources.includes(key) ? 'RSS đang cập nhật' : 'Bản tin đã lưu'
           : 'Tin chọn lọc';
         return <article className="mk-panel mk-source" key={key}>
-          <SourceMark id={key}/>
+          <SourceLogo id={key}/>
           <h3>{source.name}</h3>
           <p>{source.description}</p>
           <small>{mode} ({count} tin)</small>
