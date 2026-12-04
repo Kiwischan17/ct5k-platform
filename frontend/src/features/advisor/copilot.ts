@@ -14,6 +14,8 @@ export function makeContext(q:string,sources:Source[],catalog:Metadata[],scope:s
  const years=requestedYears(q),covered=[...new Set(sources.flatMap(s=>s.kind==='table'?(s.metadata?.years??[]):[]))];
  if(factualRequest(q)&&!methodRequest(q)&&!verified)out.push({id:'coverage-warning',label:'Kiểm tra phạm vi dữ liệu',text:JSON.stringify({kind:'coverage-warning',requestedYears:years,tableYears:covered,missingYears:years.filter(y=>!covered.includes(y)),verifiedCalculation:false,note:'Chưa có phép tính xác nhận đúng chỉ tiêu/phạm vi. Không suy ra giá trị thực từ danh mục hoặc câu trả lời cũ. Năm ngoài phạm vi bảng không có nghĩa là toàn bộ kho dữ liệu không có năm đó.'})});
  if(verified?.evidence.length)out.push({id:'verified-calculation',label:'Phép tính CT5K: '+verified.title,href:verified.source.href,text:JSON.stringify({text:verified.text,evidence:verified.evidence.slice(0,30),limits:verified.limits}).slice(0,8000)});
+ if(verified?.seriesProfile)out.push({id:'verified-annual-profile',label:'CT5K: chuỗi năm, YoY, CAGR và biến động',href:verified.source.href,text:JSON.stringify(verified.seriesProfile)});
+ if(verified?.alignment)out.push({id:'verified-m1-spi-alignment',label:'CT5K: đối chiếu M1–SPI cùng kỳ',text:JSON.stringify(verified.alignment)});
  if(verified?.sectorProfile)out.push({id:'verified-sector-profile',label:'CT5K: chuỗi ngành, CAGR, YoY, độ lệch chuẩn mẫu',href:verified.source.href,text:JSON.stringify(verified.sectorProfile)});
  for(const s of sources.slice(0,12)){
  const href=s.id==='ct5k-spi'?'/evaluation/spi':s.id==='ct5k-esg'?'/evaluation/esg':s.kind==='table'&&s.metadata?'/datasets/'+encodeURIComponent(s.metadata.id):undefined;
