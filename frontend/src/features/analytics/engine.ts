@@ -1,10 +1,10 @@
-import type {Cell,Observation,Column} from '../datasets/dataSource';
+import type {Cell,Observation,Column,Metadata} from '../datasets/dataSource';
 export type Kind='number'|'text'|'boolean';
 export type SemanticType='number'|'text'|'boolean'|'date'|'period'|'mixed';
 export type AnalysisRole='identifier'|'category'|'time'|'measure'|'unit'|'base'|'status'|'other';
 export type Field=Column & {kind:Kind;semanticType?:SemanticType;analysisRole?:AnalysisRole};
 export const isMeasure=(c:Field)=>c.kind==='number'&&(!c.analysisRole||c.analysisRole==='measure');
-export type Frame={name:string;source:string;fields:Field[];rows:Observation[];notes:string[]};
+export type Frame={name:string;source:string;fields:Field[];rows:Observation[];notes:string[];metadata?:Metadata};
 export type Step={label:string;frame:Frame};
 // Shared missing-value policy. Ambiguous codes (NA, -, ..., 999, 0) require an explicit conversion.
 const missingTokens=new Set(['n/a','#n/a','nan','null','<na>']);
