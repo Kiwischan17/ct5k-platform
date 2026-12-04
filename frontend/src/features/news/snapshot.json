@@ -1,0 +1,115 @@
+[
+  {
+    "title": "Bức tranh kinh tế – xã hội Việt Nam tháng 11/2026",
+    "source": "nso",
+    "published": "2026-12-03",
+    "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+    "summary": "Bản công bố tháng của Cục Thống kê tổng hợp diễn biến sản xuất, tiêu dùng, giá cả và tình hình doanh nghiệp trong 11 tháng.",
+    "topics": ["macro", "business"],
+    "industry": "economy",
+    "dataset": "nso-v05-01",
+    "featured": true
+  },
+  {
+    "title": "Doanh thu bán lẻ và dịch vụ tiêu dùng TP.HCM tháng 11 tăng 23,8% so với cùng kỳ",
+    "source": "gov",
+    "published": "2026-12-03",
+    "url": "https://tphcm.baochinhphu.vn/ban-le-va-dich-vu-tieu-dung-tren-dia-ban-tang-238-trong-thang-11-101261202225127914.htm",
+    "summary": "Thông tin của cơ quan thống kê thành phố cho biết tổng mức bán lẻ và doanh thu dịch vụ tiêu dùng tháng 11 ước đạt 200.037 tỷ đồng.",
+    "topics": ["consumer"],
+    "industry": "retail",
+    "featured": true
+  },
+  {
+    "title": "CPI tháng 11 của TP.HCM giảm 1,25% so với tháng trước",
+    "source": "gov",
+    "published": "2026-12-03",
+    "url": "https://tphcm.baochinhphu.vn/chi-so-gia-tieu-dung-thang-11-tai-tphcm-giam-125-101261202224444542.htm",
+    "summary": "Báo Chính phủ dẫn số liệu thống kê TP.HCM về biến động giá tiêu dùng và diễn biến giá nhiên liệu.",
+    "topics": ["macro", "consumer"],
+    "industry": "retail"
+  },
+  {
+    "title": "Xuất nhập khẩu năm 2026 có thể vượt 1.200 tỷ USD",
+    "source": "gov",
+    "published": "2026-12-02",
+    "url": "https://baochinhphu.vn/phien-hop-chinh-phu-thang-11-xuat-nhap-khau-ca-nam-co-the-vuot-1200-ty-usd-102261202114058098.htm",
+    "summary": "Phiên họp Chính phủ tháng 11 cập nhật dự kiến kim ngạch cả năm, cùng tình hình doanh nghiệp gia nhập, quay lại và rút lui khỏi thị trường.",
+    "topics": ["trade", "business", "macro"],
+    "industry": "economy",
+    "dataset": "nso-v05-01"
+  },
+  {
+    "title": "Ngân hàng Nhà nước bổ sung hỗ trợ thanh khoản dịp cuối năm",
+    "source": "vne",
+    "published": "2026-12-02",
+    "url": "https://vnexpress.net/bo-sung-gan-50-000-ty-dong-ho-tro-thanh-khoan-ngan-hang-cuoi-nam-5151637.html",
+    "summary": "Nguồn tin ghi nhận thông báo về nghiệp vụ hoán đổi ngoại tệ và các biện pháp hỗ trợ vốn cho hệ thống ngân hàng.",
+    "topics": ["finance"],
+    "industry": "banking"
+  },
+  {
+    "title": "Điều hành giá xăng dầu ngày 26/11/2026",
+    "source": "moit",
+    "published": "2026-11-26",
+    "url": "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-26-11-2026.html",
+    "summary": "Bộ Công Thương công bố kỳ điều hành giá và thông tin về chính sách thuế liên quan đến mặt hàng xăng dầu.",
+    "topics": ["policy", "consumer"],
+    "industry": "energy"
+  },
+  {
+    "title": "Kế hoạch quản trị xuất siêu và phòng ngừa rủi ro thương mại giai đoạn 2026–2030",
+    "source": "moit",
+    "published": "2026-11-25",
+    "url": "https://moit.gov.vn/tin-tuc/chinh-phu-ban-hanh-nghi-quyet-ve-ke-hoach-tong-the-quan-tri-xuat-sieu-va-phong-ngua-rui-ro-trong-hoat-dong-thuong-mai-qu.html",
+    "summary": "Bộ Công Thương giới thiệu Nghị quyết 403/NQ-CP, trong đó có yêu cầu nâng chất lượng xuất khẩu và quản lý rủi ro thương mại quốc tế.",
+    "topics": ["policy", "trade"],
+    "industry": "manufacturing"
+  },
+  {
+    "title": "Bản tin thị trường nông, lâm, thủy sản đầu tháng 11",
+    "source": "moit",
+    "published": "2026-11-11",
+    "url": "https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_11_11_2026_67bd0.pdf",
+    "summary": "Bản tin của Bộ Công Thương cập nhật giá trong nước và tình hình xuất khẩu các mặt hàng như cà phê, hạt tiêu và chè.",
+    "topics": ["trade"],
+    "industry": "agriculture"
+  },
+  {
+    "title": "TP.HCM bước vào đợt cao điểm kích cầu mua sắm",
+    "source": "gov",
+    "published": "2026-11-09",
+    "url": "https://tphcm.baochinhphu.vn/vibrant-hcmc-buoc-vao-cao-diem-kich-cau-mua-sam-tu-ngay-11-11-101261109221831231.htm",
+    "summary": "Chương trình Vibrant HCMC phối hợp hoạt động mua sắm, du lịch và thanh toán số trong mùa cao điểm cuối năm.",
+    "topics": ["consumer", "policy"],
+    "industry": "retail"
+  },
+  {
+    "title": "Diễn đàn ngành logistics bàn về số hóa và chuỗi cung ứng xanh",
+    "source": "moit",
+    "published": "2026-11-09",
+    "url": "https://moit.gov.vn/tin-tuc/xay-dung-chuoi-cung-ung-thong-minh-ben-vung-va-chong-chiu-truoc-bien-dong-toan-cau.html",
+    "summary": "Bài viết tổng hợp các đề xuất về logistics xanh, kết nối đa phương thức và khả năng ứng phó trước biến động chuỗi cung ứng.",
+    "topics": ["trade", "green"],
+    "industry": "logistics"
+  },
+  {
+    "title": "Hà Nội chuẩn bị dự trữ hàng hóa cho mùa mua sắm và Tết",
+    "source": "gov",
+    "published": "2026-11-06",
+    "url": "https://thanglong.baochinhphu.vn/ha-noi-chu-dong-ke-hoach-du-tru-hang-hoa-dip-tet-tang-10-20-103261106143642187.htm",
+    "summary": "Sở Công Thương Hà Nội thông tin kế hoạch bảo đảm nguồn cung hàng hóa và bình ổn thị trường cuối năm.",
+    "topics": ["consumer", "policy"],
+    "industry": "retail"
+  },
+  {
+    "title": "Báo cáo kinh tế – xã hội tháng 10 và 10 tháng năm 2026",
+    "source": "nso",
+    "published": "2026-11-03",
+    "url": "https://www.nso.gov.vn/bai-top/2026/11/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-va-10-thang-nam-2026/",
+    "summary": "Ấn phẩm thống kê tháng dùng để đối chiếu diễn biến sản xuất, thương mại và hoạt động kinh doanh với kỳ công bố sau.",
+    "topics": ["macro", "business"],
+    "industry": "economy",
+    "dataset": "nso-v05-01"
+  }
+]
