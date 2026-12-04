@@ -221,3 +221,6 @@
   .app-shell:not(.m2-shell) > main { padding-bottom: 0; }
   .public-shell > main > .site-footer { margin-inline: 0; margin-bottom: 0; }
 }
+
+/* Shared compact pagination controls */
+.ct-page-nav{display:inline-flex;align-items:center;gap:6px;flex:none;white-space:nowrap}.ct-page-number{min-width:44px;text-align:center;color:#546b80;font:500 12px/1.4 var(--font-ui,Arial,sans-serif);font-variant-numeric:tabular-nums}.ct-page-nav .ct-page-arrow,.ds-pagination .ct-page-arrow{display:inline-grid;place-items:center;flex:none;width:32px;min-width:32px;height:32px;padding:0;border:1px solid #d4e2ed;border-radius:7px;color:#1b365d;background:#fff}.ct-page-arrow .glyph{font-size:20px;line-height:1}.ct-page-nav .ct-page-arrow:hover:not(:disabled),.ds-pagination .ct-page-arrow:hover:not(:disabled){background:#e7f0fa;color:#005a9c;border-color:#b9d2e4}.ct-page-nav .ct-page-arrow:disabled,.ds-pagination .ct-page-arrow:disabled{opacity:.4;cursor:not-allowed}
