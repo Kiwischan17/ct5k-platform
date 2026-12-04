@@ -203,8 +203,6 @@
 .m1-oecd-explorer{font-size:14px;max-width:1760px;margin:0 auto}
 .m1-oecd-explorer .m1-crumbs{margin-bottom:14px}
 .m1-explorer-heading{padding:20px 24px 18px;background:#fff;border:1px solid #dce7ef;border-top:4px solid #005a9c;border-radius:10px 10px 0 0}
-.m1-explorer-eyebrow{display:flex;align-items:center;gap:7px;font:600 11px var(--font-ui);letter-spacing:.06em;color:#005a9c;margin-bottom:9px}
-.m1-explorer-eyebrow .glyph{font-size:17px}
 .m1-explorer-heading h1{font:700 clamp(23px,2vw,32px)/1.3 var(--font-heading);letter-spacing:-.025em;max-width:1000px;margin:0;color:#1b365d}
 .m1-explorer-heading p{font-size:13px;color:#546b80;line-height:1.65;margin:8px 0 0;max-width:105ch}
 .m1-oecd-explorer .ds-meta-strip{background:#f6faff;border:1px solid #dce7ef;border-top:0;border-radius:0 0 10px 10px;padding:14px;grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -332,3 +330,9 @@
 .m1-chart-source{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #e4edf4;padding-top:10px}
 .m1-chart-workspace .m2-chart{width:100%;min-width:0}
 @media(max-width:600px){.m1-chart-fields label{flex-basis:100%}.m1-chart-types button{padding:6px 8px}}
+
+/* Dataset heading: let the title lead; separate the reference code. */
+.m1-explorer-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.m1-explorer-title-row h1{flex:1 1 340px;min-width:0;max-width:none;overflow-wrap:anywhere}
+.m1-explorer-code{display:inline-flex;align-items:center;min-height:28px;padding:4px 9px;border:1px solid #dce7ef;border-radius:5px;background:#f5f8fc;color:#546b80;font:500 12px/1.4 var(--font-data);white-space:nowrap;margin-top:3px}
+@media(max-width:540px){.m1-explorer-title-row{gap:8px}.m1-explorer-title-row h1{flex-basis:100%}}
