@@ -3,7 +3,7 @@ export type Kind='number'|'text'|'boolean';
 export type SemanticType='number'|'text'|'boolean'|'date'|'period'|'mixed';
 export type AnalysisRole='identifier'|'category'|'time'|'measure'|'unit'|'base'|'status'|'other';
 export type Field=Column & {kind:Kind;semanticType?:SemanticType;analysisRole?:AnalysisRole};
-export const isMeasure=(c:Field)=>c.kind==='number'&&(c.analysisRole?c.analysisRole==='measure':c.role==='value'||c.role==='dimension')&&c.semanticType!=='date'&&c.semanticType!=='period';
+export const isMeasure=(c:Field)=>c.kind==='number'&&(c.analysisRole?c.analysisRole==='measure':!['time','unit','status','source'].includes(c.role)&&!['date','period'].includes(c.semanticType??'')&&!/^(nam|year|month|quarter|date|time|thang|quy|ngay|ky|period|stt|id|code|ma)$/.test(c.label.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase().trim()));
 export type Frame={name:string;source:string;fields:Field[];rows:Observation[];notes:string[];metadata?:Metadata};
 export type Step={label:string;frame:Frame};
 // Shared missing-value policy. Ambiguous codes (NA, -, ..., 999, 0) require an explicit conversion.
