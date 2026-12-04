@@ -106,7 +106,7 @@ function ArticleTile({article, saved, onSave, onOpen, lead = false}: {
           aria-label={`Đọc bài gốc, ${article.title}`}>Đọc bài gốc <Glyph name="open_in_new"/></a>
         {dataset && <Link to={`/datasets/${dataset}`} title="Mở bộ V05.01 trong Kho dữ liệu">Dữ liệu liên quan</Link>}
         <button type="button" className="mk-inline" onClick={() => downloadContext(article)}
-          aria-label={`Tải ngữ cảnh cho M4, ${article.title}`}>Tải ngữ cảnh cho M4</button>
+          title="Dùng trong Trợ lý AI" aria-label={`Tải ngữ cảnh cho Trợ lý AI, ${article.title}`}>Tải ngữ cảnh</button>
       </div>
     </div>
   </article>;
@@ -267,11 +267,11 @@ export default function News() {
       <div className="mk-section-title"><h2>Tin theo chủ đề đang theo dõi</h2>
         {newFollowed.length > 0 && <button className="mk-inline" type="button" onClick={clearAlerts}>Đánh dấu đã xem</button>}
       </div>
-      {follows.size === 0 ? <p>Chọn chủ đề quan tâm trong <Link to="/news/trends">Chủ đề nổi bật</Link> để nhận cập nhật khi mở bảng tin.</p>
+      {follows.size === 0 ? <p>Chưa theo dõi chủ đề nào. <Link to="/news/trends">Chọn chủ đề</Link></p>
         : newFollowed.length > 0 ? <ul>{newFollowed.map(article => <li key={article.id}>
           <a href={article.url} target="_blank" rel="noreferrer" onClick={() => open(article)}>{article.title}</a>
           <small> {sources[article.source].short}, {formatDate(article.published)}</small>
-        </li>)}</ul> : <p>Chưa có tin mới kể từ lần theo dõi hoặc đánh dấu đã xem.</p>}
+        </li>)}</ul> : <p>Chưa có tin mới.</p>}
     </section>}
     {notice && <p className="mk-sr" role="status">{notice}</p>}
 
@@ -410,7 +410,7 @@ function Analytics({items, range}: {items: Article[]; range: string}) {
     </section>
     <div className="mk-columns">
       <section className="mk-panel"><h2>Phân bố theo chủ đề</h2><Bars data={byTopic} filter="topic"/><p className="mk-muted">Một tin có thể xuất hiện ở nhiều chủ đề.</p></section>
-      <section className="mk-panel"><h2>Phân bố theo lĩnh vực</h2><Bars data={byIndustry} filter="industry"/><p className="mk-muted">Mỗi tin thuộc một lĩnh vực chính.</p></section>
+      <section className="mk-panel"><h2>Phân bố theo lĩnh vực</h2><Bars data={byIndustry} filter="industry"/></section>
     </div>
   </div>;
 }

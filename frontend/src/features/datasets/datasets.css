@@ -155,7 +155,7 @@
 .m1-card-top,.m1-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .m1-domain-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:#E2F2FA;color:#005A9C}
 .m1-domain-icon .glyph{font-size:30px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 32}
-.m1-domain-code{font:500 13px var(--font-data);color:#597E9D}
+
 .m1-domain-card h3{font:700 18px/1.35 var(--font-heading);letter-spacing:0;margin:0}
 .m1-domain-card p{font-size:12px;line-height:1.65;color:var(--muted);flex:1}
 .m1-card-bottom{font:400 11px var(--font-ui);color:#546B80;margin-top:auto}
@@ -257,9 +257,9 @@
 .m1-oecd-explorer .ds-tabs button[aria-selected=true]{background:#e7f0fa;border-bottom:3px solid #005a9c}
 .m1-explorer-content{padding:16px;min-width:0}
 .m1-table-caption{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
-.m1-table-caption h2{font:600 16px/1.45 var(--font-heading);color:#1b365d;margin:0}
-.m1-table-caption p{font-size:12px;color:#617587;margin:4px 0 0}
-.m1-table-caption>.ds-small{text-align:right;max-width:28%;line-height:1.5}
+
+
+
 .m1-oecd-explorer .m1-observation-scroll{max-height:min(64vh,680px);min-height:0;overflow:auto;border-color:#cbdbe8;border-radius:6px;scrollbar-width:thin}
 .m1-oecd-explorer .ds-observation-table{font-size:13px;width:100%;border-collapse:separate;border-spacing:0;table-layout:auto}
 .m1-oecd-explorer .ds-observation-table th{position:sticky;top:0;z-index:1;background:#1b365d;color:white;font-size:12px;border-right:1px solid #395572;padding:11px 12px}
@@ -276,7 +276,7 @@
 .m1-oecd-explorer .ds-pagination{padding:13px 0 0}
 .m1-oecd-explorer .ds-info,.m1-oecd-explorer .ds-chart{border:0;border-radius:0;padding:4px}
 @media(max-width:1250px){.m1-oecd-explorer .m1-explorer-layout{grid-template-columns:235px minmax(0,1fr);gap:12px}.m1-oecd-explorer .ds-meta-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:900px){.m1-oecd-explorer .m1-explorer-layout{grid-template-columns:minmax(0,1fr)}.m1-oecd-explorer .m1-explorer-layout .ds-filter{max-height:none}.m1-oecd-explorer .ds-meta-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.m1-oecd-explorer .ds-toolbar-right{margin-left:0}.m1-explorer-options{max-height:220px}.m1-table-caption{flex-wrap:wrap}.m1-table-caption>.ds-small{max-width:100%;text-align:left}}
+@media(max-width:900px){.m1-oecd-explorer .m1-explorer-layout{grid-template-columns:minmax(0,1fr)}.m1-oecd-explorer .m1-explorer-layout .ds-filter{max-height:none}.m1-oecd-explorer .ds-meta-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.m1-oecd-explorer .ds-toolbar-right{margin-left:0}.m1-explorer-options{max-height:220px}.m1-table-caption{flex-wrap:wrap}}
 @media(max-width:540px){.m1-explorer-heading{padding:16px}.m1-oecd-explorer .ds-meta-strip{grid-template-columns:1fr}.m1-oecd-explorer .ds-meta-strip>div{border-right:0}.m1-explorer-content{padding:10px}.m1-oecd-explorer .ds-tabs{padding:0 6px;gap:2px}.m1-oecd-explorer .ds-toolbar,.m1-applied{padding:10px}.m1-oecd-explorer .ds-tabs button{padding:10px 7px;font-size:12px}}
 
 /* Desktop-style shortcuts confined to the dimension option list. */
