@@ -280,3 +280,22 @@
 @media(max-width:1250px){.m1-oecd-explorer .m1-explorer-layout{grid-template-columns:235px minmax(0,1fr);gap:12px}.m1-oecd-explorer .ds-meta-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.m1-oecd-explorer .m1-explorer-layout{grid-template-columns:minmax(0,1fr)}.m1-oecd-explorer .m1-explorer-layout .ds-filter{max-height:none}.m1-oecd-explorer .ds-meta-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.m1-oecd-explorer .ds-toolbar-right{margin-left:0}.m1-explorer-options{max-height:220px}.m1-table-caption{flex-wrap:wrap}.m1-table-caption>.ds-small{max-width:100%;text-align:left}}
 @media(max-width:540px){.m1-explorer-heading{padding:16px}.m1-oecd-explorer .ds-meta-strip{grid-template-columns:1fr}.m1-oecd-explorer .ds-meta-strip>div{border-right:0}.m1-explorer-content{padding:10px}.m1-oecd-explorer .ds-tabs{padding:0 6px;gap:2px}.m1-oecd-explorer .ds-toolbar,.m1-applied{padding:10px}.m1-oecd-explorer .ds-tabs button{padding:10px 7px;font-size:12px}}
+
+/* Desktop-style shortcuts confined to the dimension option list. */
+.m1-explorer-options .m1-fast-option{display:flex;width:100%;border:0;border-bottom:1px solid #edf2f6;background:white;color:#1b365d;text-align:left;font:400 13px/1.5 var(--font-ui);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:pan-y;align-items:flex-start;gap:8px}
+.m1-explorer-options .m1-fast-option:focus-visible{outline:2px solid #005a9c;outline-offset:-2px;background:#f0f8fc}
+.m1-explorer-options .m1-fast-option:hover{background:#f0f8fc}
+.m1-explorer-options .m1-fast-option.is-checked{background:#e7f0fa;color:#005a9c}
+.m1-explorer-options .m1-fast-option>.m1-fast-check{flex:0 0 15px;width:15px;height:15px;border:1px solid #8093a4;border-radius:3px;background:#fff;margin-top:3px;display:grid;place-items:center}
+.m1-explorer-options .m1-fast-option.is-checked>.m1-fast-check{background:#005a9c;border-color:#005a9c;color:white}
+.m1-fast-check .glyph{font-size:13px;line-height:1}
+.m1-explorer-options.is-dragging,.m1-explorer-options.is-dragging .m1-fast-option{cursor:crosshair}
+.m1-fast-help{margin-top:6px;font:400 11px/1.55 var(--font-ui);color:#617587}
+.m1-fast-help summary{cursor:pointer;color:#005a9c;font-weight:500}
+.m1-fast-help p{margin:6px 0 0}
+.m1-fast-menu{position:fixed;z-index:2000;width:240px;max-width:calc(100vw - 16px);padding:5px;background:#fff;border:1px solid #c6d6e4;border-radius:8px;box-shadow:0 8px 30px #1b365d30;color:#1b365d;font:400 12px var(--font-ui,Arial,sans-serif)}
+.m1-fast-menu-title{padding:7px 9px;border-bottom:1px solid #e1e9f0;margin-bottom:3px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m1-fast-menu button{display:flex;align-items:center;gap:8px;text-align:left;width:100%;border:0;background:transparent;color:inherit;padding:7px 9px;border-radius:4px;font:inherit;cursor:pointer}
+.m1-fast-menu button:hover,.m1-fast-menu button:focus-visible{background:#e7f0fa;color:#005a9c;outline:0}
+.m1-fast-menu button:disabled{opacity:.4;cursor:default}
+.m1-fast-menu button .glyph{font-size:17px;color:#005a9c}
