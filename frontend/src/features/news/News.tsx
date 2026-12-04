@@ -121,7 +121,7 @@ function SearchFilters({filters, setFilter, clear}: {
       <label className="mk-search">
         <Glyph name="search"/>
         <input type="search" aria-label="Tìm tin thị trường" value={filters.query} maxLength={130}
-          onChange={event => setFilter('q', event.target.value)} placeholder="Tìm tin, nguồn hoặc ngành"/>
+          onChange={event => setFilter('q', event.target.value)} placeholder="Tìm bài viết"/>
       </label>
       <button type="button" className="mk-button mk-filter-toggle" aria-expanded={expanded} aria-controls="mk-filter-fields"
         onClick={() => setExpanded(value => !value)}><Glyph name="tune"/> Bộ lọc{active > 0 ? ` · ${active}` : ''}</button>

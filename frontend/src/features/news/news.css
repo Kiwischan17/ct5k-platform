@@ -186,7 +186,6 @@
   .mk-feed-title { margin-top: .85rem; }
   .mk-filter-top .mk-search { flex-basis: 7rem; }
   .mk-search { padding-inline: .45rem; gap: .2rem; }
-  .mk-search input { font-size: .9rem; }
   .mk-photo-hero { aspect-ratio: 4/2.65; }
   .mk-photo-rail { width: clamp(3.75rem, 17vw, 5rem); }
   .mk-kpis { grid-template-columns: repeat(2, minmax(0,1fr)); }
