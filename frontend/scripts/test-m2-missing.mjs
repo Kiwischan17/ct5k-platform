@@ -1,0 +1,27 @@
+// Run from frontend: node scripts/test-m2-missing.mjs
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import ts from 'typescript';
+const code=ts.transpileModule(fs.readFileSync(new URL('../src/features/analytics/engine.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+const {missing,canonicalCell,rowsToFrame,profile,transform,stats,vals}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+for(const x of [null,undefined,'','   ','N/A',' #N/A ','NaN',NaN,'NULL','<NA>'])assert.equal(missing(x),true,String(x));
+for(const x of [0,'0',false,'false','NA','-','...',999,-999,'#DIV/0!',Infinity])assert.equal(missing(x),false,String(x));
+assert.equal(canonicalCell('N/A'),null);
+const f=rowsToFrame('test','CSV',[['A','B'],[0,'ok'],['N/A','NA'],['10','#DIV/0!'],['',''],[20,'-'],['','']]);
+assert.equal(f.rows.length,5);
+assert.equal(f.fields[0].kind,'number');
+assert.equal(profile(f)[0].missing,2);
+assert.equal(profile(f)[1].missing,1);
+assert.equal(profile(f)[1].suspect,2);
+assert.equal(profile(f)[1].invalid,1);
+assert.equal(stats(vals(f,'c0')).mean,10);
+const g=transform(f,{op:'mark-missing',key:'c1',arg:'NA',other:'',group:''});
+assert.equal(profile(g)[1].missing,2);
+assert.equal(profile(f)[1].missing,1);
+const filled=transform(f,{op:'fill-mean',key:'c0',arg:'',other:'',group:''});
+assert.equal(profile(filled)[0].missing,0);
+assert.equal(filled.rows[0].c0,0);
+assert.equal(filled.rows[1].c0,10);
+const dropped=transform(f,{op:'drop-missing',key:'c0',arg:'',other:'',group:''});
+assert.equal(dropped.rows.length,3);
+console.log('M2 missing-value tests passed');
