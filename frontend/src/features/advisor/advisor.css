@@ -174,3 +174,30 @@
 .m4-final .m4-composer-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.25rem .75rem;margin:.45rem .35rem 0;font-size:.72rem;color:var(--muted);line-height:1.4}
 .m4-final .m4-composer-privacy{font-size:.7rem;color:var(--muted);margin:.3rem .35rem 0;line-height:1.4}
 @media(max-width:38rem){.m4-final .m4-chat{min-height:28rem}.m4-final .m4-chat-composer{padding:.6rem}.m4-final .m4-composer-settings summary{font-size:.75rem}}
+
+/* M4 workspace: stable viewport, independent panels and a non-sticky composer.
+   The shared outer page remains scrollable so the institutional footer is reachable. */
+@media screen {
+  .ct5k-shell > main > .m4-final{display:flex;flex-direction:column;height:calc(100% - 46px);min-height:26rem;min-width:0}
+  .m4-final .m4-heading,.m4-final .m4-mobile-nav{flex-shrink:0}
+  .m4-final .m4-layout{flex:1;min-height:0;min-width:0;grid-template-rows:minmax(0,1fr);align-items:stretch}
+  .m4-final .m4-pane{display:flex;flex-direction:column;min-height:0;min-width:0}
+  .m4-final .m4-pane-title{flex-shrink:0}
+  .m4-final .m4-pane-body{flex:1 1 0;min-height:0;max-height:none;overflow:auto;overscroll-behavior-y:auto;scrollbar-gutter:stable}
+  .m4-final .m4-chat{min-height:0;overflow:visible}
+  .m4-final .m4-conversation{flex:1 1 0;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior-y:auto;scroll-behavior:auto;scrollbar-gutter:stable}
+  .app-shell .m4-final .m4-pane-body,.app-shell .m4-final .m4-conversation{overscroll-behavior-y:auto}
+  .m4-final .m4-chat-composer{position:relative;bottom:auto;flex:0 0 auto;margin-top:0;z-index:3}
+  .m4-final .m4-composer-box{box-shadow:0 2px 8px #1b365d0b}
+  .m4-final .m4-composer-box:focus-within{box-shadow:none}
+  @media(max-width:65rem){
+    .m4-final .m4-layout{grid-template-columns:minmax(0,1fr)}
+    .m4-final .m4-layout:not([data-panel='sources']) .m4-sources,
+    .m4-final .m4-layout:not([data-panel='chat']) .m4-chat,
+    .m4-final .m4-layout:not([data-panel='studio']) .m4-studio{display:none}
+  }
+  @media(max-height:620px){
+    .ct5k-shell > main > .m4-final{min-height:28rem}
+    .m4-final .m4-heading{padding:.65rem 1rem;margin-bottom:.5rem}
+  }
+}

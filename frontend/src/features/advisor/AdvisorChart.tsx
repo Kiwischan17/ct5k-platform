@@ -16,9 +16,20 @@ export default function AdvisorChart({answer}: {answer: Answer}) {
       yAxis: {type: 'value', minInterval: 1},
       series: [{type: answer.chart, data: answer.evidence.map(item => Number(item.value)), barMaxWidth: 48}],
     });
-    const resize = new ResizeObserver(() => chart.resize());
-    resize.observe(ref.current);
-    return () => {resize.disconnect(); chart.dispose();};
+    const element = ref.current;
+    let width = element.clientWidth, height = element.clientHeight, frame = 0;
+    const resize = new ResizeObserver(() => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const nextWidth = element.clientWidth, nextHeight = element.clientHeight;
+        if (!nextWidth || !nextHeight || (nextWidth === width && nextHeight === height)) return;
+        width = nextWidth; height = nextHeight;
+        chart.resize({width, height});
+      });
+    });
+    resize.observe(element);
+    return () => {resize.disconnect(); if (frame) cancelAnimationFrame(frame); chart.dispose();};
   }, [answer]);
   return <div ref={ref} className="m4-chart" role="img" aria-label="Biểu đồ của các giá trị trong bảng bằng chứng"/>;
 }
