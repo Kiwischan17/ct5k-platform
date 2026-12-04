@@ -9,7 +9,7 @@ export default function SiteFooter() {
       <div className="footer-inner">
         <div className="footer-main">
           <div className="footer-intro">
-            <Link to="/" aria-label="CT5K Platform — Trang chủ"><Brand/></Link>
+            <Link to="/" aria-label="CT5K Platform - Trang chủ"><Brand/></Link>
             <p>Hiểu thị trường, khám phá dữ liệu và mở rộng góc nhìn cùng CT5K.</p>
           </div>
           <nav className="footer-group" aria-label="Dữ liệu và phân tích">

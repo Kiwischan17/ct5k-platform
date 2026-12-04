@@ -102,10 +102,10 @@ function ArticleTile({article, saved, onSave, onOpen, lead = false}: {
       </div>
       <div className="mk-article-actions">
         <a href={article.url} target="_blank" rel="noreferrer" onClick={() => onOpen(article)}
-          aria-label={`Đọc bài gốc · ${article.title}`}>Đọc bài gốc <Glyph name="open_in_new"/></a>
+          aria-label={`Đọc bài gốc, ${article.title}`}>Đọc bài gốc <Glyph name="open_in_new"/></a>
         {dataset && <Link to={`/datasets/${dataset}`} title="Mở bộ V05.01 trong Kho dữ liệu">Dữ liệu liên quan</Link>}
         <button type="button" className="mk-inline" onClick={() => downloadContext(article)}
-          aria-label={`Tải ngữ cảnh cho M4 · ${article.title}`}>Tải ngữ cảnh cho M4</button>
+          aria-label={`Tải ngữ cảnh cho M4, ${article.title}`}>Tải ngữ cảnh cho M4</button>
       </div>
     </div>
   </article>;
@@ -124,7 +124,7 @@ function SearchFilters({filters, setFilter, clear}: {
           onChange={event => setFilter('q', event.target.value)} placeholder="Tìm bài viết"/>
       </label>
       <button type="button" className="mk-button mk-filter-toggle" aria-expanded={expanded} aria-controls="mk-filter-fields"
-        onClick={() => setExpanded(value => !value)}><Glyph name="tune"/> Bộ lọc{active > 0 ? ` · ${active}` : ''}</button>
+        onClick={() => setExpanded(value => !value)}><Glyph name="tune"/> Bộ lọc{active > 0 ? ` (${active})` : ''}</button>
       {(filters.query || active > 0) && <button className="mk-inline" type="button" onClick={clear}>Xóa bộ lọc</button>}
     </div>
     <div className="mk-selects" id="mk-filter-fields" hidden={!expanded}>
@@ -239,8 +239,8 @@ export default function News() {
   const personal = (isHistory ? user.history.map(item => item.article) : user.saved)
     .map(article => items.find(item => item.id === article.id) ?? article);
   const feedState = status === 'loading' ? 'Đang kiểm tra nguồn RSS…' : status === 'live' && checkedAt
-    ? `${liveSources.length}/${feedSources} nguồn RSS · ${checkedDate.format(new Date(checkedAt))}`
-    : checkedAt ? `RSS tạm gián đoạn · Lần nhận tin gần nhất ${checkedDate.format(new Date(checkedAt))}` : 'Bản tin đã lưu · 04/12/2026';
+    ? `${liveSources.length}/${feedSources} nguồn RSS (${checkedDate.format(new Date(checkedAt))})`
+    : checkedAt ? `RSS tạm gián đoạn. Lần nhận tin gần nhất: ${checkedDate.format(new Date(checkedAt))}` : 'Bản tin đã lưu (04/12/2026)';
 
   return <div className="mk-page">
     <div className="mk-hero">
@@ -269,7 +269,7 @@ export default function News() {
       {follows.size === 0 ? <p>Chọn chủ đề quan tâm trong <Link to="/news/trends">Chủ đề nổi bật</Link> để nhận cập nhật khi mở bảng tin.</p>
         : newFollowed.length > 0 ? <ul>{newFollowed.map(article => <li key={article.id}>
           <a href={article.url} target="_blank" rel="noreferrer" onClick={() => open(article)}>{article.title}</a>
-          <small> · {sources[article.source].short} · {formatDate(article.published)}</small>
+          <small> {sources[article.source].short}, {formatDate(article.published)}</small>
         </li>)}</ul> : <p>Chưa có tin mới kể từ lần theo dõi hoặc đánh dấu đã xem.</p>}
     </section>}
     {notice && <p className="mk-sr" role="status">{notice}</p>}
@@ -278,7 +278,7 @@ export default function News() {
       <SearchFilters filters={filters} setFilter={setFilter} clear={clearFilters}/>
       {filters.dataset && <div className="mk-context">
         <Glyph name="database"/>
-        <span>Tin liên quan đến {filters.dataset === 'nso-v05-01' ? 'bộ V05.01 · Doanh nghiệp thành lập mới' : 'bộ dữ liệu đang xem'}</span>
+        <span>Tin liên quan đến {filters.dataset === 'nso-v05-01' ? 'bộ V05.01 (Doanh nghiệp thành lập mới)' : 'bộ dữ liệu đang xem'}</span>
         <button className="mk-inline" onClick={() => setFilter('dataset', '')}>Bỏ phạm vi</button>
       </div>}
       <div className="mk-section-title mk-feed-title">
@@ -294,7 +294,7 @@ export default function News() {
           <ul>{headlines.map(article => <li key={article.id}>
             <a href={article.url} target="_blank" rel="noreferrer" onClick={() => open(article)}>
               <ArticlePhoto article={article} variant="rail"/>
-              <span><small>{sources[article.source].short} · {formatDate(article.published)}</small><strong>{article.title}</strong></span>
+              <span><small>{sources[article.source].short}, {formatDate(article.published)}</small><strong>{article.title}</strong></span>
             </a>
             <button className="mk-save" type="button" aria-pressed={savedIds.has(article.id)}
               aria-label={savedIds.has(article.id) ? 'Bỏ lưu tin' : 'Lưu tin'} onClick={() => save(article)}>
@@ -374,7 +374,7 @@ function Analytics({items, range}: {items: Article[]; range: string}) {
   const activity = days !== 90 ? daily : daily.reduce<Count[]>((bins, item, index) => {
     if (index % 7 === 0) {
       const last = daily[Math.min(index + 6, daily.length - 1)];
-      bins.push({key: item.key, label: `${item.label}–${last.label}`, count: 0});
+      bins.push({key: item.key, label: `${item.label}-${last.label}`, count: 0});
     }
     bins[bins.length - 1].count += item.count;
     return bins;
@@ -391,7 +391,7 @@ function Analytics({items, range}: {items: Article[]; range: string}) {
       <div><small>Chủ đề có tin</small><strong>{byTopic.length}</strong></div>
     </div>
     <section className="mk-panel">
-      <h2>Tần suất đăng tin · {days} ngày gần đây</h2>
+      <h2>Tần suất đăng tin trong {days} ngày gần đây</h2>
       <p className="mk-muted">Đếm theo {days === 90 ? 'nhóm 7 ngày' : 'ngày'} công bố của nguồn, giờ Việt Nam.</p>
       <div className={`mk-frequency ${days === 30 ? 'is-long' : days === 90 ? 'is-week' : ''}`} aria-label="Số tin theo ngày">
         {activity.map((item, index) => <div key={item.key} aria-label={`${item.label}: ${item.count} tin`}>
@@ -401,7 +401,7 @@ function Analytics({items, range}: {items: Article[]; range: string}) {
         </div>)}
       </div>
       <details className="mk-count-table"><summary>Xem số tin theo kỳ</summary><ul>
-        {activity.map(item => <li key={item.key}>{item.label} · {item.count} tin</li>)}
+        {activity.map(item => <li key={item.key}>{item.label}: {item.count} tin</li>)}
       </ul></details>
     </section>
     <div className="mk-columns">
@@ -424,7 +424,7 @@ function Sources({items, status, liveSources}: {items: Article[]; status: Feed['
           <SourceMark id={key}/>
           <h3>{source.name}</h3>
           <p>{source.description}</p>
-          <small>{mode} · {count} tin</small>
+          <small>{mode} ({count} tin)</small>
           <div className="mk-article-actions">
             <Link to={urlFor({source: key})}>Tin từ nguồn này</Link>
             <a href={source.url} target="_blank" rel="noreferrer">Trang nguồn <Glyph name="open_in_new"/></a>
