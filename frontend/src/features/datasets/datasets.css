@@ -126,7 +126,7 @@
 .m1-shell .sidebar a{color:#EDF7FF;transition:background .16s ease,transform .16s ease}
 .m1-shell .sidebar a.active{background:#286F9F;color:#fff}
 .m1-shell .sidebar a:hover{background:#285276;color:white}
-.m1-shell main{padding-top:32px}
+.m1-shell > main{padding-top:32px}
 .m1-discovery-hero{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,30%);align-items:center;gap:20px;padding:clamp(22px,4vw,42px);border:1px solid #D9EAF4;border-radius:22px;background:linear-gradient(120deg,#fff 15%,#F0F8FC 73%,#E0F3FB);min-height:270px}
 .m1-intro{z-index:1;min-width:0}
 .m1-kicker{font:600 11px var(--font-ui);color:#005A9C;letter-spacing:.12em}
@@ -196,7 +196,7 @@
 .m1-explorer-layout .ds-filter-actions button{flex:0 1 auto;min-width:75px}
 @media(min-width:1500px){.m1-domain-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.m1-domain-card{min-height:245px}}
 @media(max-width:1100px){.m1-domain-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.m1-discovery-hero{grid-template-columns:1fr;padding:20px;min-height:0}.m1-art{display:none}.m1-domain-grid{grid-template-columns:1fr}.m1-domain-card{min-height:175px}.m1-topic-banner{padding:16px;gap:12px}.m1-topic-banner-icon{width:45px;height:45px}.m1-topic-banner-icon .glyph{font-size:28px}.m1-row-count{display:none}.m1-search-form .ds-primary span:not(.glyph){display:none}.m1-explorer-layout .ds-filter{grid-template-columns:1fr}.m1-shell main{padding-top:20px}}
+@media(max-width:700px){.m1-discovery-hero{grid-template-columns:1fr;padding:20px;min-height:0}.m1-art{display:none}.m1-domain-grid{grid-template-columns:1fr}.m1-domain-card{min-height:175px}.m1-topic-banner{padding:16px;gap:12px}.m1-topic-banner-icon{width:45px;height:45px}.m1-topic-banner-icon .glyph{font-size:28px}.m1-row-count{display:none}.m1-search-form .ds-primary span:not(.glyph){display:none}.m1-explorer-layout .ds-filter{grid-template-columns:1fr}.m1-shell > main{padding-top:20px}}
 @media(prefers-reduced-motion:reduce){.m1-domain-card,.m1-topic-row,.m1-circle-arrow{transition:none}.m1-domain-card:hover,.m1-topic-row:hover{transform:none}}
 
 /* Dataset detail — OECD-inspired explorer, scoped to the detail workspace. */
@@ -299,3 +299,16 @@
 .m1-fast-menu button:hover,.m1-fast-menu button:focus-visible{background:#e7f0fa;color:#005a9c;outline:0}
 .m1-fast-menu button:disabled{opacity:.4;cursor:default}
 .m1-fast-menu button .glyph{font-size:17px;color:#005a9c}
+
+/* Keep the filter controls in view without shifting the result area. */
+@media screen and (min-width: 901px) {
+ .m1-oecd-explorer .m1-explorer-layout > .ds-filter {
+   position: sticky;
+   top: 0;
+   align-self: start;
+   max-height: calc(100dvh - 108px);
+   overflow-y: auto;
+   scrollbar-gutter: stable;
+   overscroll-behavior-y: contain;
+ }
+}
