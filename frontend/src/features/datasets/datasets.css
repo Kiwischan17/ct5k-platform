@@ -150,7 +150,7 @@
 .m1-inline-link .glyph{font-size:18px}
 .m1-domain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .m1-domain-card{display:flex;flex-direction:column;gap:14px;min-height:218px;border:1px solid #DCE7EF;border-radius:16px;padding:19px;background:linear-gradient(155deg,#fff,#F4FAFD);transition:transform .2s,border-color .2s,box-shadow .2s}
-.m1-domain-card:nth-child(2){background:linear-gradient(155deg,#F1F8FF,#E7F0FA);border-color:#B9D9EB}
+
 .m1-domain-card:hover{transform:translateY(-4px);border-color:#60C1E5;box-shadow:0 10px 30px #1B365D10;color:var(--ink)}
 .m1-card-top,.m1-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .m1-domain-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:#E2F2FA;color:#005A9C}
