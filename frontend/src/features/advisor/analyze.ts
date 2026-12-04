@@ -27,8 +27,8 @@ type Preferences = {
 const formatPercent = new Intl.NumberFormat('vi-VN', {maximumFractionDigits: 2});
 const semantic = (value: unknown) => normalize(value).replace(/[^a-z0-9]+/g, ' ').trim();
 const contains = (text: string, phrase: string) => ` ${text} `.includes(` ${phrase} `);
-const comparison = /\b(so sanh|thay doi|chenh lech|ti le tang|tang bao nhieu|giam bao nhieu|tang truong|so voi|tang hay giam)\b/;
-const trend = /\b(xu huong|qua cac nam|qua thoi gian|dien bien|giai doan|chuoi so lieu)\b/;
+const comparison = /\b(so sanh|thay doi|chenh lech|ti le tang|ty le tang|tang bao nhieu|giam bao nhieu|tang truong|so voi|tang hay giam|tang bao nhieu phan tram)\b/;
+const trend = /\b(ve bieu do|truc quan hoa|xu huong|qua cac nam|qua thoi gian|dien bien|giai doan|chuoi so lieu)\b/;
 const summary = /\b(tom tat|mo ta|thong ke|trung binh|gia tri lon nhat|gia tri nho nhat)\b/;
 const lookup = /\b(bao nhieu|may|tra cuu|gia tri|la gi|con nam)\b/;
 const unsupported = /\b(du bao|du doan|nguyen nhan|tai sao|chung minh|tuong quan|hoi quy|kiem dinh|cong thuc excel|co phieu|xep hang|thi phan)\b/;
