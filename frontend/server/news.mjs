@@ -1,9 +1,10 @@
 import {XMLParser, XMLValidator} from 'fast-xml-parser';
+import {decodeHTML, decodeHTMLAttribute} from 'entities';
 import {canonicalLink, classify, publisherImage, sources} from '../src/features/news/catalog.mjs';
 
 const feeds = Object.entries(sources).filter(([, source]) => source.feed);
 const byteLimit = 512_000;
-const maxItems = 30;
+const maxItems = 40;
 
 function publishedDate(value) {
   if (typeof value !== 'string') return null;
@@ -35,6 +36,17 @@ function itemImage(value, source) {
     .find(Boolean);
 }
 
+function descriptionImage(description, source) {
+  if (typeof description !== 'string') return null;
+  // Some publishers include the thumbnail in the RSS description, instead of a media field.
+  const images = description.slice(0, 20_000).matchAll(/<img\b[^<>]*?\ssrc\s*=\s*(?:"([^"]+)"|'([^']+)')/gi);
+  for (const image of images) {
+    const url = publisherImage(decodeHTMLAttribute(image[1] ?? image[2]), source);
+    if (url) return url;
+  }
+  return null;
+}
+
 export function parseNewsFeed(xml, source = 'gov') {
   if (/<!\s*(?:DOCTYPE|ENTITY)/i.test(xml) || XMLValidator.validate(xml) !== true) throw Error('Invalid RSS');
   const parsed = new XMLParser({parseTagValue: false, processEntities: true, ignoreAttributes: false}).parse(xml);
@@ -44,16 +56,16 @@ export function parseNewsFeed(xml, source = 'gov') {
   for (const item of items.slice(0, maxItems)) {
     const url = canonicalLink(item.link, source);
     const published = publishedDate(item.pubDate);
-    const title = typeof item.title === 'string' ? item.title.replace(/\s+/g, ' ').trim().slice(0, 280) : '';
+    const title = typeof item.title === 'string' ? decodeHTML(item.title).replace(/\s+/g, ' ').trim().slice(0, 280) : '';
     if (!url || !published || !title || articles.has(url)) continue;
-    const thumbnail = itemImage(item['media:thumbnail'], source);
+    const thumbnail = itemImage(item['media:thumbnail'], source) ?? descriptionImage(item.description, source);
     const image = itemImage(item['media:content'], source) ?? itemImage(item.enclosure, source) ?? thumbnail;
     articles.set(url, {id: url, url, title, source, published, image, thumbnail, ...classify(title)});
   }
   return [...articles.values()];
 }
 
-async function readBounded(response) {
+async function readBounded(response, limit) {
   const reader = response.body?.getReader();
   if (!reader) throw Error('No feed');
   const decoder = new TextDecoder('utf-8', {fatal: true});
@@ -64,7 +76,7 @@ async function readBounded(response) {
       const {done, value} = await reader.read();
       if (done) return xml + decoder.decode();
       total += value.byteLength;
-      if (total > byteLimit) {
+      if (total > limit) {
         await reader.cancel();
         throw Error('Feed too large');
       }
@@ -75,13 +87,13 @@ async function readBounded(response) {
   }
 }
 
-async function fetchFeed(sourceId, feed, fetcher, now) {
+async function fetchFeed(sourceId, {feed, feedByteLimit = byteLimit}, fetcher, now) {
   const response = await fetcher(feed, {
     signal: AbortSignal.timeout(7500), redirect: 'error',
     headers: {Accept: 'application/rss+xml, application/xml, text/xml'},
   });
   if (!response.ok) throw Error('Feed unavailable');
-  const articles = parseNewsFeed(await readBounded(response), sourceId)
+  const articles = parseNewsFeed(await readBounded(response, feedByteLimit), sourceId)
     .filter(article => Date.parse(article.published) <= now);
   if (!articles.length) throw Error('Feed is empty');
   return {sourceId, articles};
@@ -91,7 +103,7 @@ export function createNewsHandler({fetcher = fetch, now = Date.now} = {}) {
   return async request => {
     if (request.method !== 'GET') return Response.json({error: 'Chỉ hỗ trợ tra cứu tin.'}, {status: 405, headers: {Allow: 'GET'}});
     const timestamp = now();
-    const results = await Promise.allSettled(feeds.map(([id, source]) => fetchFeed(id, source.feed, fetcher, timestamp)));
+    const results = await Promise.allSettled(feeds.map(([id, source]) => fetchFeed(id, source, fetcher, timestamp)));
     const loaded = results.flatMap(result => result.status === 'fulfilled' ? [result.value] : []);
     if (!loaded.length) return Response.json({error: 'Chưa đọc được RSS.'}, {
       status: 503, headers: {'Cache-Control': 'no-store'},
