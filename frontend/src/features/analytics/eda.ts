@@ -1,4 +1,4 @@
-import {numeric,missing,stats,type Frame} from './engine';
+import {numeric,missing,stats,growthRate,type Frame} from './engine';
 import type {Observation} from '../datasets/dataSource';
 
 const finite=(x:number)=>Number.isFinite(x)?x:null;
@@ -46,7 +46,7 @@ export function annualSeries(rows:Observation[],time:string,key:string,window:nu
  const base=sorted[0],last=sorted.at(-1),byYear=new Map(sorted.map(p=>[p.year,p.value]));
  const series=sorted.map(p=>{const prev=byYear.get(p.year-1),v=p.value,initial=base?.value;
   const ma=Array.from({length:window},(_,i)=>byYear.get(p.year-i));
-  return {...p,yoy:v!==null&&prev!=null&&prev>0&&v>=0?finite(100*(v/prev-1)):null,base:v!==null&&initial!=null&&initial>0&&v>=0?finite(100*(v/initial-1)):null,index:v!==null&&initial!=null&&initial>0&&v>=0?finite(100*v/initial):null,
+  return {...p,yoy:growthRate(v,prev??null),base:growthRate(v,initial??null),index:v!==null&&initial!=null&&initial>0&&v>=0?finite(100*v/initial):null,
    moving:ma.every((x):x is number=>x!=null)?finite(ma.reduce((a,b)=>a+b,0)/window):null}
  });
  const cagr=base&&last&&last.year>base.year&&base.value!==null&&base.value>0&&last.value!==null&&last.value>=0?finite(100*((last.value/base.value)**(1/(last.year-base.year))-1)):null;
