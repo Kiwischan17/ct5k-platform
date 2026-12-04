@@ -19,13 +19,14 @@ type Exchange = {id: string; question: string; answer: Answer};
 type Panel = 'sources' | 'chat' | 'studio';
 type Study = {exchange: Exchange; title: string; text: string};
 
-async function geminiNote(question: string, answer: Answer, intent: 'advisor' | 'report') {
+async function geminiNote(question: string, answer: Answer, intent: 'advisor' | 'report', history: Exchange[] = []) {
   const response = await fetch('/api/m4', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
-    signal: AbortSignal.timeout(12_000),
+    signal: AbortSignal.timeout(22_000),
     body: JSON.stringify({
       intent, question, answer: answer.text.slice(0, 2200),
+      history: history.slice(-4).map(turn => ({question: turn.question.slice(0, 1000), answer: `${turn.answer.text}\n${turn.answer.ai ?? ''}`.slice(0, 1800)})),
       evidence: answer.evidence.slice(0, 8).map(item =>
         `${item.label} · ${item.value} · ${item.citation.title} · ${item.citation.reference ?? ''}`.slice(0, 1000),
       ),
@@ -237,7 +238,7 @@ export default function Advisor() {
       setExchanges(items => [...items, exchange]);
       if (cloudOn && cloudAvailable) {
         try {
-          const ai = await geminiNote(content, answer, 'advisor');
+          const ai = await geminiNote(content, answer, 'advisor', exchanges);
           setExchanges(items => items.map(item => item.id === exchange.id ? {...item, answer: {...answer, ai}} : item));
         } catch (reason) {
           setMessage(reason instanceof Error ? reason.message : 'Tạm thời chưa có phần diễn giải Gemini.');
@@ -270,7 +271,7 @@ export default function Advisor() {
     if (cloudOn && cloudAvailable) {
       setReportBusy(true);
       try {
-        const note = await geminiNote(exchange.question, answer, 'report');
+        const note = await geminiNote(exchange.question, answer, 'report', exchanges.slice(0, Math.max(0, exchanges.findIndex(item => item.id === exchange.id))));
         setReport(item => item?.exchange.id === exchange.id
           ? {...item, text: `${item.text}\n\n**Gợi ý diễn giải cho báo cáo**\n${note}`} : item);
       } catch (reason) {
@@ -363,7 +364,7 @@ export default function Advisor() {
               <p className="m4-muted">Nguồn · {exchange.answer.source.href
                 ? <Link className="m4-link" to={exchange.answer.source.href}>{exchange.answer.source.title}</Link>
                 : exchange.answer.source.title} · {exchange.answer.source.publisher}</p>
-              {exchange.answer.ai && <div className="m4-ai-note"><strong>Diễn giải Gemini</strong><p>{exchange.answer.ai}</p></div>}
+              {exchange.answer.ai && <div className="m4-ai-note"><strong>Diễn giải Gemini</strong><div style={{whiteSpace: 'pre-wrap', overflowWrap: 'anywhere'}}>{exchange.answer.ai}</div></div>}
               {exchange.answer.limits.map(note => <p className="m4-muted" key={note}>{note}</p>)}
               <div className="m4-reply-actions">
                 <button className="m4-inline" onClick={() => pin(exchange)}>Xem trong Studio</button>
