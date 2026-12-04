@@ -14,8 +14,8 @@ export const provider:DatasetProvider={
  async read(id){if(!byId.has(id))throw Error('Không tìm thấy bộ dữ liệu.');const read=tables['./registry/'+id+'/rows.json'];if(!read)throw Error('Chưa có tệp dữ liệu cho bộ này.');return read()}
 };
 export const normalize=(s:unknown)=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().trim();
-export const text=(v:Cell|undefined)=>v===null||v===undefined?'—':String(v);
-export const period=(m:Metadata)=>m.years.length?Math.min(...m.years)+'–'+Math.max(...m.years):'Chưa xác minh';
+export const text=(v:Cell|undefined)=>v===null||v===undefined?'-':String(v);
+export const period=(m:Metadata)=>m.years.length?Math.min(...m.years)+'-'+Math.max(...m.years):'Chưa xác minh';
 export const options=(rows:Observation[],key:string)=>[...new Set(rows.map(r=>r[key]).filter(v=>v!==null&&v!==undefined&&v!=='' ).map(String))].sort((a,b)=>a.localeCompare(b,'vi',{numeric:true}));
 export type Selection=Record<string,string[]>;
 export function filterRows(rows:Observation[],selection:Selection){return rows.filter(row=>Object.entries(selection).every(([key,vals])=>!vals.length||vals.includes(String(row[key]??''))))}

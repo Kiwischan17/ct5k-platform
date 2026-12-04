@@ -35,7 +35,7 @@ export function prepare(rows:unknown[][],r:ImportRange){
 }
 export function toFrame(name:string,sheet:Sheet,r:ImportRange):Frame{
  const p=prepare(sheet.rows,r);
- const f=rowsToFrame(name+' · '+sheet.name,name,[p.headers,...p.data]);
+ const f=rowsToFrame(name+' ('+sheet.name+')',name,[p.headers,...p.data]);
  return {...f,notes:[...f.notes,'Phạm vi nhập: '+columnName(r.firstCol)+r.header+':'+columnName(r.lastCol)+r.lastRow+'. '+(r.hasHeader?'Tiêu đề '+r.headerRows+' hàng.':'Tên cột tự tạo.')+' Không tự điền ô gộp hay bỏ dòng chú thích.']};
 }
 export async function loadSheets(file:File):Promise<Sheet[]>{

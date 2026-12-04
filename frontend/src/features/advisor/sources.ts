@@ -80,7 +80,7 @@ async function readSpreadsheet(file: File, suffix: string) {
       return typeof value === 'object' && value !== null ? cell.text : value;
     });
   });
-  return rowsToFrame(`${file.name} · ${sheet.name}`, file.name, matrix);
+  return rowsToFrame(`${file.name} (${sheet.name})`, file.name, matrix);
 }
 
 export async function uploadedSource(file: File): Promise<Source> {
