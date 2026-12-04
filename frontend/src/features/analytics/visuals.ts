@@ -9,7 +9,7 @@ export const visualGroups=[
  ['Thống kê', [['scatter','scatter_plot','Phân tán'],['bubble','bubble_chart','Bong bóng'],['histogram','equalizer','Histogram'],['boxplot','candlestick_chart','Boxplot'],['heatmap','grid_on','Heatmap'],['radar','radar','Radar']]],
  ['Báo cáo', [['kpi','pin','Thẻ chỉ tiêu'],['table','table_view','Bảng'],['matrix','table_chart','Ma trận']]]
 ] as const;
-export const visualTypes=visualGroups.flatMap(([,items])=>[...items]);
+export const visualTypes:ReadonlyArray<readonly [string,string,string]>=visualGroups.flatMap<readonly [string,string,string]>(([,items])=>[...items]);
 export type VisualConfig=ChartConfig&{y2:string;size:string;close:string;low:string;high:string;order:string;filterKey:string;filterValue:string};
 export type VisualObject={id:string;frame:Frame;config:VisualConfig;width:number;height:number};
 export type VisualResult={kind:'error';message:string}|{kind:'chart';option:EChartsOption}|{kind:'table';headers:string[];rows:unknown[][]}|{kind:'metric';value:number|null};
@@ -39,7 +39,6 @@ export function changeVisualType(f:Frame,c:VisualConfig,type:string):VisualConfi
  if(['scatter','bubble'].includes(type)&&(!f.fields.some(x=>x.key===next.x&&isMeasure(x))||next.x===next.y))next.x=f.fields.find(x=>isMeasure(x)&&x.key!==next.y)?.key??'';
  if(!usesX(type))next.x='';
  else if(!next.x)next.x=defaultVisual(f).x;
- if(type==='kpi'&&next.method==='none')next.method='mean';
  if(type==='candle')next.method='none';
  return next;
 }
@@ -63,8 +62,9 @@ const finite=(v:number|null)=>v!==null&&Number.isFinite(v);
 export function buildVisual(frame:Frame,c:VisualConfig):VisualResult{
  const f=filteredFrame(frame,c),t=c.type,fields=f.fields,numbers=fields.filter(isMeasure);
  const exists=(key:string)=>fields.some(x=>x.key===key),num=(key:string)=>numbers.some(x=>x.key===key);
+ if(!visualTypes.some(v=>v[0]===t))return fail('Loại đối tượng chưa được hỗ trợ.');
  if(!f.rows.length)return fail('Không có dữ liệu phù hợp.');
- if(t==='table')return {kind:'table',headers:fields.map(x=>x.label),rows:f.rows.map(r=>fields.map(x=>r[x.key]))};
+ if(t==='table')return {kind:'table',headers:fields.map(x=>x.label),rows:f.rows.map(r=>fields.map(x=>r[x.key]!=null&&(x.role==='time'||['time','identifier','base'].includes(x.analysisRole??''))?String(r[x.key]):r[x.key]))};
  if(!num(c.y))return fail('Chọn biến định lượng.');
  if(usesX(t)&&!exists(c.x))return fail('Chọn trường dữ liệu cho danh mục hoặc trục X.');
  if(needsGroup(t)&&(!exists(c.group)||c.group===c.x||c.group===c.y))return fail('Chọn trường phân nhóm hoặc chiều thứ hai khác với các trường đã chọn.');
@@ -121,10 +121,10 @@ export function buildVisual(frame:Frame,c:VisualConfig):VisualResult{
  if(t==='waterfall'){
   if(series[0].values.some(v=>v===null))return fail('Thác nước cần giá trị biến động đầy đủ ở mỗi bước.');
   let running=0;const data=series[0].values.map((v,i)=>{const start=running;running+=v!;return [i,start,running,v!]});if(!Number.isFinite(running)||data.some(v=>!Number.isFinite(v[2])))return fail('Tổng lũy kế vượt phạm vi tính toán.');
-  return chart({...base,legend:{show:false},tooltip:{trigger:'item',confine:true,formatter:(p:{value:number[]})=>cats[p.value[0]]+': '+fmt(p.value[3])+' | Lũy kế: '+fmt(p.value[2])},xAxis:{type:'category',data:cats,axisLabel:{width:90,overflow:'truncate',hideOverlap:true}},yAxis:{type:'value',name:c.yTitle||nameOf(f,c.y)},series:[{type:'custom',data,encode:{x:0,y:[1,2]},renderItem:(_params:unknown,api:any)=>{const a=api.coord([api.value(0),api.value(1)]),b=api.coord([api.value(0),api.value(2)]),w=api.size([1,0])[0]*.64;return {type:'rect',shape:{x:a[0]-w/2,y:Math.min(a[1],b[1]),width:w,height:Math.abs(a[1]-b[1])},style:{fill:api.value(3)>=0?c.color:'#C45858'}}}}]});
+  return chart({...base,legend:{show:false},tooltip:{trigger:'item',confine:true,renderMode:'richText',formatter:(p:{value:number[]})=>cats[p.value[0]]+': '+fmt(p.value[3])+' | Lũy kế: '+fmt(p.value[2])},xAxis:{type:'category',data:cats,axisLabel:{width:90,overflow:'truncate',hideOverlap:true}},yAxis:{type:'value',name:c.yTitle||nameOf(f,c.y)},series:[{type:'custom',data,encode:{x:0,y:[1,2]},renderItem:(_params:unknown,api:any)=>{const a=api.coord([api.value(0),api.value(1)]),b=api.coord([api.value(0),api.value(2)]),w=api.size([1,0])[0]*.64;return {type:'rect',shape:{x:a[0]-w/2,y:Math.min(a[1],b[1]),width:w,height:Math.abs(a[1]-b[1])},style:{fill:api.value(3)>=0?c.color:'#C45858'}}}}]});
  }
  const horizontal=['horizontal','grouph','stackh','percenth'].includes(t),percent=['percentbar','percenth'].includes(t),stack=['stackbar','stackh','percentbar','percenth','stackarea'].includes(t),line=['line','area','stackarea'].includes(t);
- if(percent){if(all.some(x=>x<0))return fail('Biểu đồ 100% không hỗ trợ giá trị âm.');const totals=cats.map((_,i)=>series.reduce((n,s)=>n+(s.values[i]??0),0));if(totals.some(v=>!Number.isFinite(v)))return fail('Tổng nhóm vượt phạm vi tính toán.');series=series.map(s=>({...s,values:s.values.map((v,i)=>v===null||!totals[i]?null:100*v/totals[i])}));}
+ if(percent){if(all.some(x=>x<0))return fail('Biểu đồ 100% không hỗ trợ giá trị âm.');const totals=cats.map((_,i)=>series.reduce((n,s)=>n+(s.values[i]??0),0));if(totals.some(v=>!Number.isFinite(v)))return fail('Tổng nhóm vượt phạm vi tính toán.');if(!totals.some(v=>v>0))return fail('Không có tổng nhóm dương để tính tỷ trọng.');series=series.map(s=>({...s,values:s.values.map((v,i)=>v===null||!totals[i]?null:100*v/totals[i])}));}
  const category={type:'category',data:cats,inverse:horizontal,axisLabel:{hideOverlap:true,width:horizontal?170:95,overflow:'truncate'},name:horizontal?c.yTitle:c.xTitle};
  const valueAxis={type:'value',name:horizontal?c.xTitle:c.yTitle,max:percent?100:undefined,axisLabel:{formatter:percent?(v:number)=>fmt(v)+'%':compact}};
  const zoom=cats.length>(horizontal?12:20);
