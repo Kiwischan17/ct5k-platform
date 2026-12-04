@@ -1,6 +1,6 @@
 # M5 – Tin tức và cập nhật thị trường
 
-Mở /news. Bản tin dùng tiêu đề, ngày công bố và liên kết chính thức. Những bài được chọn lọc có thêm mô tả ngắn của CT5K. Mở bài tại nguồn để đọc nội dung đầy đủ.
+Mở /news để xem bài nổi bật, tin mới từ từng nguồn và danh sách bài viết. Bản tin hiển thị tiêu đề, ngày công bố, ảnh do nguồn cung cấp và liên kết bài gốc. Những bài được chọn lọc có thêm mô tả ngắn của CT5K.
 
 - Bản tin lọc theo từ khóa, chủ đề, lĩnh vực, thời gian và nguồn. M1 có lối vào tin liên quan từ bộ V05.01. Bài có dữ liệu liên quan cũng có lối về M1.
 - Chủ đề nổi bật đếm số tin được tổng hợp trong 30 ngày. Người dùng có thể theo dõi chủ đề. Tin mới theo chủ đề hiện trong trang khi mở bản tin hoặc làm mới.
@@ -9,4 +9,18 @@ Mở /news. Bản tin dùng tiêu đề, ngày công bố và liên kết chính
 
 ## Nguồn tin
 
-Hàm /api/news đọc RSS Kinh tế công khai của Báo Điện tử Chính phủ khi mở trang hoặc làm mới, qua danh sách địa chỉ cố định. Tiêu đề được gắn chủ đề và lĩnh vực theo từ khóa rồi gộp với danh mục chọn lọc. Ngày giờ sử dụng múi giờ Việt Nam. Khi RSS lỗi, trang giữ tin đã nhận trong phiên hoặc dùng danh mục chọn lọc ghi ngày 04/12/2026. Danh mục còn có bài dẫn nguồn Cục Thống kê, Bộ Công Thương và VnExpress. Hiện việc cập nhật và nhận thông báo diễn ra trong ứng dụng.
+Hàm `/api/news` đọc đồng thời năm kênh RSS công khai, mỗi kênh tối đa 30 bài. Tin được gắn chủ đề và lĩnh vực theo tiêu đề, rồi gộp với bài chọn lọc. Ngày giờ hiển thị theo múi giờ Việt Nam.
+
+| Nguồn | Chuyên mục | Cách cập nhật |
+| --- | --- | --- |
+| Báo Điện tử Chính phủ | Kinh tế | RSS |
+| VnExpress | Kinh doanh | RSS |
+| Tuổi Trẻ Online | Kinh doanh | RSS |
+| Báo Công Thương | Thị trường | RSS |
+| VnEconomy | Thị trường | RSS |
+| Cục Thống kê | Báo cáo kinh tế – xã hội | Bài chọn lọc |
+| Bộ Công Thương | Thông tin điều hành thị trường | Bài chọn lọc |
+
+Ảnh lấy theo đường dẫn HTTPS do nhà xuất bản khai báo trong RSS và tải từ máy chủ của nguồn. Khi thiếu ảnh hoặc máy chủ từ chối tải, giao diện dùng biểu tượng chủ đề. Thẻ bài viết luôn ghi tên nguồn và có liên kết về bài gốc.
+
+Trang hiển thị số kênh RSS nhận được tin trong lần cập nhật, kể cả khi một số kênh gián đoạn. Khi toàn bộ RSS gián đoạn, trang giữ tin đã nhận trong phiên hoặc dùng bản tin lưu ngày 04/12/2026. Việc cập nhật và thông báo diễn ra trong ứng dụng khi mở trang hoặc chọn làm mới.
