@@ -24,18 +24,32 @@ export function quantile(sorted:number[],p:number){if(!sorted.length)return null
 export function stats(a:number[]){const n=a.length,s=a.slice().sort((x,y)=>x-y),sum=a.reduce((x,y)=>x+y,0),mean=n?sum/n:null,variance=n>1?a.reduce((x,y)=>x+(y-mean!)**2,0)/(n-1):null,counts=new Map<number,number>();for(const v of a)counts.set(v,(counts.get(v)??0)+1);let maxCount=1;for(const count of counts.values())maxCount=Math.max(maxCount,count);const modes=maxCount>1?[...counts].filter(([,c])=>c===maxCount).map(([x])=>x).sort((a,b)=>a-b):[];return {n,sum,mean,median:quantile(s,.5),mode:modes.length?modes.slice(0,8).join('; ')+(modes.length>8?'…':''):null,min:s[0]??null,max:s[n-1]??null,sd:variance===null?null:Math.sqrt(variance),variance,q1:quantile(s,.25),q3:quantile(s,.75)}}
 export function groups(f:Frame,key:string){const map=new Map<string,Observation[]>();for(const r of f.rows){const k=key?String(r[key]??'(Thiếu)'):'Toàn bộ';if(!map.has(k))map.set(k,[]);map.get(k)!.push(r)}return map}
 export function aggregate(a:number[],method:string){const s=stats(a);if(method==='count')return s.n;if(!s.n)return null;return method==='mean'?s.mean:method==='min'?s.min:method==='max'?s.max:method==='median'?s.median:s.sum}
-export function histogram(a:number[],bins=12){
- const data=a.filter(Number.isFinite);if(!data.length)return {labels:[] as string[],counts:[] as number[]};
- const lo=data.reduce((m,x)=>Math.min(m,x),Infinity),hi=data.reduce((m,x)=>Math.max(m,x),-Infinity),n=Math.max(1,Math.min(100,Math.floor(bins)||12));
- const label=(v:number)=>new Intl.NumberFormat('vi-VN',{maximumSignificantDigits:15}).format(v);
+export function histogram(a:number[],bins?:number):{labels:string[];counts:number[]}{
+ const data=a.filter(Number.isFinite);
+ if(!data.length)return {labels:[],counts:[]};
+ const lo=data.reduce((m,x)=>Math.min(m,x),Infinity);
+ const hi=data.reduce((m,x)=>Math.max(m,x),-Infinity);
+ const target=Math.max(1,Math.min(40,typeof bins==='number'&&Number.isFinite(bins)?Math.floor(bins):Math.ceil(1+Math.log2(data.length))));
+ const label=(v:number)=>v!==0&&(Math.abs(v)<1e-4||Math.abs(v)>=1e15)?v.toExponential():new Intl.NumberFormat('vi-VN',{maximumSignificantDigits:17}).format(v);
  if(lo===hi)return {labels:[label(lo)],counts:[data.length]};
- const width=hi/n-lo/n;
- if(!Number.isFinite(width)||width<=0)return {labels:[label(lo)+' – '+label(hi)],counts:[data.length]};
- const edge=(i:number)=>i===0?lo:i===n?hi:lo*(1-i/n)+hi*(i/n);
- const edges=Array.from({length:n+1},(_,i)=>edge(i)).filter((v,i,arr)=>i===0||v>arr[i-1]);
- const counts=Array(edges.length-1).fill(0) as number[];
+ const raw=hi/target-lo/target;
+ const power=10**Math.floor(Math.log10(raw));
+ const step=[1,2,2.5,5,10].map(x=>x*power).filter(x=>Number.isFinite(x)&&x>0).sort((x,y)=>Math.abs(Math.log(x/raw))-Math.abs(Math.log(y/raw)))[0];
+ let edges:number[]=[];
+ if(Number.isFinite(step)&&step>0){
+  const first=Math.floor(lo/step),last=Math.ceil(hi/step),count=last-first;
+  if(Number.isSafeInteger(first)&&Number.isSafeInteger(last)&&count>0&&count<=80){
+   edges=Array.from({length:count+1},(_,i)=>Number(((first+i)*step).toPrecision(15)));
+   if(edges[0]>lo||edges[edges.length-1]<hi||edges.some((v,i)=>!Number.isFinite(v)||i>0&&v<=edges[i-1]))edges=[];
+  }
+ }
+ if(!edges.length){
+  edges=Array.from({length:target+1},(_,i)=>i===0?lo:i===target?hi:lo*(1-i/target)+hi*(i/target)).filter((v,i,arr)=>i===0||v>arr[i-1]);
+  if(edges[edges.length-1]!==hi)edges.push(hi);
+ }
+ const counts=Array(edges.length-1).fill(0);
  for(const v of data){let l=0,r=edges.length-1;while(l+1<r){const mid=(l+r)>>1;if(v<edges[mid])r=mid;else l=mid}counts[l]++}
- return {labels:counts.map((_,i)=>'['+label(edges[i])+'; '+label(edges[i+1])+(i===counts.length-1?']':')')),counts};
+ return {labels:counts.map((_,i)=>label(edges[i])+' – '+label(edges[i+1])),counts};
 }
 export function rowsToFrame(name:string,source:string,matrix:unknown[][]):Frame{if(matrix.length<2)throw Error('Cần tiêu đề và ít nhất một dòng dữ liệu.');const fields:Field[]=matrix[0].map((v,i)=>({key:'c'+i,label:String(v??'').trim()||'Cột '+(i+1),role:'dimension',kind:'text'}));if(!fields.length||fields.length>150||matrix.length>50001)throw Error('Giới hạn prototype: 50.000 dòng, 150 cột.');const data=matrix.slice(1);const blank=(r:unknown[])=>r.every(v=>v==null||typeof v==='string'&&!v.trim());let trailing=0;while(data.length&&blank(data[data.length-1])){data.pop();trailing++}if(!data.length)throw Error('Không có dòng dữ liệu.');if(data.some(r=>r.slice(fields.length).some(v=>!blank([v]))))throw Error('Có dữ liệu ngoài số cột tiêu đề. Kiểm tra hàng tiêu đề trước khi nhập.');const rows:Observation[]=data.map(r=>Object.fromEntries(fields.map((c,i)=>[c.key,canonicalCell(r[i])])));for(const c of fields)c.kind=infer(rows,c.key);return {name,source,fields,rows,notes:['Dữ liệu cá nhân chỉ lưu trong phiên làm việc của trình duyệt.','Ô trống, N/A, #N/A, NaN, NULL và <NA> được chuẩn hóa thành ô thiếu; ký hiệu mơ hồ cần xác nhận. Giữ dòng trống ở giữa bảng.'+(trailing?' Bỏ '+trailing+' dòng trống cuối tệp.':'')]}}
 export function parseCSV(text:string):string[][]{text=text.replace(/^\uFEFF/,'');const first=text.split(/\r?\n/)[0]??'', counts=[',',';','\t'].map(d=>{let q=false,n=0;for(const x of first){if(x==='"')q=!q;else if(x===d&&!q)n++}return {d,n}}).sort((a,b)=>b.n-a.n),sep=counts[0].d;const out:string[][]=[];let row:string[]=[],cell='',quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++}else if(quoted||!cell)quoted=!quoted;else cell+=c}else if(!quoted&&c===sep){row.push(cell);cell=''}else if(!quoted&&(c==='\n'||c==='\r')){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);out.push(row);row=[];cell=''}else cell+=c}if(quoted)throw Error('CSV có dấu ngoặc kép chưa đóng.');if(cell||row.length){row.push(cell);out.push(row)}return out}
