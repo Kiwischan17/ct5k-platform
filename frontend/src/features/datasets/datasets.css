@@ -346,3 +346,5 @@
 .m1-oecd-explorer .ds-filter-top{padding:10px 12px}
 .ds-dataset-card small{margin-top:auto}
 .ds-catalog-table tbody tr:hover{background:#f4f8fc}
+
+.m1-table-meta{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:4px;color:#617587;font:400 12px/1.5 var(--font-ui)}
