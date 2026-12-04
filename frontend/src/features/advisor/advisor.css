@@ -201,3 +201,6 @@
     .m4-final .m4-heading{padding:.65rem 1rem;margin-bottom:.5rem}
   }
 }
+
+/* Verified analytical output, scoped to M4. */
+.m4-verified{min-width:0;max-width:100%}.m4-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8rem,100%),1fr));gap:.6rem;margin:.8rem 0}.m4-kpi{border:1px solid var(--line);border-radius:.55rem;padding:.7rem;min-width:0}.m4-kpi small{display:block;color:#546b80;line-height:1.4}.m4-kpi strong{display:block;font-size:1.25rem;font-variant-numeric:tabular-nums;color:#1b365d;margin-top:.25rem}.m4-verified .m4-table{max-width:100%}.m4-verified .m4-table th[scope=row]{white-space:normal;min-width:7rem}.m4-plot{margin:1rem 0;min-width:0;max-width:100%}.m4-plot figcaption{font-weight:650;font-size:.9rem;margin-bottom:.35rem}.m4-rich-text{overflow-wrap:anywhere;min-width:0}.m4-rich-text p{margin:.55rem 0;white-space:normal}.m4-rich-text h4{font-weight:700;margin:.9rem 0 .35rem}.m4-rich-text :is(ul,ol){padding-left:1.4rem;margin:.5rem 0}.m4-rich-text li+li{margin-top:.3rem}.m4-model-table td{white-space:normal}.m4-model-table small{display:block;padding:.4rem}.m4-rich-text code{white-space:pre-wrap}
