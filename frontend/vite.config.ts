@@ -2,6 +2,21 @@ import {defineConfig, loadEnv, type Plugin} from 'vite';
 import react from '@vitejs/plugin-react';
 import {Readable} from 'node:stream';
 import {createAdvisorHandler} from './server/advisor.mjs';
+import {handleNews} from './server/news.mjs';
+
+function newsDev(): Plugin {
+  return {
+    name: 'ct5k-news-dev',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        if (req.url?.split('?')[0] !== '/api/news') return next();
+        const response = await handleNews(new Request(`http://${req.headers.host}/api/news`, {method: req.method}));
+        res.writeHead(response.status, Object.fromEntries(response.headers));
+        res.end(await response.text());
+      });
+    },
+  };
+}
 
 function advisorDev(env: Record<string, string>): Plugin {
   const handle = createAdvisorHandler({
@@ -35,6 +50,6 @@ function advisorDev(env: Record<string, string>): Plugin {
 }
 
 export default defineConfig(({mode}) => ({
-  plugins: [react(), advisorDev(loadEnv(mode, process.cwd(), 'GEMINI_'))],
+  plugins: [react(), newsDev(), advisorDev(loadEnv(mode, process.cwd(), 'GEMINI_'))],
   server: {proxy: {'/api/spi': 'http://127.0.0.1:8783'}},
 }));
