@@ -282,7 +282,7 @@ export default function News() {
         <button className="mk-inline" onClick={() => setFilter('dataset', '')}>Bỏ phạm vi</button>
       </div>}
       <div className="mk-section-title mk-feed-title">
-        <h2>Bản tin thị trường <small>{number.format(news.length)} tin</small></h2>
+        <h2>{filters.dataset?"Tin liên quan":"Bản tin thị trường"} <small>{number.format(news.length)} tin</small></h2>
         <button className="mk-button" type="button" aria-pressed={followingOnly} onClick={() => setFilter('following', followingOnly ? '' : '1')}>
           <Glyph name="notifications"/> Đang theo dõi
         </button>
@@ -304,10 +304,10 @@ export default function News() {
         </section>}
       </div>}
       {news.length > 0 ? <div className="mk-grid">{listed.slice(0, limit).map(article => tile(article))}</div>
-        : <Blank icon="search_off" title="Không tìm thấy tin phù hợp">
-          <p>{followingOnly && !follows.size ? 'Chọn chủ đề để xây dựng bản tin theo dõi.' : 'Thử đổi từ khóa hoặc bỏ bớt điều kiện lọc.'}</p>
+        : <Blank icon="search_off" title={filters.dataset?"Chưa có tin phù hợp với bộ dữ liệu":"Không tìm thấy tin phù hợp"}>
+          {!filters.dataset&&<p>{followingOnly && !follows.size ? 'Chọn chủ đề để xây dựng bản tin theo dõi.' : 'Thử đổi từ khóa hoặc bỏ bớt điều kiện lọc.'}</p>}
           {followingOnly && !follows.size ? <Link className="mk-button" to="/news/trends">Chọn chủ đề</Link>
-            : <button className="mk-button" type="button" onClick={clearFilters}>Xóa bộ lọc</button>}
+            : <button className="mk-button" type="button" onClick={clearFilters}>{filters.dataset?"Xem tất cả tin":"Xóa bộ lọc"}</button>}
         </Blank>}
       {listed.length > limit && <div className="mk-more"><button className="mk-button" type="button" onClick={() => setLimit(value => value + pageSize)}>Xem thêm tin</button></div>}
     </> : section === 'trends' ? <Trends items={items} follows={follows} onFollow={follow} onOpen={open}/>

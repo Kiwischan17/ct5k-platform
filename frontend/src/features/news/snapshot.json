@@ -10,7 +10,6 @@
       "business"
     ],
     "industry": "economy",
-    "dataset": "nso-v05-01",
     "featured": true
   },
   {
@@ -48,8 +47,7 @@
       "business",
       "macro"
     ],
-    "industry": "economy",
-    "dataset": "nso-v05-01"
+    "industry": "economy"
   },
   {
     "title": "Ngân hàng Nhà nước bổ sung hỗ trợ thanh khoản dịp cuối năm",
@@ -143,8 +141,7 @@
       "macro",
       "business"
     ],
-    "industry": "economy",
-    "dataset": "nso-v05-01"
+    "industry": "economy"
   },
   {
     "url": "https://baochinhphu.vn/vinh-long-moi-goi-cong-ty-vinh-hoan-dau-tu-phat-trien-chuoi-gia-tri-ca-tra-102261204084115744.htm",

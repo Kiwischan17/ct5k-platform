@@ -41,7 +41,7 @@ export function readArticles(items: unknown): Article[] {
       topics: tags.length ? tags : ['general'],
       industry: typeof item.industry === 'string' && Object.hasOwn(industries, item.industry) ? item.industry as Industry : 'economy',
       summary: typeof item.summary === 'string' ? item.summary.slice(0, 480) : undefined,
-      dataset: item.dataset === 'nso-v05-01' ? item.dataset : undefined,
+      
       featured: item.featured === true,
       image: publisherImage(item.image, item.source) ?? undefined,
       thumbnail: publisherImage(item.thumbnail, item.source) ?? undefined,
@@ -62,8 +62,14 @@ export function mergeArticles(live: Article[], curated = snapshot) {
 }
 
 export function relatedDataset(article: Article) {
-  if (article.dataset) return article.dataset;
-  return /\b(doanh nghiep thanh lap moi|dang ky thanh lap moi|doanh nghiep gia nhap)\b/.test(fold(article.title))
+  // A dataset link requires direct evidence in the headline, not a broad
+  // topic tag, an archived manual association, or a generic macro report.
+  const title = fold(article.title);
+  const direct = /\b(?:doanh nghiep (?:dang ky )?thanh lap moi|doanh nghiep moi thanh lap|thanh lap moi doanh nghiep|dang ky thanh lap (?:moi )?doanh nghiep|thanh lap (?:moi )?\d+(?: \d+)* (?:nghin |trieu )?doanh nghiep|\d+(?: \d+)* (?:nghin |trieu )?doanh nghiep (?:duoc )?thanh lap)\b/;
+  const quantitative = /\b(?:so luong|so|them|gan|hon|vuot|tang|giam|ky luc|thang|quy|nam|nghin|trieu|\d+)\b/;
+  // Exclude procedural guides and isolated company formation announcements.
+  const procedural = /\b(?:thu tuc|ho so|huong dan|mau don|cach dang ky|le phi|giay phep|dieu kien thanh lap|thanh lap cong ty)\b/;
+  return direct.test(title) && quantitative.test(title) && !procedural.test(title)
     ? 'nso-v05-01' : undefined;
 }
 
