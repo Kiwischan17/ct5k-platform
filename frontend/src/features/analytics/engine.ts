@@ -26,7 +26,7 @@ export function groups(f:Frame,key:string){const map=new Map<string,Observation[
 export function aggregate(a:number[],method:string){const s=stats(a);if(method==='count')return s.n;if(!s.n)return null;return method==='mean'?s.mean:method==='min'?s.min:method==='max'?s.max:method==='median'?s.median:s.sum}
 export function histogram(a:number[],bins=12){
  const data=a.filter(Number.isFinite);if(!data.length)return {labels:[] as string[],counts:[] as number[]};
- const lo=data.reduce((m,x)=>Math.min(m,x),Infinity),hi=data.reduce((m,x)=>Math.max(m,x),n=Math.max(1,Math.min(100,Math.floor(bins)||12));
+ const lo=data.reduce((m,x)=>Math.min(m,x),Infinity),hi=data.reduce((m,x)=>Math.max(m,x),-Infinity),n=Math.max(1,Math.min(100,Math.floor(bins)||12));
  const label=(v:number)=>new Intl.NumberFormat('vi-VN',{maximumSignificantDigits:15}).format(v);
  if(lo===hi)return {labels:[label(lo)],counts:[data.length]};
  const width=hi/n-lo/n;
