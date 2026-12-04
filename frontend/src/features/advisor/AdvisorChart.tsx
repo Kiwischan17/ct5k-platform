@@ -1,60 +1,38 @@
-import {useEffect, useRef} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import * as echarts from 'echarts';
 import type {Answer} from './analyze';
-
-export default function AdvisorChart({answer}: {answer: Answer}) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!ref.current || !answer.chart) return;
-    const chart = echarts.init(ref.current);
-    const profile=answer.sectorProfile;
-    chart.setOption({
-      animation: false,
-      color: ['#005a9c'],
-      grid: {left: 62, right: 18, top: 16, bottom: profile?92:42, containLabel: true},
-      tooltip: {trigger: 'axis'},
-      xAxis: {type: 'category', data: answer.evidence.map(item => item.label), axisLabel: {width: 88, overflow: 'truncate',rotate:profile?35:0,interval:profile?0:'auto'}},
-      yAxis: {type: 'value', ...(profile?.unit==='%'?{axisLabel:{formatter:'{value}%'}}:{minInterval:1})},
-      series: [{type: answer.chart, data: answer.evidence.map(item => Number(item.value)), barMaxWidth: 48}],
-    });
-    const element = ref.current;
-    let width = element.clientWidth, height = element.clientHeight, frame = 0;
-    const resize = new ResizeObserver(() => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        const nextWidth = element.clientWidth, nextHeight = element.clientHeight;
-        if (!nextWidth || !nextHeight || (nextWidth === width && nextHeight === height)) return;
-        width = nextWidth; height = nextHeight;
-        chart.resize({width, height});
-      });
-    });
-    resize.observe(element);
-    return () => {resize.disconnect(); if (frame) cancelAnimationFrame(frame); chart.dispose();};
-  }, [answer]);
-  return <><div ref={ref} className="m4-chart" role="img" aria-label={answer.title}/>{answer.sectorProfile&&<SectorTrend profile={answer.sectorProfile}/>}</>;
-}
-
-function SectorTrend({profile}:{profile:NonNullable<Answer['sectorProfile']>}){
- const ref=useRef<HTMLDivElement>(null);
+type Props={title:string;labels:string[];series:{name:string;type:'line'|'bar';data:(number|null)[]}[];percent?:boolean;horizontal?:boolean};
+function Plot({title,labels,series,percent=false,horizontal=false}:Props){
+ const ref=useRef<HTMLDivElement>(null),[failed,setFailed]=useState(false);
  useEffect(()=>{
-  if(!ref.current||profile.years.length<2)return;
-  const chart=echarts.init(ref.current),top=[...profile.records].sort((a,b)=>b.values.at(-1)!-a.values.at(-1)!).slice(0,5);
-  chart.setOption({animation:false,tooltip:{trigger:'axis'},legend:{type:'scroll',bottom:0},grid:{left:55,right:20,top:24,bottom:55,containLabel:true},xAxis:{type:'category',data:profile.years},yAxis:{type:'value',name:'Doanh nghiệp'},series:top.map(r=>({name:r.name,type:'line',data:r.values}))});
-    const element = ref.current;
-    let width = element.clientWidth, height = element.clientHeight, frame = 0;
-    const resize = new ResizeObserver(() => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        const nextWidth = element.clientWidth, nextHeight = element.clientHeight;
-        if (!nextWidth || !nextHeight || (nextWidth === width && nextHeight === height)) return;
-        width = nextWidth; height = nextHeight;
-        chart.resize({width, height});
-      });
-    });
-    resize.observe(element);
-    return () => {resize.disconnect(); if (frame) cancelAnimationFrame(frame); chart.dispose();};
- },[profile]);
- return profile.years.length>1?<><h4>Xu hướng 5 mục ngành có quy mô lớn nhất năm cuối</h4><div ref={ref} className="m4-chart" role="img" aria-label="Xu hướng doanh nghiệp mới theo ngành"/></>:null;
+  const el=ref.current;if(!el)return;
+  let chart:echarts.ECharts|undefined,frame=0,w=0,h=0;
+  function draw(){
+   frame=0;if(!el||!el.clientWidth||!el.clientHeight)return;
+   const nw=el.clientWidth,nh=el.clientHeight;
+   try{
+    if(!chart){
+     chart=echarts.init(el,undefined,{renderer:'canvas',width:nw,height:nh});
+     const category={type:'category' as const,data:labels,axisLabel:{interval:0,overflow:'truncate' as const,width:horizontal?135:75,rotate:horizontal?0:labels.length>8?35:0}};
+     const value={type:'value' as const,axisLabel:{formatter:percent?'{value}%':'{value}'}};
+     chart.setOption({animation:false,color:['#005a9c','#148b86','#a16c34','#617b9a','#9b6f93'],tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},legend:series.length>1?{type:'scroll',bottom:0}:undefined,grid:{left:horizontal?12:15,right:18,top:15,bottom:series.length>1?65:30,containLabel:true},xAxis:horizontal?value:category,yAxis:horizontal?{...category,inverse:true}:value,series:series.map(s=>({...s,barMaxWidth:35,connectNulls:false,showSymbol:s.type==='line'}))});
+    }else if(w!==nw||h!==nh)chart.resize({width:nw,height:nh});
+    w=nw;h=nh;
+   }catch{chart?.dispose();chart=undefined;setFailed(true)}
+  }
+  const schedule=()=>{if(!frame)frame=requestAnimationFrame(draw)};
+  const observer=typeof ResizeObserver!=='undefined'?new ResizeObserver(schedule):null;
+  observer?.observe(el);window.addEventListener('resize',schedule);schedule();
+  return()=>{observer?.disconnect();window.removeEventListener('resize',schedule);if(frame)cancelAnimationFrame(frame);chart?.dispose()};
+ },[labels,series,percent,horizontal]);
+ return <figure className="m4-plot"><figcaption>{title}</figcaption>{failed&&<p className="m4-muted">Không hiển thị được ECharts; xem bảng số liệu bên trên.</p>}<div ref={ref} className="m4-chart" style={{height:horizontal?Math.max(260,labels.length*29+55):280,width:'100%',minWidth:0}} role="img" aria-label={title}/></figure>;
+}
+export default function AdvisorChart({answer:a}:{answer:Answer}){
+ const p=a.seriesProfile,s=a.sectorProfile;
+ if(p){const labels=p.series.map(r=>String(r.year));return <><Plot title={'Xu hướng '+p.metric} labels={labels} series={[{name:p.unit||p.metric,type:'line',data:p.series.map(r=>r.value)}]}/>{p.series.some(r=>r.yoy!==null)&&<Plot title="Tăng trưởng so với năm liền trước (YoY)" labels={labels} percent series={[{name:'YoY',type:'bar',data:p.series.map(r=>r.yoy)}]}/>}</>}
+ if(!a.chart)return null;
+ const items=a.evidence.filter(e=>typeof e.value==='number'&&Number.isFinite(e.value));
+ if(!items.length)return null;
+ const top=s?[...s.records].sort((a,b)=>b.values.at(-1)!-a.values.at(-1)!).slice(0,5):[];
+ return <><Plot title={a.title} labels={items.map(e=>e.label)} series={[{name:s?.unit||a.title,type:a.chart,data:items.map(e=>Number(e.value))}]} horizontal={!!s} percent={s?.unit==='%'} />{s&&s.years.length>1&&<Plot title="Xu hướng 5 mục ngành có quy mô lớn nhất năm cuối" labels={s.years.map(String)} series={top.map(r=>({name:r.name,type:'line',data:r.values}))}/>}</>;
 }
