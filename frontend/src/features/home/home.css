@@ -1,10 +1,10 @@
 /* Homepage v2 — approved Modern Cơm Tấm composition. All UI is live HTML. */
-.public-shell .site-header{height:84px;border-bottom:0;padding:0 clamp(24px,5.35vw,90px);gap:25px;background:#fff}
-.public-shell .brand-lockup{gap:16px;font-family:var(--font-heading);font-size:17px;font-weight:700;line-height:1.25}
-.public-shell .brand-lockup img{width:90px;height:62px;object-fit:contain}
-.public-shell .brand-lockup>span{border-left:1px solid var(--ink);padding-left:16px}
-.public-shell .brand-lockup small{font:400 12px var(--font-body);letter-spacing:0;margin-top:4px}
-.public-shell .header-nav{font-size:16px;gap:clamp(18px,3vw,46px);font-weight:600}
+
+
+
+
+
+
 .public-shell > main{padding:0;max-width:none}
 .home-v2{overflow:hidden}
 .intro-hero{position:relative;display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);align-items:center;min-height:560px;padding:32px 0 62px clamp(24px,5.35vw,90px);background:linear-gradient(175deg,#fff 20%,#fbfdff 65%,#eef7fc 100%);gap:0;isolation:isolate}
@@ -59,13 +59,12 @@
 .home-about a{display:inline-flex;align-items:center;gap:8px;color:var(--color-ocean);font:600 15px var(--font-ui)}
 
 @media(min-width:1700px){.intro-hero{min-height:660px}.brand-art{margin-inline:auto}}
-@media(max-width:1150px){.public-shell .header-nav{gap:16px;font-size:14px}.public-shell .brand-lockup img{width:65px;height:44px}.public-shell .brand-lockup small{font-size:10px}.public-shell .site-header{gap:12px}.intro-hero{min-height:480px}.headline-grains{width:36px;right:0}.intro-primary,.intro-secondary{padding-inline:20px;font-size:14px}.intro-actions{gap:12px}.discovery-item{gap:8px}.discovery-item h3{white-space:normal}}
-@media(max-width:760px){.public-shell .site-header{height:68px;padding:0 18px}.public-shell .brand-lockup{gap:8px;font-size:15px}.public-shell .brand-lockup>span{padding-left:8px}.public-shell .header-nav{top:68px}.intro-hero{grid-template-columns:1fr;padding:32px 22px 42px;min-height:auto}.intro-copy{padding:10px 0}.intro-title h1{font-size:clamp(36px,7.7vw,57px)}.intro-copy>p{margin:27px 0 22px}.intro-pagination{margin-top:22px}.brand-art{margin-top:10px;max-width:620px;justify-self:center}.discovery{padding:24px 24px 36px}.discovery-heading{margin-bottom:30px}.discovery-grains{display:none}.discovery-grid{grid-template-columns:1fr}.discovery-item,.discovery-item:first-child,.discovery-item:last-child{border-right:0;border-bottom:1px solid var(--line);padding:19px 0;gap:14px}.discovery-item p{min-height:0;margin:8px 0;font-size:14px}.home-about{margin-top:30px;padding-top:32px}.home-about>svg{height:50px}}
+@media(max-width:1150px){.intro-hero{min-height:480px}.headline-grains{width:36px;right:0}.intro-primary,.intro-secondary{padding-inline:20px;font-size:14px}.intro-actions{gap:12px}.discovery-item{gap:8px}.discovery-item h3{white-space:normal}}
+@media(max-width:760px){.intro-hero{grid-template-columns:1fr;padding:32px 22px 42px;min-height:auto}.intro-copy{padding:10px 0}.intro-title h1{font-size:clamp(36px,7.7vw,57px)}.intro-copy>p{margin:27px 0 22px}.intro-pagination{margin-top:22px}.brand-art{margin-top:10px;max-width:620px;justify-self:center}.discovery{padding:24px 24px 36px}.discovery-heading{margin-bottom:30px}.discovery-grains{display:none}.discovery-grid{grid-template-columns:1fr}.discovery-item,.discovery-item:first-child,.discovery-item:last-child{border-right:0;border-bottom:1px solid var(--line);padding:19px 0;gap:14px}.discovery-item p{min-height:0;margin:8px 0;font-size:14px}.home-about{margin-top:30px;padding-top:32px}.home-about>svg{height:50px}}
 @media(prefers-reduced-motion:reduce){.intro-primary,.discovery-item .glyph{transition:none}}
 
 /* v2.1 — preserve the approved layout; align numerals and soften the brand motifs. */
-.brand-lockup,.intro-title h1,.discovery-heading h2,.discovery-item h3,
-.public-shell .brand-lockup{color:var(--color-navy)}
+.brand-lockup,.intro-title h1,.discovery-heading h2,.discovery-item h3{color:var(--color-navy)}
 .discovery-grid{align-items:stretch}
 .discovery-item{grid-template-columns:max-content minmax(0,1fr);align-items:baseline;column-gap:clamp(10px,1.05vw,17px)}
 .discovery-number{font-family:var(--font-data);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1;font-size:clamp(20px,1.95vw,30px);line-height:1.25;letter-spacing:-.025em}
@@ -108,7 +107,7 @@
 
 /* Keep the homepage navigation stable while the content scrolls. */
 @media screen {
- .public-shell > .site-header { height: var(--home-header-height,84px); border-bottom: 1px solid var(--line); }
+ 
  .public-shell .intro-primary:hover { transform:none; }
  .public-shell .discovery-item:hover .glyph { transform:none; }
 }

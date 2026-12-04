@@ -75,94 +75,92 @@
 }
 @media print { .site-footer { display: none !important; } }
 
-/* Stable application and public shells: only the main content scrolls.
-   The navigation stays in a fixed-height grid track. */
+/* Shared horizontal navigation. Feature-level panels stay inside main. */
 @media screen {
-  html:has(.public-shell), body:has(.public-shell),
-  html:has(.app-shell), body:has(.app-shell) { height: 100%; overflow: hidden; overscroll-behavior: none; }
-  .public-shell {
-    --home-header-height: 84px;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: var(--home-header-height) minmax(0, 1fr);
-    height: 100vh;
-    height: 100dvh;
-    min-height: 0;
-    overflow: hidden;
+  html:has(.ct5k-shell), body:has(.ct5k-shell) { height:100%; overflow:hidden; overscroll-behavior:none; }
+  .ct5k-shell {
+    --header-height:84px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:var(--header-height) minmax(0,1fr);
+    height:100vh;
+    height:100dvh;
+    min-height:0;
+    overflow:hidden;
   }
-  .public-shell > .site-header {
-    grid-row: 1;
-    grid-column: 1;
-    position: relative;
-    top: auto;
-    min-width: 0;
-    z-index: 20;
+  .ct5k-shell > .site-header {
+    grid-column:1;
+    grid-row:1;
+    position:relative;
+    top:auto;
+    z-index:20;
+    height:var(--header-height);
+    display:grid;
+    grid-template-columns:max-content minmax(0,1fr) max-content;
+    align-items:center;
+    justify-content:initial;
+    gap:clamp(16px,2.2vw,36px);
+    padding:0 clamp(24px,4vw,72px);
+    background:#fff;
+    border-bottom:1px solid var(--line);
+    min-width:0;
   }
-  .public-shell > main {
-    grid-row: 2;
-    grid-column: 1;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    min-width: 0;
-    max-width: none;
-    margin: 0;
-    overflow: auto;
-    overscroll-behavior: none;
-    scrollbar-gutter: stable;
-    scroll-behavior: auto;
+  .ct5k-shell > .site-header > a {min-width:0;}
+  .ct5k-shell > .site-header .brand-lockup {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font:700 17px/1.25 var(--font-heading);
+    color:var(--ink);
+    white-space:nowrap;
   }
-  @media (max-width: 760px) {
-    .public-shell { --home-header-height: 68px; }
-    .public-shell > main { scrollbar-gutter: auto; }
+  .ct5k-shell > .site-header .brand-lockup img {width:76px;height:54px;object-fit:contain;flex:none;}
+  .ct5k-shell > .site-header .brand-lockup > span {border-left:1px solid var(--line);padding-left:12px;}
+  .ct5k-shell > .site-header .brand-lockup small {font:400 11px/1.4 var(--font-body);letter-spacing:0;margin-top:3px;}
+  .ct5k-shell > .site-header .header-nav {
+    position:static;
+    display:flex;
+    justify-content:center;
+    align-items:stretch;
+    gap:clamp(12px,2vw,34px);
+    height:100%;
+    min-width:0;
+    padding:0;
+    font:600 15px/1.4 var(--font-ui);
+    background:transparent;
+    border:0;
   }
-  .app-shell {
-    --app-header-height: 76px;
-    height: 100vh;
-    height: 100dvh;
-    min-height: 0;
-    grid-template-rows: var(--app-header-height) minmax(0, 1fr);
-    grid-template-columns: 224px minmax(0, 1fr);
-    overflow: hidden;
+  .ct5k-shell > .site-header .header-nav a {
+    display:flex;
+    align-items:center;
+    position:relative;
+    padding:0 5px;
+    white-space:nowrap;
+    color:var(--ink);
+    border-bottom:3px solid transparent;
+    border-top:3px solid transparent;
+    transition:color .12s,background .12s,border-color .12s;
   }
-  .app-shell.collapsed { grid-template-columns: 72px minmax(0, 1fr); }
-  .app-shell > .site-header {
-    grid-row: 1;
-    grid-column: 1 / -1;
-    position: relative;
-    top: auto;
-    height: var(--app-header-height);
-    min-width: 0;
-    flex-shrink: 0;
-    z-index: 20;
+  .ct5k-shell > .site-header .header-nav a:hover {color:var(--color-ocean);background:#f4f8fb;}
+  .ct5k-shell > .site-header .header-nav a.active {color:var(--color-ocean);border-bottom-color:var(--color-ocean);}
+  .ct5k-shell > .site-header .header-actions {margin:0;gap:10px;justify-content:flex-end;white-space:nowrap;}
+  .ct5k-shell > .site-header .mobile-menu,.ct5k-shell > .site-header .header-nav .mobile-about {display:none;}
+  .ct5k-shell > main {
+    grid-column:1;
+    grid-row:2;
+    width:100%;
+    height:100%;
+    min-height:0;
+    min-width:0;
+    max-width:none;
+    margin:0;
+    overflow:auto;
+    overscroll-behavior:none;
+    scrollbar-gutter:stable;
+    scroll-behavior:auto;
+    scroll-padding-top:16px;
   }
-  .app-shell > .site-header > a { min-width: 0; }
-  .app-shell > .sidebar {
-    grid-column: 1;
-    grid-row: 2;
-    position: relative;
-    top: auto;
-    height: auto;
-    min-height: 0;
-    min-width: 0;
-    overflow: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-  }
-  .app-shell > main {
-    grid-column: 2;
-    grid-row: 2;
-    min-height: 0;
-    min-width: 0;
-    width: 100%;
-    height: 100%;
-    overflow: auto;
-    overscroll-behavior: none;
-    scrollbar-gutter: stable;
-    scroll-behavior: auto;
-    scroll-padding-top: 16px;
-  }
-  .app-shell > main > .site-footer { flex-shrink: 0; }
+  .ct5k-shell > .search-overlay {top:calc(var(--header-height) + 8px);}
   .app-shell .ds-table-scroll,
   .app-shell .m2-table-scroll,
   .app-shell .ev-table,
@@ -171,27 +169,38 @@
   .app-shell .m4-pane-body,
   .app-shell .m4-conversation,
   .app-shell .ct-import-table {
-    overscroll-behavior-y: contain;
-    scrollbar-gutter: stable;
+    overscroll-behavior-y:contain;
+    scrollbar-gutter:stable;
   }
-  .app-shell .m1-domain-card:hover,
-  .app-shell .m1-topic-row:hover { transform: none; }
-  .app-shell .m1-domain-card,
-  .app-shell .m1-topic-row { transition-property: background, border-color, box-shadow; }
-  @media (max-width: 760px) {
-    .app-shell, .app-shell.collapsed {
-      --app-header-height: 64px;
-      grid-template-columns: 58px minmax(0, 1fr);
+  .app-shell .m1-domain-card:hover,.app-shell .m1-topic-row:hover {transform:none;}
+  .app-shell .m1-domain-card,.app-shell .m1-topic-row {transition-property:background,border-color,box-shadow;}
+  @media(max-width:1100px) {
+    .ct5k-shell > .site-header {padding-inline:24px;gap:16px;}
+    .ct5k-shell > .site-header .brand-lockup img {width:62px;height:44px;}
+    .ct5k-shell > .site-header .header-nav {gap:10px;font-size:14px;}
+  }
+  @media(max-width:960px) {
+    .ct5k-shell {--header-height:68px;}
+    .ct5k-shell > .site-header {grid-template-columns:minmax(0,1fr) max-content;padding-inline:18px;gap:8px;}
+    .ct5k-shell > .site-header .brand-lockup {gap:8px;font-size:16px;}
+    .ct5k-shell > .site-header .brand-lockup > span {padding-left:8px;}
+    .ct5k-shell > .site-header .header-nav {
+      display:none;position:absolute;top:100%;left:0;right:0;height:auto;max-height:calc(100dvh - var(--header-height));overflow:auto;
+      background:#fff;border-bottom:1px solid var(--line);box-shadow:0 10px 20px #1b365d15;
+      padding:10px 18px;gap:3px;flex-direction:column;align-items:stretch;
     }
-    .app-shell > .site-header { padding: 0 12px; gap: 8px; }
-    .app-shell > .site-header > .header-actions { flex-shrink: 0; }
-    .app-shell > main { scrollbar-gutter: auto; }
-    .app-shell > .sidebar { padding: 8px; }
+    .ct5k-shell > .site-header .header-nav.is-open {display:flex;}
+    .ct5k-shell > .site-header .header-nav a {padding:12px;border:0;border-radius:6px;}
+    .ct5k-shell > .site-header .header-nav a.active {background:#e7f0fa;}
+    .ct5k-shell > .site-header .header-nav .mobile-about {display:flex;}
+    .ct5k-shell > .site-header .about-link {display:none;}
+    .ct5k-shell > .site-header .mobile-menu {display:grid;}
+    .ct5k-shell > main {scrollbar-gutter:auto;}
   }
-  @media (max-width: 380px) {
-    .app-shell > .site-header .brand-lockup small { display: none; }
-    .app-shell > .site-header .brand-lockup { font-size: 17px; }
-    .app-shell > .site-header .icon-button { width: 32px; }
+  @media(max-width:380px) {
+    .ct5k-shell > .site-header .brand-lockup small {display:none;}
+    .ct5k-shell > .site-header .brand-lockup img {width:44px;height:36px;}
+    .ct5k-shell > .site-header .icon-button {width:34px;}
   }
 }
 @media print {
