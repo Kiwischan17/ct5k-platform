@@ -1,0 +1,59 @@
+{
+  "source": "VNM_2024_company_improvement_advisor.md",
+  "summary": "29 câu cần cải thiện hoặc cần công bố rõ hơn. Tổng điểm có thể cần xem xét/cải thiện: 27,7 điểm gốc. 5 hạng mục ưu tiên cao.",
+  "actions": [
+    "Lập phụ lục KPI ESG định lượng, dùng cùng cấu trúc năm sau để tránh mất điểm do thiếu số liệu.",
+    "Tạo bảng quản trị công ty riêng cho HĐQT, thù lao, ủy ban, xung đột lợi ích và đánh giá độc lập.",
+    "Biến phần CSR từ infographic rời rạc thành bảng tổng hợp có ngân sách năm và % doanh thu.",
+    "Chuẩn hóa workforce dashboard: tuyển dụng, nghỉ việc, công đoàn, đào tạo, tai nạn, thu nhập theo nhóm."
+  ],
+  "gaps": [
+    [
+      "Nhân sự và lao động",
+      13.7
+    ],
+    [
+      "Chính sách hoặc bằng chứng",
+      7
+    ],
+    [
+      "Công bố quản trị",
+      3
+    ],
+    [
+      "Công bố định lượng",
+      3
+    ],
+    [
+      "Tác động cộng đồng",
+      1
+    ]
+  ],
+  "priority": [
+    [
+      "G.31",
+      2,
+      "Bổ sung công bố quản trị về cơ cấu HĐQT, thù lao, độc lập, xung đột lợi ích, đánh giá HĐQT và cơ chế ủy ban."
+    ],
+    [
+      "G.34",
+      1,
+      "Bổ sung bảng quản trị và tài liệu chứng minh."
+    ],
+    [
+      "E.3.5.3",
+      1,
+      "Thiết lập bảng KPI định lượng theo năm, đơn vị và phạm vi tính."
+    ],
+    [
+      "E.3.1.2",
+      1,
+      "Thiết lập bảng KPI định lượng theo năm, đơn vị và phạm vi tính."
+    ],
+    [
+      "E.3.1.1",
+      1,
+      "Thiết lập bảng KPI định lượng theo năm, đơn vị và phạm vi tính."
+    ]
+  ]
+}
