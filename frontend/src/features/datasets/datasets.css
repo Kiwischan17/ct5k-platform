@@ -312,3 +312,23 @@
    overscroll-behavior-y: contain;
  }
 }
+
+/* M1 chart view: compact chart-type toolbar and contextual series selection. */
+.m1-chart-workspace{min-width:0}
+.m1-chart-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid #dce7ef}
+.m1-chart-types{display:flex;flex-wrap:wrap;gap:4px}
+.m1-chart-types button{display:flex;align-items:center;gap:6px;min-height:37px;padding:7px 11px;border:1px solid transparent;border-radius:6px;background:white;color:#546b80;font:500 13px var(--font-ui)}
+.m1-chart-types button:hover{background:#f0f8fc;color:#005a9c}
+.m1-chart-types button.active{border-color:#b9d2e5;background:#e7f0fa;color:#005a9c}
+.m1-chart-types .glyph{font-size:21px}
+.m1-chart-toggle{display:flex;align-items:center;gap:6px;font:400 12px var(--font-ui);white-space:nowrap;color:#546b80}
+.m1-chart-toggle input{accent-color:#005a9c}
+.m1-chart-fields{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:12px 0}
+.m1-chart-fields label{display:flex;flex-direction:column;gap:5px;font:500 12px var(--font-ui);min-width:140px;max-width:100%;flex:1}
+.m1-chart-fields label select{width:100%;min-height:37px;min-width:0;border:1px solid #cbdbe8;border-radius:6px;background:#fff;color:#1b365d;padding:7px 9px;text-overflow:ellipsis;font:400 13px var(--font-ui)}
+.m1-chart-title{padding:12px 0 4px}
+.m1-chart-title h3{font:600 17px/1.5 var(--font-heading);color:#1b365d;margin:0}
+.m1-chart-title p,.m1-chart-source{font:400 12px/1.5 var(--font-ui);color:#617587}
+.m1-chart-source{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #e4edf4;padding-top:10px}
+.m1-chart-workspace .m2-chart{width:100%;min-width:0}
+@media(max-width:600px){.m1-chart-fields label{flex-basis:100%}.m1-chart-types button{padding:6px 8px}}
