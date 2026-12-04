@@ -19,10 +19,7 @@ function newsDev(): Plugin {
 }
 
 function advisorDev(env: Record<string, string>): Plugin {
-  const handle = createAdvisorHandler({
-    apiKey: env.GEMINI_API_KEY,
-    model: env.GEMINI_MODEL || undefined,
-  });
+  const handle = createAdvisorHandler({env});
   return {
     name: 'ct5k-advisor-dev',
     configureServer(server) {
@@ -50,6 +47,6 @@ function advisorDev(env: Record<string, string>): Plugin {
 }
 
 export default defineConfig(({mode}) => ({
-  plugins: [react(), newsDev(), advisorDev(loadEnv(mode, process.cwd(), 'GEMINI_'))],
+  plugins: [react(), newsDev(), advisorDev(loadEnv(mode, process.cwd(), ['GEMINI_', 'GROQ_', 'OPENROUTER_', 'CLOUDFLARE_']))],
   server: {proxy: {'/api/spi': 'http://127.0.0.1:8783'}},
 }));
