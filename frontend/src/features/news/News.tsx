@@ -169,10 +169,10 @@ export default function News() {
   const [user, setUser] = useState(readState);
   const [notice, setNotice] = useState('');
   const [limit, setLimit] = useState(pageSize);
-  const [followingOnly, setFollowingOnly] = useState(false);
   const [alerts, setAlerts] = useState(false);
   const filters = getFilters(params);
   const section = pathname.split('/').filter(Boolean)[1] ?? '';
+  const followingOnly = params.get('following') === '1';
   const visible = useMemo(() => filterArticles(items, getFilters(params)), [items, params]);
   const follows = new Set(user.follows.map(entry => entry.topic));
   const matchingFollow = (article: Article) => article.topics.some(topic => follows.has(topic));
@@ -191,7 +191,6 @@ export default function News() {
 
   function clearFilters() {
     setLimit(pageSize);
-    setFollowingOnly(false);
     setParams({}, {replace: true});
   }
 
@@ -284,7 +283,7 @@ export default function News() {
       </div>}
       <div className="mk-section-title mk-feed-title">
         <h2>Bản tin thị trường <small>{number.format(news.length)} tin</small></h2>
-        <button className="mk-button" type="button" aria-pressed={followingOnly} onClick={() => {setFollowingOnly(value => !value);setLimit(pageSize);}}>
+        <button className="mk-button" type="button" aria-pressed={followingOnly} onClick={() => setFilter('following', followingOnly ? '' : '1')}>
           <Glyph name="notifications"/> Đang theo dõi
         </button>
       </div>
