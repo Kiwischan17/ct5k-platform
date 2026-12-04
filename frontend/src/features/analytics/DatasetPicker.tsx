@@ -1,6 +1,6 @@
-import {useEffect,useMemo,useRef,useState} from 'react';
+import {useEffect,useId,useMemo,useRef,useState} from 'react';
 import {Glyph} from '../../shared/components/ui';
-import {datasetTopics,normalize,period,type Metadata} from '../datasets/dataSource';
+import {datasetTopics,normalize,type Metadata} from '../datasets/dataSource';
 import {csaLabels,csaEnglish} from '../datasets/csa';
 
 const compact=(s:string)=>normalize(s).replace(/[^a-z0-9]/g,'');
@@ -11,37 +11,25 @@ function searchIndex(m:Metadata){
  text:normalize([m.tableCode,m.id,m.title,m.description,...m.topicPath,...topics.flatMap(c=>[c,csaLabels[c],csaEnglish[c]]),...m.indicators,...m.geography,m.source,m.frequency,...m.years].filter(v=>v!=null).join(' '))};
 }
 export default function DatasetPicker({catalog,value,onChange,disabled=false}:{catalog:Metadata[];value:string;onChange:(id:string)=>void;disabled?:boolean}){
- const [open,setOpen]=useState(false),[query,setQuery]=useState(''),[topic,setTopic]=useState(''),[region,setRegion]=useState(''),[page,setPage]=useState(0);
- const dialog=useRef<HTMLDialogElement>(null),search=useRef<HTMLInputElement>(null),trigger=useRef<HTMLButtonElement>(null);
+ const [open,setOpen]=useState(false),[query,setQuery]=useState(''),[limit,setLimit]=useState(PAGE_SIZE),[cursor,setCursor]=useState(-1);
+ const root=useRef<HTMLDivElement>(null),input=useRef<HTMLInputElement>(null),listId=useId();
  const selected=catalog.find(m=>m.id===value);
  const index=useMemo(()=>catalog.map(searchIndex),[catalog]);
- const topicOptions=useMemo(()=>[...new Set(index.flatMap(x=>x.topics))].sort((a,b)=>a.localeCompare(b)),[index]);
- const regions=useMemo(()=>[...new Set(catalog.flatMap(m=>m.geography).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'vi')),[catalog]);
  const results=useMemo(()=>{
   const q=normalize(query),tokens=q.split(/\s+/).filter(Boolean),cq=compact(q);
-  return index.filter(x=>(!topic||x.topics.includes(topic))&&(!region||x.m.geography.includes(region))&&(!tokens.length||tokens.every(t=>x.text.includes(t))||!!cq&&!!x.compactCode&&x.compactCode.includes(cq)))
+  return index.filter(x=>!tokens.length||tokens.every(t=>x.text.includes(t))||!!cq&&!!x.compactCode&&x.compactCode.includes(cq))
    .map(x=>({m:x.m,score:!q?0:(x.code===q||!!cq&&x.compactCode===cq?1000:0)+(x.title===q?200:x.title.startsWith(q)?80:x.title.includes(q)?40:0)+(x.code&&x.code.startsWith(q)?100:0)}))
    .sort((a,b)=>b.score-a.score||a.m.title.localeCompare(b.m.title,'vi',{numeric:true})).map(x=>x.m);
- },[index,query,topic,region]);
- const pages=Math.max(1,Math.ceil(results.length/PAGE_SIZE)),p=Math.min(page,pages-1);
- useEffect(()=>{const d=dialog.current;if(open&&d){if(!d.open)d.showModal();search.current?.focus()}},[open]);
- function close(){dialog.current?.close();setOpen(false);trigger.current?.focus()}
- function reset(){setQuery('');setTopic('');setRegion('');setPage(0)}
- return <div className="m2-picker">
- <label className="m2-label">Bộ dữ liệu</label>
- <button ref={trigger} type="button" disabled={disabled||!catalog.length} className="m2-picker-trigger" aria-haspopup="dialog" aria-expanded={open} onClick={()=>setOpen(true)}><Glyph name="search"/><span>{selected?'Đổi bộ dữ liệu':'Tìm bộ dữ liệu'}</span><Glyph name="expand_more"/></button>
- {selected&&<div className="m2-picker-selected"><small>{selected.tableCode?'Mã bảng: '+selected.tableCode:'Bảng đã chọn'}</small><strong>{selected.title}</strong><span>{[selected.years.length?period(selected):'',selected.frequency].filter(Boolean).join(' · ')}</span></div>}
- {!catalog.length&&<p className="m2-muted">Chưa có bộ dữ liệu trong danh mục.</p>}
- {open&&<dialog ref={dialog} className="m2-catalog-dialog" aria-labelledby="m2-catalog-title" onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===e.currentTarget)close()}}>
- <div className="m2-catalog-content">
- <header className="m2-catalog-header"><div><span className="m2-rec-kicker">KHO DỮ LIỆU CT5K</span><h2 id="m2-catalog-title">Tìm và chọn bộ dữ liệu</h2><p>Tìm theo mã bảng, tên, chỉ tiêu hoặc chủ đề thống kê.</p></div><button type="button" className="m2-btn" onClick={close} aria-label="Đóng danh mục"><Glyph name="close"/></button></header>
- <div className="m2-catalog-filters">
- <div className="m2-catalog-search"><Glyph name="search"/><input ref={search} aria-label="Tìm bộ dữ liệu" placeholder="Ví dụ: doanh nghiệp, GDP, mã bảng..." value={query} onChange={e=>{setQuery(e.target.value);setPage(0)}}/>{query&&<button type="button" className="m2-btn" aria-label="Xóa từ khóa" onClick={()=>{setQuery('');setPage(0);search.current?.focus()}}><Glyph name="close"/></button>}</div>
- <div className="m2-catalog-filter-row"><label className="m2-label">Chủ đề<select value={topic} onChange={e=>{setTopic(e.target.value);setPage(0)}}><option value="">Tất cả chủ đề</option>{topicOptions.map(c=><option key={c} value={c}>{c==='unclassified'?'Chưa phân loại':c+' · '+(csaLabels[c]??c)}</option>)}</select></label><label className="m2-label">Phạm vi địa lý<select value={region} onChange={e=>{setRegion(e.target.value);setPage(0)}}><option value="">Tất cả phạm vi</option>{regions.map(g=><option key={g} value={g}>{g}</option>)}</select></label><button type="button" className="m2-btn" onClick={reset} disabled={!query&&!topic&&!region}><Glyph name="restart_alt"/> Đặt lại</button></div>
- <p className="m2-catalog-count" aria-live="polite">{results.length.toLocaleString('vi-VN')} / {catalog.length.toLocaleString('vi-VN')} bộ dữ liệu</p></div>
- <div className="m2-catalog-results">{results.slice(p*PAGE_SIZE,(p+1)*PAGE_SIZE).map(m=><button type="button" key={m.id} className={'m2-catalog-result'+(value===m.id?' active':'')} onClick={()=>{onChange(m.id);close()}}><span className="m2-catalog-icon"><Glyph name="table_chart"/></span><span className="m2-catalog-result-text"><span className="m2-catalog-meta">{m.tableCode&&<span className="m2-catalog-code">{m.tableCode}</span>}{m.topicPath.at(-1)&&<span>{m.topicPath.at(-1)}</span>}</span><strong>{m.title}</strong><small>{[m.years.length?period(m):'',m.frequency,m.geography.join(', '),m.source].filter(Boolean).join(' · ')}</small></span><Glyph name={value===m.id?'check_circle':'chevron_right'}/></button>)}
- {!results.length&&<div className="m2-catalog-empty"><Glyph name="search_off"/><strong>Không tìm thấy bộ dữ liệu phù hợp</strong><p>Thử từ khóa khác hoặc bỏ bớt điều kiện lọc.</p><button type="button" className="m2-btn" onClick={reset}>Xóa điều kiện tìm kiếm</button></div>}</div>
- <footer className="m2-catalog-footer"><span>{results.length?(p*PAGE_SIZE+1)+'–'+Math.min((p+1)*PAGE_SIZE,results.length)+' / '+results.length:'0 kết quả'}</span><button type="button" className="m2-btn" disabled={p===0} onClick={()=>setPage(p-1)}><Glyph name="chevron_left"/> Trước</button><span>Trang {p+1}/{pages}</span><button type="button" className="m2-btn" disabled={p+1>=pages} onClick={()=>setPage(p+1)}>Sau <Glyph name="chevron_right"/></button></footer>
- </div></dialog>}
+ },[index,query]);
+ const shown=results.slice(0,limit),expanded=open&&!disabled;
+ useEffect(()=>{if(!open)return;const outside=(e:PointerEvent)=>{if(e.target instanceof Node&&!root.current?.contains(e.target)){setOpen(false);setQuery('');setCursor(-1)}};document.addEventListener('pointerdown',outside);return()=>document.removeEventListener('pointerdown',outside)},[open]);
+ useEffect(()=>{if(!expanded||cursor<0)return;document.getElementById(listId+'-'+cursor)?.scrollIntoView({block:'nearest'})},[cursor,expanded,listId]);
+ function choose(m:Metadata){onChange(m.id);setQuery('');setOpen(false);setCursor(-1);setLimit(PAGE_SIZE)}
+ function edit(q:string){setQuery(q);setOpen(true);setCursor(-1);setLimit(PAGE_SIZE)}
+ function close(){setOpen(false);setQuery('');setCursor(-1)}
+ return <div ref={root} className="m2-picker" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))close()}}>
+ <label className="m2-label" htmlFor={listId+'-input'}>Bộ dữ liệu</label>
+ <div className="m2-inline-search"><Glyph name="search"/><input ref={input} id={listId+'-input'} type="text" role="combobox" autoComplete="off" aria-autocomplete="list" aria-expanded={expanded} aria-controls={listId} aria-activedescendant={expanded&&cursor>=0&&cursor<shown.length?listId+'-'+cursor:undefined} disabled={disabled} placeholder="Tìm mã bảng, tên, chủ đề..." value={expanded?query:selected?.title??''} title={!expanded?selected?.title:undefined} onFocus={()=>{if(!open)edit('')}} onChange={e=>edit(e.target.value)} onKeyDown={e=>{if(e.nativeEvent.isComposing)return;if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!expanded){edit('');return}if(shown.length)setCursor(i=>e.key==='ArrowDown'?Math.min(shown.length-1,i+1):Math.max(0,i-1))}else if(e.key==='Enter'&&expanded&&shown.length){e.preventDefault();choose(shown[cursor>=0&&cursor<shown.length?cursor:0])}}}/>{expanded&&query&&<button type="button" className="m2-search-clear" aria-label="Xóa từ khóa" onClick={()=>{edit('');input.current?.focus()}}><Glyph name="close"/></button>}</div>
+ {expanded&&<div className="m2-inline-results"><div id={listId} role="listbox" aria-label="Bộ dữ liệu phù hợp">{shown.map((m,i)=><button type="button" role="option" tabIndex={-1} id={listId+'-'+i} aria-selected={m.id===value} className={'m2-inline-result'+(i===cursor?' active':'')} key={m.id} onPointerDown={e=>e.preventDefault()} onClick={()=>choose(m)}><strong>{m.title}</strong><small>{[m.tableCode,m.topicPath.at(-1)].filter(Boolean).join(' · ')}</small></button>)}</div>{!shown.length&&<p className="m2-inline-empty">Không tìm thấy bộ dữ liệu.</p>}{limit<results.length&&<button type="button" className="m2-inline-more" onPointerDown={e=>e.preventDefault()} onClick={()=>setLimit(n=>n+PAGE_SIZE)}>Xem thêm ({results.length-limit})</button>}</div>}
  </div>
 }
