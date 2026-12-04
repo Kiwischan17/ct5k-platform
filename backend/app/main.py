@@ -1,4 +1,5 @@
 """CT5K M2 API. No uploaded files or observations are persisted."""
+import base64
 import csv
 import io
 import math
@@ -29,6 +30,13 @@ def health():
 
 @app.post("/api/m2/sheets")
 async def import_sheets(data: SheetsInput):
+    return await fetch_sheet_export(data, False)
+
+@app.post("/api/m2/sheets/workbook")
+async def import_workbook(data: SheetsInput):
+    return await fetch_sheet_export(data, True)
+
+async def fetch_sheet_export(data: SheetsInput, workbook: bool):
     parsed = urlparse(data.url)
     match = re.match(r"^/spreadsheets/d/([A-Za-z0-9_-]{15,150})(?:/|$)", parsed.path)
     if parsed.scheme != "https" or parsed.hostname != "docs.google.com" or not match:
@@ -36,8 +44,8 @@ async def import_sheets(data: SheetsInput):
     if data.range and not re.fullmatch(r"[A-Za-z]{1,3}[1-9]\d{0,6}(?::[A-Za-z]{1,3}[1-9]\d{0,6})?", data.range):
         raise HTTPException(400, "Vùng dữ liệu không hợp lệ, ví dụ A1:F200.")
     url = "https://docs.google.com/spreadsheets/d/" + match.group(1) + "/export"
-    params = {"format": "csv", "gid": data.gid}
-    if data.range:
+    params = {"format": "xlsx"} if workbook else {"format": "csv", "gid": data.gid}
+    if data.range and not workbook:
         params["range"] = data.range
     try:
         async with httpx.AsyncClient(timeout=20, follow_redirects=False) as client:
@@ -57,6 +65,10 @@ async def import_sheets(data: SheetsInput):
                         chunks.extend(chunk)
                         if len(chunks) > 10 * 1024 * 1024:
                             raise HTTPException(413, "Dữ liệu vượt giới hạn 10 MB.")
+                    if workbook:
+                        if not chunks.startswith(b"PK\x03\x04"):
+                            raise HTTPException(422, "Nguồn không trả về sổ tính XLSX hợp lệ.")
+                        return {"xlsx": base64.b64encode(chunks).decode("ascii")}
                     try:
                         content = chunks.decode("utf-8-sig")
                         if content.lstrip().startswith("<"):

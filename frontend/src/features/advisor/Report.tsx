@@ -8,7 +8,7 @@ export const uniqueCitations = (answer: Answer) =>
   })).values()];
 
 const citationText = (citation: Citation) =>
-  [citation.title, citation.publisher, citation.reference].filter(Boolean).join(' · ');
+  [citation.title, citation.publisher, citation.reference].filter(Boolean).join(', ');
 
 export function reportText(question: string, answer: Answer) {
   return [`**Câu hỏi**\n${question}`, `**Kết quả**\n${answer.text}`,
@@ -24,7 +24,7 @@ export async function exportWord(title: string, text: string, answer: Answer) {
     new Paragraph({text: title, heading: HeadingLevel.TITLE}),
     ...markdown.split('\n').map(line => new Paragraph(line)),
     new Paragraph({text: 'Số liệu và bằng chứng', heading: HeadingLevel.HEADING_1}),
-    ...answer.evidence.map(item => new Paragraph(`${item.label} · ${fmt(item.value)} · ${citationText(item.citation)}`)),
+    ...answer.evidence.map(item => new Paragraph(`${item.label}: ${fmt(item.value)} (${citationText(item.citation)})`)),
     new Paragraph({text: 'Nguồn tham chiếu', heading: HeadingLevel.HEADING_1}),
     ...uniqueCitations(answer).map(citation => new Paragraph(citationText(citation))),
   ]}]});

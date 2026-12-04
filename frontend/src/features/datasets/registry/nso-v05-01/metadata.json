@@ -35,7 +35,8 @@
     "Phân loại CSA 20203 được CT5K gán theo nội dung bảng, không phải mã phân loại do nguồn công bố.",
     "21 mục ngành bao gồm tổng số, nhóm tổng hợp và nhóm chi tiết; không cộng tất cả các mục ngành vì sẽ trùng lặp. Giữ nguyên tên và mã mục của PX-Web; mã 0–20 không phải mã VSIC.",
     "Đối chiếu 210/210 quan sát giữa JSON và Excel do nhóm cung cấp. JSON có ký tự NUL cuối tệp, được bỏ qua khi đọc. Trường source của JSON là null và trường updated có giá trị 9999-12-31T16:59:59Z, nên không ghi nhận ngày cập nhật thực tế. Trạng thái sơ bộ/chính thức chưa được xác minh.",
-    "Dữ liệu là bản sao tệp đã tải, chưa kết nối API trực tiếp. Các ô nguồn trong bảng quy chiếu về tệp Excel V05.01.xlsx."
+    "Dữ liệu là bản sao tệp đã tải, chưa kết nối API trực tiếp. Các ô nguồn trong bảng quy chiếu về tệp Excel V05.01.xlsx.",
+    "Trang nguồn PX-Web được đối chiếu hiển thị giai đoạn 2016–2024 và ngày cập nhật 28/07/2025; không dùng ngày này cho bản CT5K đến 2025."
   ],
   "columns": [
     {
@@ -59,5 +60,11 @@
       "role": "source"
     }
   ],
-  "rowCount": 210
+  "rowCount": 210,
+  "tableCode": "V05.01",
+  "sourcePage": "https://pxweb.nso.gov.vn/pxweb/vi/Doanh%20nghi%E1%BB%87p/Doanh%20nghi%E1%BB%87p/V05.01.px/?rxid=ba4b31dd-9fff-47f1-8df9-3dba8ae09e9b",
+  "publicNotes": [
+    "Các mục ngành gồm tổng số, nhóm tổng hợp và nhóm chi tiết; không cộng tất cả các mục ngành để tránh trùng lặp.",
+    "Phân loại CSA do CT5K gán theo nội dung bộ dữ liệu."
+  ]
 }

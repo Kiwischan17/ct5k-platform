@@ -128,7 +128,7 @@ export function analyze(sources: Source[], activeId: string, question: string, p
 
   if (operation === 'guide') {
     const title = unsupported.test(query) ? 'Phân tích này cần thêm phương pháp hoặc nguồn' : 'Thông tin nên xem trước';
-    const period = source.metadata?.years.length ? ` Nguồn có dữ liệu ${source.metadata.years.at(0)}–${source.metadata.years.at(-1)}.` : '';
+    const period = source.metadata?.years.length ? ` Nguồn có dữ liệu ${source.metadata.years.at(0)}-${source.metadata.years.at(-1)}.` : '';
     const message = unsupported.test(query)
       ? 'Nguồn hiện tại có thể mô tả mức độ và biến động, nhưng chưa đủ căn cứ xác định nguyên nhân, dự báo hoặc thực hiện phép phân tích được hỏi.'
       : `Bắt đầu từ chỉ tiêu “${requestedMetric.label}”.${period} ${time ? 'Xem mức thay đổi qua từng năm và giữ nguyên phạm vi so sánh.' : 'Xem số quan sát hợp lệ và khoảng biến thiên.'} Nếu câu hỏi là chất lượng hoặc sức khỏe doanh nghiệp, cần thêm chỉ tiêu phù hợp như doanh thu, số doanh nghiệp rút lui hoặc việc làm.`;
@@ -146,8 +146,8 @@ export function analyze(sources: Source[], activeId: string, question: string, p
     if (!nums.length) return hint('Chưa có số hợp lệ', 'Chỉ tiêu đã chọn đang thiếu dữ liệu.');
     const summary = stats(nums);
     const evidence = [['Số giá trị hợp lệ', summary.n], ['Trung bình', summary.mean!], ['Nhỏ nhất', summary.min!], ['Lớn nhất', summary.max!]]
-      .map(([label, value]) => ({label: String(label), value: Number(value), citation: sourceRef(source, [group, years.join('–')].filter(Boolean).join(' · ') || 'Các dòng đã chọn')}));
-    return {...hint(`Thống kê mô tả · ${requestedMetric.label}`,
+      .map(([label, value]) => ({label: String(label), value: Number(value), citation: sourceRef(source, [group, years.join('-')].filter(Boolean).join(', ') || 'Các dòng đã chọn')}));
+    return {...hint(`Thống kê mô tả: ${requestedMetric.label}`,
       `${group ? group + ' có' : 'Có'} ${fmt(summary.n)} giá trị hợp lệ, ${fmt(periodRows.length - summary.n)} giá trị thiếu hoặc không phải số.`, evidence), context};
   }
 
@@ -179,7 +179,7 @@ export function analyze(sources: Source[], activeId: string, question: string, p
   const selected = groupRows.filter(row => hasYear(row) && chosen.includes(yearOf(row)))
     .sort((a, b) => yearOf(a) - yearOf(b));
   const labelFor = (row: Observation) => matches.length === 2 && dimension
-    ? `${row[dimension.key]} · ${yearOf(row)}` : String(yearOf(row));
+    ? `${row[dimension.key]} (${yearOf(row)})` : String(yearOf(row));
   const labelsFound = selected.map(labelFor);
   if (new Set(labelsFound).size !== selected.length) {
     return hint('Cần chọn đúng nhóm trước khi tính', 'Nguồn có nhiều dòng trong cùng năm. Hãy chọn một nhóm trong Studio hoặc chỉ rõ tên nhóm trong câu hỏi.');
@@ -194,13 +194,13 @@ export function analyze(sources: Source[], activeId: string, question: string, p
     limits.push('Chuỗi có năm bị khuyết. Biểu đồ chỉ thể hiện các kỳ có dữ liệu.');
   }
   if (matches.length === 2) {
-    return {...hint(`Đối chiếu theo ngành · ${chosen[0]}`,
+    return {...hint(`Đối chiếu theo ngành: ${chosen[0]}`,
       'Đọc hai giá trị riêng trong cùng một năm. Nếu các ngành thuộc các cấp khác nhau, nên giữ lưu ý về phạm vi.', evidence),
       chart: 'bar', context};
   }
   const answerText = evidence.length === 1
     ? `${group ? group + ' năm' : 'Năm'} ${evidence[0].label} ghi nhận ${fmt(evidence[0].value)}${unit ? ' ' + unit.toLowerCase() : ''}.`
     : change(evidence, unit);
-  return {...hint(`${operation === 'trend' ? 'Xu hướng' : operation === 'compare' ? 'So sánh theo năm' : 'Tra cứu'} · ${requestedMetric.label}`, answerText, evidence),
+  return {...hint(`${operation === 'trend' ? 'Xu hướng' : operation === 'compare' ? 'So sánh theo năm' : 'Tra cứu'}: ${requestedMetric.label}`, answerText, evidence),
     chart: evidence.length > 1 ? operation === 'trend' ? 'line' : 'bar' : undefined, context};
 }

@@ -126,7 +126,7 @@
 .m1-shell .sidebar a{color:#EDF7FF;transition:background .16s ease,transform .16s ease}
 .m1-shell .sidebar a.active{background:#286F9F;color:#fff}
 .m1-shell .sidebar a:hover{background:#285276;color:white}
-.m1-shell main{padding-top:32px}
+.m1-shell > main{padding-top:32px}
 .m1-discovery-hero{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,30%);align-items:center;gap:20px;padding:clamp(22px,4vw,42px);border:1px solid #D9EAF4;border-radius:22px;background:linear-gradient(120deg,#fff 15%,#F0F8FC 73%,#E0F3FB);min-height:270px}
 .m1-intro{z-index:1;min-width:0}
 .m1-kicker{font:600 11px var(--font-ui);color:#005A9C;letter-spacing:.12em}
@@ -150,7 +150,7 @@
 .m1-inline-link .glyph{font-size:18px}
 .m1-domain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .m1-domain-card{display:flex;flex-direction:column;gap:14px;min-height:218px;border:1px solid #DCE7EF;border-radius:16px;padding:19px;background:linear-gradient(155deg,#fff,#F4FAFD);transition:transform .2s,border-color .2s,box-shadow .2s}
-.m1-domain-card:nth-child(2){background:linear-gradient(155deg,#F1F8FF,#E7F0FA);border-color:#B9D9EB}
+
 .m1-domain-card:hover{transform:translateY(-4px);border-color:#60C1E5;box-shadow:0 10px 30px #1B365D10;color:var(--ink)}
 .m1-card-top,.m1-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .m1-domain-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:#E2F2FA;color:#005A9C}
@@ -196,5 +196,155 @@
 .m1-explorer-layout .ds-filter-actions button{flex:0 1 auto;min-width:75px}
 @media(min-width:1500px){.m1-domain-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.m1-domain-card{min-height:245px}}
 @media(max-width:1100px){.m1-domain-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.m1-discovery-hero{grid-template-columns:1fr;padding:20px;min-height:0}.m1-art{display:none}.m1-domain-grid{grid-template-columns:1fr}.m1-domain-card{min-height:175px}.m1-topic-banner{padding:16px;gap:12px}.m1-topic-banner-icon{width:45px;height:45px}.m1-topic-banner-icon .glyph{font-size:28px}.m1-row-count{display:none}.m1-search-form .ds-primary span:not(.glyph){display:none}.m1-explorer-layout .ds-filter{grid-template-columns:1fr}.m1-shell main{padding-top:20px}}
+@media(max-width:700px){.m1-discovery-hero{grid-template-columns:1fr;padding:20px;min-height:0}.m1-art{display:none}.m1-domain-grid{grid-template-columns:1fr}.m1-domain-card{min-height:175px}.m1-topic-banner{padding:16px;gap:12px}.m1-topic-banner-icon{width:45px;height:45px}.m1-topic-banner-icon .glyph{font-size:28px}.m1-row-count{display:none}.m1-search-form .ds-primary span:not(.glyph){display:none}.m1-explorer-layout .ds-filter{grid-template-columns:1fr}.m1-shell > main{padding-top:20px}}
 @media(prefers-reduced-motion:reduce){.m1-domain-card,.m1-topic-row,.m1-circle-arrow{transition:none}.m1-domain-card:hover,.m1-topic-row:hover{transform:none}}
+
+/* Dataset detail — OECD-inspired explorer, scoped to the detail workspace. */
+.m1-oecd-explorer{font-size:14px;max-width:1760px;margin:0 auto}
+.m1-oecd-explorer .m1-crumbs{margin-bottom:14px}
+.m1-explorer-heading{padding:20px 24px 18px;background:#fff;border:1px solid #dce7ef;border-top:4px solid #005a9c;border-radius:10px 10px 0 0}
+.m1-explorer-heading h1{font:700 clamp(23px,2vw,32px)/1.3 var(--font-heading);letter-spacing:-.025em;max-width:1000px;margin:0;color:#1b365d}
+.m1-explorer-heading p{font-size:13px;color:#546b80;line-height:1.65;margin:8px 0 0;max-width:105ch}
+.m1-oecd-explorer .ds-meta-strip{background:#f6faff;border:1px solid #dce7ef;border-top:0;border-radius:0 0 10px 10px;padding:14px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.m1-oecd-explorer .ds-meta-strip .glyph{font-size:20px}
+.m1-oecd-explorer .ds-meta-strip strong{font-size:12px}
+.m1-oecd-explorer .m1-explorer-layout{display:grid;grid-template-columns:minmax(245px,285px) minmax(0,1fr);gap:18px;margin-top:20px;align-items:start}
+.m1-oecd-explorer .m1-explorer-layout.ds-no-filters{grid-template-columns:minmax(0,1fr)}
+.m1-oecd-explorer .m1-explorer-layout .ds-filter{display:block;padding:0;border:1px solid #d4e1ec;border-radius:10px;background:#fff;overflow:hidden;min-width:0}
+.m1-oecd-explorer .ds-filter-top{padding:14px 14px 12px;margin:0;background:#f4f8fc;border-bottom:1px solid #d4e1ec}
+.m1-oecd-explorer .ds-filter-top strong{display:flex;align-items:center;gap:8px;font-size:16px;color:#1b365d}
+.m1-oecd-explorer .ds-filter-top strong .glyph{font-size:21px;color:#005a9c}
+.m1-explorer-facet{border-bottom:1px solid #dce7ef}
+.m1-explorer-facet-title{width:100%;display:flex;align-items:center;gap:7px;padding:13px 12px;background:#fff;color:#1b365d;border:0;text-align:left;font:600 13px/1.4 var(--font-ui)}
+.m1-explorer-facet-title:hover{background:#f1f7fc}
+.m1-explorer-facet-title>.glyph{font-size:20px;color:#005a9c}
+.m1-explorer-facet-title>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.m1-explorer-facet-title small{font:500 11px var(--font-ui);color:#005a9c;background:#e7f0fa;padding:3px 6px;border-radius:4px;white-space:nowrap}
+.m1-explorer-facet-body{padding:0 12px 10px}
+.m1-explorer-facet-body .ds-search{border-radius:6px;padding:7px 8px;gap:5px;margin-bottom:7px}
+.m1-explorer-facet-body .ds-search input{font-size:12px}
+.m1-explorer-facet-tools{display:flex;justify-content:space-between;gap:4px;padding-bottom:4px}
+.m1-explorer-facet-tools .ds-text-btn{white-space:normal;text-align:left;font-size:11px}
+.m1-explorer-facet-tools .ds-text-btn:disabled{opacity:.45;cursor:default}
+.m1-explorer-options{max-height:280px;overflow:auto;scrollbar-width:thin;border:1px solid #e1e9f0;border-radius:6px}
+.m1-explorer-options .ds-option{padding:8px 9px;font-size:12px;line-height:1.5;border-bottom:1px solid #edf2f6}
+.m1-explorer-options .ds-option:last-child{border-bottom:0}
+.m1-explorer-options .ds-option.is-checked{background:#e7f0fa;color:#005a9c}
+.m1-explorer-facet-body>.ds-small{margin:7px 0 0;font-size:11px}
+.m1-oecd-explorer .ds-filter-actions{padding:14px 12px 8px;display:flex;justify-content:stretch;gap:8px}
+.m1-oecd-explorer .ds-filter-actions button{flex:1;min-width:0;font-size:12px;min-height:38px}
+.m1-filter-note{margin:0;padding:0 12px 14px;color:#617587;font-size:11px;line-height:1.5}
+.m1-oecd-explorer .ds-results{min-width:0;border:1px solid #d4e1ec;border-radius:10px;background:#fff;overflow:hidden}
+.m1-applied{padding:14px 16px 12px;background:#f8fbfe;border-bottom:1px solid #dce7ef}
+.m1-applied-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.m1-applied-top strong{display:flex;align-items:center;gap:7px;font:600 13px var(--font-ui);color:#1b365d}
+.m1-applied-top strong .glyph{color:#005a9c;font-size:19px}
+.m1-filter-count{font:600 11px var(--font-data);color:#005a9c;background:#e2edf8;border:1px solid #c5daeb;border-radius:4px;padding:2px 6px}
+.m1-applied>.ds-small{margin-top:7px}
+.m1-applied .ds-chips{margin:8px 0 0;max-height:120px;overflow:auto}
+.m1-applied .ds-chips>span,.m1-applied .ds-chips>.ds-text-btn{display:none}
+.m1-applied .ds-chips button:not(.ds-text-btn){border-radius:5px;background:#e7f0fa;padding:5px 8px;font-size:11px}
+.m1-applied-top button:disabled{opacity:.4;cursor:default}
+.m1-oecd-explorer .ds-toolbar{padding:12px 16px;margin:0;gap:9px;min-height:56px;border-bottom:1px solid #e2eaf1}
+.m1-oecd-explorer .ds-toolbar-right{gap:6px}
+.m1-oecd-explorer .ds-toolbar .ds-outline,.m1-oecd-explorer .ds-toolbar .ds-primary{min-height:36px;border-radius:6px;padding:8px 10px;font-size:12px}
+.m1-oecd-explorer .ds-toolbar .ds-outline{border-color:#bfd3e4}
+.m1-oecd-explorer .ds-toolbar select{min-height:36px;border-radius:6px}
+.m1-observation-count{font:400 12px var(--font-data);white-space:nowrap;color:#617587}
+.m1-oecd-explorer .m1-observation-count strong{font:700 19px var(--font-data);color:#1b365d}
+.m1-oecd-explorer .ds-tabs{margin:0;padding:0 16px;gap:8px;background:#fff;border-bottom:1px solid #dce7ef}
+.m1-oecd-explorer .ds-tabs button{padding:13px 11px;font-size:13px;border-radius:4px 4px 0 0;min-height:45px}
+.m1-oecd-explorer .ds-tabs button[aria-selected=true]{background:#e7f0fa;border-bottom:3px solid #005a9c}
+.m1-explorer-content{padding:16px;min-width:0}
+.m1-table-caption{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.m1-table-caption h2{font:600 16px/1.45 var(--font-heading);color:#1b365d;margin:0}
+.m1-table-caption p{font-size:12px;color:#617587;margin:4px 0 0}
+.m1-table-caption>.ds-small{text-align:right;max-width:28%;line-height:1.5}
+.m1-oecd-explorer .m1-observation-scroll{max-height:min(64vh,680px);min-height:0;overflow:auto;border-color:#cbdbe8;border-radius:6px;scrollbar-width:thin}
+.m1-oecd-explorer .ds-observation-table{font-size:13px;width:100%;border-collapse:separate;border-spacing:0;table-layout:auto}
+.m1-oecd-explorer .ds-observation-table th{position:sticky;top:0;z-index:1;background:#1b365d;color:white;font-size:12px;border-right:1px solid #395572;padding:11px 12px}
+.m1-oecd-explorer .ds-observation-table th:last-child{border-right:0}
+.m1-oecd-explorer .ds-observation-table th button{width:100%;justify-content:space-between;text-align:left;white-space:normal}
+.m1-oecd-explorer .ds-observation-table td{padding:10px 12px;line-height:1.45;border-right:1px solid #e5edf4;border-bottom:1px solid #e5edf4;max-width:460px;min-width:64px}
+.m1-oecd-explorer .ds-observation-table td:last-child{border-right:0}
+.m1-oecd-explorer .ds-observation-table tbody tr:nth-child(even){background:#f5f9fc}
+.m1-oecd-explorer .ds-observation-table tbody tr:hover{background:#e7f0fa}
+.m1-oecd-explorer .ds-observation-table td.m1-col-dimension{min-width:175px;font-weight:500}
+.m1-oecd-explorer .ds-observation-table td.m1-col-time{white-space:nowrap;text-align:center}
+.m1-oecd-explorer .ds-observation-table td.m1-col-value{font-family:var(--font-data);font-weight:500;text-align:right;white-space:nowrap}
+.m1-oecd-explorer .ds-observation-table td.m1-col-source{font-size:11px;color:#617587;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.m1-oecd-explorer .ds-pagination{padding:13px 0 0}
+.m1-oecd-explorer .ds-info,.m1-oecd-explorer .ds-chart{border:0;border-radius:0;padding:4px}
+@media(max-width:1250px){.m1-oecd-explorer .m1-explorer-layout{grid-template-columns:235px minmax(0,1fr);gap:12px}.m1-oecd-explorer .ds-meta-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.m1-oecd-explorer .m1-explorer-layout{grid-template-columns:minmax(0,1fr)}.m1-oecd-explorer .m1-explorer-layout .ds-filter{max-height:none}.m1-oecd-explorer .ds-meta-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.m1-oecd-explorer .ds-toolbar-right{margin-left:0}.m1-explorer-options{max-height:220px}.m1-table-caption{flex-wrap:wrap}.m1-table-caption>.ds-small{max-width:100%;text-align:left}}
+@media(max-width:540px){.m1-explorer-heading{padding:16px}.m1-oecd-explorer .ds-meta-strip{grid-template-columns:1fr}.m1-oecd-explorer .ds-meta-strip>div{border-right:0}.m1-explorer-content{padding:10px}.m1-oecd-explorer .ds-tabs{padding:0 6px;gap:2px}.m1-oecd-explorer .ds-toolbar,.m1-applied{padding:10px}.m1-oecd-explorer .ds-tabs button{padding:10px 7px;font-size:12px}}
+
+/* Desktop-style shortcuts confined to the dimension option list. */
+.m1-explorer-options .m1-fast-option{display:flex;width:100%;border:0;border-bottom:1px solid #edf2f6;background:white;color:#1b365d;text-align:left;font:400 13px/1.5 var(--font-ui);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:pan-y;align-items:flex-start;gap:8px}
+.m1-explorer-options .m1-fast-option:focus-visible{outline:2px solid #005a9c;outline-offset:-2px;background:#f0f8fc}
+.m1-explorer-options .m1-fast-option:hover{background:#f0f8fc}
+.m1-explorer-options .m1-fast-option.is-checked{background:#e7f0fa;color:#005a9c}
+.m1-explorer-options .m1-fast-option>.m1-fast-check{flex:0 0 15px;width:15px;height:15px;border:1px solid #8093a4;border-radius:3px;background:#fff;margin-top:3px;display:grid;place-items:center}
+.m1-explorer-options .m1-fast-option.is-checked>.m1-fast-check{background:#005a9c;border-color:#005a9c;color:white}
+.m1-fast-check .glyph{font-size:13px;line-height:1}
+.m1-explorer-options.is-dragging,.m1-explorer-options.is-dragging .m1-fast-option{cursor:crosshair}
+.m1-fast-help{margin-top:6px;font:400 11px/1.55 var(--font-ui);color:#617587}
+.m1-fast-help summary{cursor:pointer;color:#005a9c;font-weight:500}
+.m1-fast-help p{margin:6px 0 0}
+.m1-fast-menu{position:fixed;z-index:2000;width:240px;max-width:calc(100vw - 16px);padding:5px;background:#fff;border:1px solid #c6d6e4;border-radius:8px;box-shadow:0 8px 30px #1b365d30;color:#1b365d;font:400 12px var(--font-ui,Arial,sans-serif)}
+.m1-fast-menu-title{padding:7px 9px;border-bottom:1px solid #e1e9f0;margin-bottom:3px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m1-fast-menu button{display:flex;align-items:center;gap:8px;text-align:left;width:100%;border:0;background:transparent;color:inherit;padding:7px 9px;border-radius:4px;font:inherit;cursor:pointer}
+.m1-fast-menu button:hover,.m1-fast-menu button:focus-visible{background:#e7f0fa;color:#005a9c;outline:0}
+.m1-fast-menu button:disabled{opacity:.4;cursor:default}
+.m1-fast-menu button .glyph{font-size:17px;color:#005a9c}
+
+/* Keep the filter controls in view without shifting the result area. */
+@media screen and (min-width: 901px) {
+ .m1-oecd-explorer .m1-explorer-layout > .ds-filter {
+   position: sticky;
+   top: 0;
+   align-self: start;
+   max-height: calc(100dvh - 108px);
+   overflow-y: auto;
+   scrollbar-gutter: stable;
+   overscroll-behavior-y: contain;
+ }
+}
+
+/* M1 chart view: compact chart-type toolbar and contextual series selection. */
+.m1-chart-workspace{min-width:0}
+.m1-chart-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid #dce7ef}
+.m1-chart-types{display:flex;flex-wrap:wrap;gap:4px}
+.m1-chart-types button{display:flex;align-items:center;gap:6px;min-height:37px;padding:7px 11px;border:1px solid transparent;border-radius:6px;background:white;color:#546b80;font:500 13px var(--font-ui)}
+.m1-chart-types button:hover{background:#f0f8fc;color:#005a9c}
+.m1-chart-types button.active{border-color:#b9d2e5;background:#e7f0fa;color:#005a9c}
+.m1-chart-types .glyph{font-size:21px}
+.m1-chart-toggle{display:flex;align-items:center;gap:6px;font:400 12px var(--font-ui);white-space:nowrap;color:#546b80}
+.m1-chart-toggle input{accent-color:#005a9c}
+.m1-chart-fields{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:12px 0}
+.m1-chart-fields label{display:flex;flex-direction:column;gap:5px;font:500 12px var(--font-ui);min-width:140px;max-width:100%;flex:1}
+.m1-chart-fields label select{width:100%;min-height:37px;min-width:0;border:1px solid #cbdbe8;border-radius:6px;background:#fff;color:#1b365d;padding:7px 9px;text-overflow:ellipsis;font:400 13px var(--font-ui)}
+.m1-chart-title{padding:12px 0 4px}
+.m1-chart-title h3{font:600 17px/1.5 var(--font-heading);color:#1b365d;margin:0}
+.m1-chart-title p,.m1-chart-source{font:400 12px/1.5 var(--font-ui);color:#617587}
+.m1-chart-source{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #e4edf4;padding-top:10px}
+.m1-chart-workspace .m2-chart{width:100%;min-width:0}
+@media(max-width:600px){.m1-chart-fields label{flex-basis:100%}.m1-chart-types button{padding:6px 8px}}
+
+/* Dataset heading: let the title lead; separate the reference code. */
+.m1-explorer-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.m1-explorer-title-row h1{flex:1 1 340px;min-width:0;max-width:none;overflow-wrap:anywhere}
+.m1-explorer-code{display:inline-flex;align-items:center;min-height:28px;padding:4px 9px;border:1px solid #dce7ef;border-radius:5px;background:#f5f8fc;color:#546b80;font:500 12px/1.4 var(--font-data);white-space:nowrap;margin-top:3px}
+@media(max-width:540px){.m1-explorer-title-row{gap:8px}.m1-explorer-title-row h1{flex-basis:100%}}
+
+/* Immediate filters: compact header tools, no confirmation footer. */
+.m1-filter-header-actions{display:flex;align-items:center;gap:4px;flex:none}
+.m1-reset-icon{display:grid;place-items:center;width:32px;height:32px;flex:none;border:1px solid transparent;border-radius:6px;background:transparent;color:#005a9c;padding:0}
+.m1-reset-icon .glyph{font-size:21px}
+.m1-reset-icon:hover:not(:disabled){background:#e7f0fa;border-color:#c5daeb}
+.m1-reset-icon:disabled{opacity:.38;cursor:default}
+.m1-oecd-explorer .ds-filter-top{padding:10px 12px}
+.ds-dataset-card small{margin-top:auto}
+.ds-catalog-table tbody tr:hover{background:#f4f8fc}
+
+.m1-table-meta{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:4px;color:#617587;font:400 12px/1.5 var(--font-ui)}
