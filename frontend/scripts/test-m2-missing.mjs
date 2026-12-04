@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import ts from 'typescript';
 const code=ts.transpileModule(fs.readFileSync(new URL('../src/features/analytics/engine.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
-const {missing,canonicalCell,rowsToFrame,profile,transform,stats,vals,numeric,periodIndex,growthRate}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+const {missing,canonicalCell,rowsToFrame,profile,transform,stats,vals,numeric,periodIndex,growthRate,groups}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
 for(const x of [null,undefined,'','   ','N/A',' #N/A ','NaN',NaN,'NULL','<NA>'])assert.equal(missing(x),true,String(x));
 for(const x of [0,'0',false,'false','NA','-','...',999,-999,'#DIV/0!',Infinity])assert.equal(missing(x),false,String(x));
 assert.equal(canonicalCell('N/A'),'N/A');
@@ -42,3 +42,5 @@ const dupe=rowsToFrame('test','CSV',[['Mã','Năm','Giá trị'],['A',2024,1],['
 assert.equal(transform(dupe,{op:'dedup-key',key:'',arg:'',other:'',group:'',keys:['c0','c1']}).rows.length,4);
 assert.equal(dupe.rows.length,5);
 console.log('M2 numeric, period, growth and key tests passed');
+
+const grouping=rowsToFrame('test','CSV',[['Nhóm','Giá trị'],['N/A',1],['NULL',2],['',3],['A',4]]);assert.equal(groups(grouping,'c0').get('(Thiếu)').length,3);

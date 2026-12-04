@@ -1,6 +1,6 @@
 import type {EChartsOption} from 'echarts';
 import {chartOption,initialChart,palette,type ChartConfig} from './charts';
-import {aggregate,fmt,isMeasure,missing,numeric,type Frame,type Field} from './engine';
+import {aggregate,groupLabel,fmt,isMeasure,missing,numeric,type Frame,type Field} from './engine';
 
 export const visualGroups=[
  ['So sánh', [['bar','bar_chart','Cột đơn'],['groupbar','bar_chart_4_bars','Cột nhóm'],['stackbar','stacked_bar_chart','Cột chồng'],['percentbar','stacked_bar_chart','Cột 100%'],['horizontal','align_horizontal_left','Thanh ngang'],['grouph','align_horizontal_left','Thanh nhóm'],['stackh','stacked_bar_chart','Thanh chồng'],['percenth','stacked_bar_chart','Thanh 100%']]],
@@ -80,7 +80,7 @@ export function buildVisual(frame:Frame,c:VisualConfig):VisualResult{
   if(t==='bubble'&&(!num(c.size)||c.size===c.x||c.size===c.y))return fail('Chọn biến kích thước thứ ba.');
   if(t==='bubble'&&f.rows.some(r=>{const v=numeric(r[c.size]);return v!==null&&v<0}))return fail('Kích thước bong bóng phải không âm.');
   const sets=new Map<string,number[][]>();let max=0;
-  for(const r of f.rows){const x=numeric(r[c.x]),y=numeric(r[c.y]),z=t==='bubble'?numeric(r[c.size]):1;if(x===null||y===null||z===null)continue;const g=c.group?String(r[c.group]??'(Thiếu)'):'Toàn bộ';if(!sets.has(g))sets.set(g,[]);sets.get(g)!.push([x,y,z]);max=Math.max(max,z)}
+  for(const r of f.rows){const x=numeric(r[c.x]),y=numeric(r[c.y]),z=t==='bubble'?numeric(r[c.size]):1;if(x===null||y===null||z===null)continue;const g=c.group?groupLabel(r[c.group]):'Toàn bộ';if(!sets.has(g))sets.set(g,[]);sets.get(g)!.push([x,y,z]);max=Math.max(max,z)}
   if(!sets.size||t==='bubble'&&!max)return fail('Không có bộ giá trị hợp lệ để vẽ.');
   if(sets.size>20)return fail('Tối đa 20 nhóm.');
   return chart({...base,tooltip:{trigger:'item',confine:true},xAxis:{type:'value',name:c.xTitle||nameOf(f,c.x)},yAxis:{type:'value',name:c.yTitle||nameOf(f,c.y)},series:[...sets].map(([name,data])=>({name,type:'scatter',data,symbolSize:t==='bubble'?(v:number[])=>40*Math.sqrt(v[2]/max):7,label:{show:c.labels,formatter:(p:{value:number[]})=>fmt(p.value[1])}}))});
@@ -91,13 +91,13 @@ export function buildVisual(frame:Frame,c:VisualConfig):VisualResult{
   if(map.size>5000)return fail('Tối đa 5.000 kỳ OHLC; hãy lọc dữ liệu.');
   const cats=sortedCats([...map.keys()],c);return chart({...base,xAxis:{type:'category',data:cats},yAxis:{type:'value',scale:true,name:c.yTitle||'Giá'},dataZoom:[{type:'inside'},{type:'slider',bottom:2}],series:[{type:'candlestick',data:cats.map(k=>map.get(k)),itemStyle:{color:'#148B86',color0:'#C45858',borderColor:'#148B86',borderColor0:'#C45858'}}]});
  }
- const cats=sortedCats(f.rows.map(r=>String(r[c.x]??'(Thiếu)')),c);
- const gs=usesGroup(t)&&c.group?[...new Set(f.rows.map(r=>String(r[c.group]??'(Thiếu)')))]:['Toàn bộ'];
+ const cats=sortedCats(f.rows.map(r=>groupLabel(r[c.x])),c);
+ const gs=usesGroup(t)&&c.group?[...new Set(f.rows.map(r=>groupLabel(r[c.group])))]:['Toàn bộ'];
  if(cats.length> (t==='matrix'||t==='heatmap'?100:250))return fail('Quá nhiều danh mục. Hãy lọc dữ liệu.');
  if(gs.length>(t==='matrix'||t==='heatmap'?50:20))return fail('Quá nhiều nhóm. Hãy lọc dữ liệu.');
  if(t==='combo'&&(!num(c.y2)||c.y2===c.y))return fail('Chọn biến cho đường khác biến cho cột.');
  const index=new Map<string,number[]>(),second=new Map<string,number[]>();
- for(const r of f.rows){const k=JSON.stringify([String(r[c.x]??'(Thiếu)'),usesGroup(t)&&c.group?String(r[c.group]??'(Thiếu)'):'Toàn bộ']);const n=numeric(r[c.y]);if(!index.has(k))index.set(k,[]);if(n!==null)index.get(k)!.push(n);if(t==='combo'){const n2=numeric(r[c.y2]);if(!second.has(k))second.set(k,[]);if(n2!==null)second.get(k)!.push(n2)}}
+ for(const r of f.rows){const k=JSON.stringify([groupLabel(r[c.x]),usesGroup(t)&&c.group?groupLabel(r[c.group]):'Toàn bộ']);const n=numeric(r[c.y]);if(!index.has(k))index.set(k,[]);if(n!==null)index.get(k)!.push(n);if(t==='combo'){const n2=numeric(r[c.y2]);if(!second.has(k))second.set(k,[]);if(n2!==null)second.get(k)!.push(n2)}}
  const reduce=(a:number[])=>c.method==='none'?(a.length===1?a[0]:null):a.length?aggregate(a,c.method):null;
  if(c.method==='none'&&[...index.values(),...second.values()].some(a=>a.length>1))return fail('Nhiều giá trị trên cùng một điểm. Chọn bộ lọc, phân nhóm hoặc phép tổng hợp.');
  let series=gs.map(name=>({name,values:cats.map(x=>reduce(index.get(JSON.stringify([x,name]))??[]))}));
