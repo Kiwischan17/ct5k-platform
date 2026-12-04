@@ -5,6 +5,11 @@ import {Glyph} from '../../shared/components/ui';
 import {fmt} from '../analytics/engine';
 import {provider,period,readSelection,type Metadata} from '../datasets/dataSource';
 import {analyze,type Answer} from './analyze';
+import {sectorAnalysis} from './sectorAnalysis';
+import RichText from './RichText';
+import {annualAnswer,alignSPI,evidenceGuard} from './verifiedResponse';
+import VerifiedResult from './VerifiedResult';
+import {discover,discoveryScore,requestedYears,methodRequest} from './discovery';
 import {systemSource,uploadedSource,frameSource,type Source} from './sources';
 import {makeContext,requestAI,serialize,type AIProvider,type Artifact,type Context,type ResponseAI} from './copilot';
 import spi from '../evaluation/spi-research-2024.json';
@@ -55,8 +60,8 @@ function SourcePreview({source}: {source: Source}) {
 
 
 
-function Body({a,context}:{a:Artifact;context:Context[]}){return <><div className="m4-sections">{a.sections.map((s,i)=><section key={i}><h3>{s.title}</h3><p style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{s.body}</p></section>)}</div>{a.gaps.length>0&&<div className="m4-block"><h3>Dữ liệu cần bổ sung</h3><ul>{a.gaps.map((x,i)=><li key={i}>{x}</li>)}</ul></div>}{a.next.length>0&&<div className="m4-block"><h3>Hành động tiếp theo</h3><ul>{a.next.map((x,i)=><li key={i}>{x}</li>)}</ul></div>}<div className="m4-block m4-refs"><h3>Nguồn AI viện dẫn</h3>{context.filter(c=>a.sources.includes(c.id)).map(c=><div key={c.id}>{c.href?<Link to={c.href}>{c.label}</Link>:c.label}</div>)}{!a.sources.length&&<p className="m4-muted">Không có nguồn được trích dẫn.</p>}</div></>}
-function Verified({a,chart=true}:{a:Answer;chart?:boolean}){return <div className="m4-block"><h3>Số liệu đối chiếu</h3><p>{a.text}</p><EvidenceList answer={a}/>{chart&&a.chart&&<Suspense fallback={<p>Đang tải biểu đồ…</p>}><AdvisorChart answer={a}/></Suspense>}{a.limits.map(x=><p key={x} className="m4-muted">{x}</p>)}</div>}
+function Body({a,context}:{a:Artifact;context:Context[]}){return <><div className="m4-sections">{a.sections.map((s,i)=><section key={i}><h3>{s.title}</h3><RichText text={s.body}/></section>)}</div>{a.gaps.length>0&&<div className="m4-block"><h3>Dữ liệu cần bổ sung</h3><ul>{a.gaps.map((x,i)=><li key={i}>{x}</li>)}</ul></div>}{a.next.length>0&&<div className="m4-block"><h3>Hành động tiếp theo</h3><ul>{a.next.map((x,i)=><li key={i}>{x}</li>)}</ul></div>}<div className="m4-block m4-refs"><h3>Nguồn AI viện dẫn</h3>{context.filter(c=>a.sources.includes(c.id)).map(c=><div key={c.id}>{c.href?<Link to={c.href}>{c.label}</Link>:c.label}</div>)}{!a.sources.length&&<p className="m4-muted">Không có nguồn được trích dẫn.</p>}</div></>}
+function Verified({a,chart=true}:{a:Answer;chart?:boolean}){if(a.seriesProfile||a.sectorProfile||a.alignment)return <VerifiedResult answer={a} chart={chart}/>;return <div className="m4-block"><h3>Số liệu đối chiếu</h3><p>{a.text}</p><EvidenceList answer={a}/>{chart&&a.chart&&<Suspense fallback={<p>Đang tải biểu đồ…</p>}><AdvisorChart answer={a}/></Suspense>}{a.limits.map(x=><p key={x} className="m4-muted">{x}</p>)}</div>}
 const MemoBody=memo(Body),MemoVerified=memo(Verified),MemoSourcePreview=memo(SourcePreview);
 async function exportDoc(p:Product){const {Document,Packer,Paragraph,HeadingLevel,Table,TableRow,TableCell,WidthType}=await import('docx');const para=(s:string)=>new Paragraph(s);const row=(x:string[])=>new TableRow({children:x.map(v=>new TableCell({children:[para(v)]}))});const ev=p.verified?.evidence??[];const doc=new Document({styles:{default:{document:{run:{font:'Times New Roman',size:26}}}},sections:[{children:[new Paragraph({text:p.artifact.title,heading:HeadingLevel.TITLE}),para('Bản thảo AI của CT5K cần kiểm chứng'),...p.artifact.sections.flatMap(s=>[new Paragraph({text:s.title,heading:HeadingLevel.HEADING_1}),...s.body.split('\n').map(para)]),new Paragraph({text:'Dữ liệu cần bổ sung',heading:HeadingLevel.HEADING_1}),...p.artifact.gaps.map(para),new Paragraph({text:'Hành động tiếp theo',heading:HeadingLevel.HEADING_1}),...p.artifact.next.map(para),...(ev.length?[para(p.verified!.text),new Table({width:{size:100,type:WidthType.PERCENTAGE},rows:[row(['Chỉ tiêu','Giá trị','Nguồn']),...ev.map(e=>row([e.label,fmt(e.value),e.citation.title+': '+(e.citation.reference??'')]))]})]:[]),new Paragraph({text:'Nguồn được viện dẫn',heading:HeadingLevel.HEADING_1}),...p.context.filter(c=>p.artifact.sources.includes(c.id)).map(c=>para(c.label)),para('Mô hình: '+p.model)]}]});const url=URL.createObjectURL(await Packer.toBlob(doc));const a=document.createElement('a');a.href=url;a.download='CT5K-'+p.kind+'.docx';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 export default function Advisor(){
@@ -76,12 +81,41 @@ export default function Advisor(){
  function add(s:Source){setSources(old=>[...old.filter(x=>x.id!==s.id),s]);setSelected(old=>[...new Set([...old,s.id])])}
  async function addSystem(){const m=catalog.find(x=>x.id===choice);if(!m||loading)return;setLoading(true);setSourceError('');try{add(await systemSource(m))}catch(e){setSourceError(e instanceof Error?e.message:'Không đọc được nguồn.')}finally{setLoading(false)}}
  async function addFile(e:ChangeEvent<HTMLInputElement>){const file=e.target.files?.[0];e.target.value='';if(!file||loading)return;setSourceError('');if(/\.(csv|xlsx)$/i.test(file.name)){setImportFile(file);return}setLoading(true);try{add(await uploadedSource(file))}catch(e){setSourceError(e instanceof Error?e.message:'Không đọc được tệp.')}finally{setLoading(false)}}
- function calc(q:string){const s=active.find(x=>x.kind==='table');if(!s)return undefined;try{const a=analyze(active,s.id,q);return a.evidence.length?a:undefined}catch{return undefined}}
+ async function resolveSources(q:string,allowCatalog:boolean){
+  const query=q.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase();
+  if(!allowCatalog)return active;
+  const inputs=[...active];
+  if(!methodRequest(q)){
+   for(const m of discover(q,catalog))if(!inputs.some(s=>s.id===m.id)){const s=await systemSource(m);inputs.push(s);add(s)}
+  }
+  for(const model of models)if((model.id==='ct5k-spi'?/\bspi\b|chi so tiem nang nganh/:/\besg\b/).test(query)&&!inputs.some(s=>s.id===model.id)){inputs.push(model);add(model)}
+  return inputs;
+ }
+ function calc(q:string,inputs:Source[]){
+  if(methodRequest(q))return undefined;
+  const tables=inputs.filter(s=>s.kind==='table');
+  const query=q.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase();
+  const candidates=tables.map(s=>({s,score:s.metadata?discoveryScore(q,s.metadata):query.includes(s.title.toLowerCase())?90:0})).sort((a,b)=>b.score-a.score);
+  const chosen=candidates[0];
+  if(!chosen||candidates.length>1&&(chosen.score===0||chosen.score===candidates[1].score))return undefined;
+  const s=chosen.s;
+  if(s.metadata?.id==='nso-v05-01'&&/(doanh thu|loi nhuan|rut lui|giai the)/.test(query))return undefined;
+  const ys=requestedYears(q);
+  if(s.metadata&&ys.some(y=>!s.metadata!.years.includes(y)))return undefined;
+  try{
+   const aligned=alignSPI(s,inputs.find(x=>x.id==='ct5k-spi'),q);
+   if(aligned){const source={id:s.id,title:s.title,publisher:s.publisher,href:'/datasets/'+s.id};return {datasetId:s.id,source,title:'Đối chiếu M1 và SPI',text:aligned.note,evidence:[{label:'Doanh nghiệp mới 2024',value:aligned.registrations,citation:{...source,reference:aligned.ref}}],limits:[aligned.note],next:[],alignment:aligned}}
+   const profile=sectorAnalysis(s,q);if(profile)return profile;
+   const annual=annualAnswer(s,q);if(annual)return annual;
+   const operation=/(bieu do|truc quan|xu huong|dien bien)/.test(query)&&ys.length>=2?'trend':undefined;
+   const a=analyze(inputs,s.id,q,{operation});return a.evidence.length?a:undefined;
+  }catch{return undefined}
+ }
  const hist=()=>{const recent=turns.slice(-4);return recent.map(t=>{const q=t.question.slice(0,400),answer=t.artifact?serialize(t.artifact):t.verified?.text??'';return 'Câu hỏi: '+q+'\nTrả lời: '+answer.slice(0,650)}).join('\n\n')};
  const count=(r:ResponseAI)=>setUsage(v=>v+r.usage.input+r.usage.output);
- async function ask(e:FormEvent){e.preventDefault();const q=question.trim();if(!q||busy)return;followLatest.current=true;setBusy(true);setError('');setQuestion('');const verified=calc(q),context=makeContext(q,active,catalog,'selected',verified);try{if(ready){const r=await requestAI('chat',q,context,allowed,hist());count(r);setTurns(old=>[...old,{id:crypto.randomUUID(),question:q,artifact:r.artifact,verified,context,provider:r.provider,model:r.model}])}else if(verified)setTurns(old=>[...old,{id:crypto.randomUUID(),question:q,verified,context}]);else{setError(providerStatus==='loading'?'Đang kết nối dịch vụ AI. Vui lòng thử lại.':!aiEnabled||!allowed.length&&providers.length?'AI đang tạm dừng. Chọn chế độ AI tự động hoặc nguồn dữ liệu để tính toán.':'AI chưa khả dụng. Kiểm tra cấu hình dịch vụ AI hoặc chọn bảng dữ liệu để tính toán.');setQuestion(q)}}catch(e){setError(e instanceof Error?e.message:'Không xử lý được.');setQuestion(q)}finally{setBusy(false)}}
+ async function ask(e:FormEvent){e.preventDefault();const q=question.trim();if(!q||busy)return;followLatest.current=true;setBusy(true);setError('');setQuestion('');try{const inputs=await resolveSources(q,true),verified=calc(q,inputs),context=makeContext(q,inputs,catalog,'selected',verified);const guard=evidenceGuard(q,inputs,verified);if(guard){setTurns(old=>[...old,{id:crypto.randomUUID(),question:q,artifact:guard,context}]);return}if(ready){const id=crypto.randomUUID();if(verified)setTurns(old=>[...old,{id,question:q,verified,context}]);try{const r=await requestAI('chat',q,context,allowed,hist());count(r);setTurns(old=>verified?old.map(t=>t.id===id?{...t,artifact:r.artifact,provider:r.provider,model:r.model}:t):[...old,{id,question:q,artifact:r.artifact,verified,context,provider:r.provider,model:r.model}])}catch(e){if(!verified)throw e;setError('AI chưa phản hồi; kết quả tính toán vẫn có sẵn.')}}else if(verified)setTurns(old=>[...old,{id:crypto.randomUUID(),question:q,verified,context}]);else{setError(providerStatus==='loading'?'Đang kết nối dịch vụ AI. Vui lòng thử lại.':!aiEnabled||!allowed.length&&providers.length?'AI đang tạm dừng. Chọn chế độ AI tự động hoặc nguồn dữ liệu để tính toán.':'AI chưa khả dụng. Kiểm tra cấu hình dịch vụ AI hoặc chọn bảng dữ liệu để tính toán.');setQuestion(q)}}catch(e){setError(e instanceof Error?e.message:'Không xử lý được.');setQuestion(q)}finally{setBusy(false)}}
  function launch(kind:'advisor'|'report',seed=''){setGoal(seed);setAudience('');setYears('');setRequirements('');setDialog(kind);setError('')}
- async function generate(e:FormEvent){e.preventDefault();if(!dialog||!goal.trim()||busy||!ready)return;const kind=dialog,q=[goal,years&&'Thời kỳ: '+years,audience&&'Đối tượng đọc: '+audience,requirements&&'Yêu cầu: '+requirements].filter(Boolean).join('\n');setBusy(true);setError('');const verified=calc(goal),context=makeContext(q,active,catalog,scope,verified);try{const r=await requestAI(kind,q,context,allowed,hist(),kind==='report'&&product?.kind==='advisor'?serialize(product.artifact):'');count(r);const p:Product={id:crypto.randomUUID(),kind,artifact:r.artifact,context,verified,provider:r.provider,model:r.model,question:q};setProducts(old=>[...old,p]);setOpened(p.id);setDialog(null);setEditing(false);setPanel('studio')}catch(e){setError(e instanceof Error?e.message:'Không tạo được sản phẩm.')}finally{setBusy(false)}}
+ async function generate(e:FormEvent){e.preventDefault();if(!dialog||!goal.trim()||busy||!ready)return;const kind=dialog,q=[goal,years&&'Thời kỳ: '+years,audience&&'Đối tượng đọc: '+audience,requirements&&'Yêu cầu: '+requirements].filter(Boolean).join('\n');setBusy(true);setError('');try{const inputs=await resolveSources(q,scope!=='selected'),verified=calc(q,inputs),context=makeContext(q,inputs,catalog,scope,verified);const guard=evidenceGuard(q,inputs,verified);const r=guard?{artifact:guard,provider:'CT5K',model:'evidence-guard',usage:{input:0,output:0}}:await requestAI(kind,q,context,allowed,hist(),kind==='report'&&product?.kind==='advisor'?serialize(product.artifact):'');count(r);const p:Product={id:crypto.randomUUID(),kind,artifact:r.artifact,context,verified,provider:r.provider,model:r.model,question:q};setProducts(old=>[...old,p]);setOpened(p.id);setDialog(null);setEditing(false);setPanel('studio')}catch(e){setError(e instanceof Error?e.message:'Không tạo được sản phẩm.')}finally{setBusy(false)}}
  function edit(a:Artifact){setProducts(old=>old.map(p=>p.id===opened?{...p,artifact:a}:p))}
  async function revise(){if(!product||!refine.trim()||busy||!ready)return;setBusy(true);setError('');try{const r=await requestAI('refine',refine,product.context,allowed,hist(),serialize(product.artifact));count(r);setProducts(old=>old.map(p=>p.id===opened?{...p,artifact:r.artifact,provider:r.provider,model:r.model}:p));setRefine('')}catch(e){setError(e instanceof Error?e.message:'Không chỉnh được.')}finally{setBusy(false)}}
  return <div className="m4-page m4-final"><header className="m4-heading"><div><h1>Trợ lý dữ liệu AI</h1><p>Khám phá nguồn, tư vấn phân tích và viết báo cáo.</p></div></header>
