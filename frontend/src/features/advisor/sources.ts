@@ -1,4 +1,4 @@
-import {infer, numeric, parseCSV, rowsToFrame, type Field} from '../analytics/engine';
+import {infer, numeric, parseCSV, rowsToFrame, type Field, type Frame} from '../analytics/engine';
 import {filterRows, normalize, provider, type Metadata, type Observation, type Selection} from '../datasets/dataSource';
 
 export type TableSource = {
@@ -114,3 +114,5 @@ export function tableFields(source: TableSource) {
     dimensions: source.fields.filter(field => field.role === 'dimension'),
   };
 }
+
+export function frameSource(frame:Frame):TableSource {return {kind:'table',id:crypto.randomUUID(),title:frame.name,publisher:frame.source,rows:frame.rows,fields:frame.fields.map(field=>({...field,role:/^(nam|year)$/.test(normalize(field.label))?'time':field.kind==='number'?'value':'dimension'}))};}
