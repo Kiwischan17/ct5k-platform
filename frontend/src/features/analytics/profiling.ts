@@ -1,4 +1,4 @@
-import {missing,suspiciousMissing,spreadsheetError,stats,type Field,type Frame} from './engine';
+import {missing,suspiciousMissing,spreadsheetError,stats,numeric,type Field,type Frame} from './engine';
 import {periodKind} from './recognition';
 import type {Cell} from '../datasets/dataSource';
 
@@ -7,11 +7,7 @@ export type Rule={type:string;min?:number;max?:number};
 export const statusNames:Record<Status,string>={pass:'Đạt kiểm tra',missing:'Thiếu',invalid:'Vi phạm',review:'Cần xác minh'};
 export const statuses:Status[]=['pass','missing','invalid','review'];
 export function expected(c:Field,r?:Rule){return r?.type&&r.type!=='auto'?r.type:c.semanticType??c.kind}
-export function decimal(v:Cell|undefined):number|null{
- if(typeof v==='number')return Number.isFinite(v)?v:null;
- if(typeof v!=='string'||!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(v.trim()))return null;
- const n=Number(v);return Number.isFinite(n)?n:null;
-}
+export const decimal=numeric;
 export function classify(v:Cell|undefined,c:Field,r?:Rule):{status:Status;reason:string}{
  if(missing(v))return {status:'missing',reason:'Ô trống hoặc ký hiệu thiếu đã quy ước'};
  if(spreadsheetError(v))return {status:'invalid',reason:'Lỗi bảng tính'};
