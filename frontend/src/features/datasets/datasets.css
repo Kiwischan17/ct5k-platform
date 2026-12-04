@@ -336,3 +336,13 @@
 .m1-explorer-title-row h1{flex:1 1 340px;min-width:0;max-width:none;overflow-wrap:anywhere}
 .m1-explorer-code{display:inline-flex;align-items:center;min-height:28px;padding:4px 9px;border:1px solid #dce7ef;border-radius:5px;background:#f5f8fc;color:#546b80;font:500 12px/1.4 var(--font-data);white-space:nowrap;margin-top:3px}
 @media(max-width:540px){.m1-explorer-title-row{gap:8px}.m1-explorer-title-row h1{flex-basis:100%}}
+
+/* Immediate filters: compact header tools, no confirmation footer. */
+.m1-filter-header-actions{display:flex;align-items:center;gap:4px;flex:none}
+.m1-reset-icon{display:grid;place-items:center;width:32px;height:32px;flex:none;border:1px solid transparent;border-radius:6px;background:transparent;color:#005a9c;padding:0}
+.m1-reset-icon .glyph{font-size:21px}
+.m1-reset-icon:hover:not(:disabled){background:#e7f0fa;border-color:#c5daeb}
+.m1-reset-icon:disabled{opacity:.38;cursor:default}
+.m1-oecd-explorer .ds-filter-top{padding:10px 12px}
+.ds-dataset-card small{margin-top:auto}
+.ds-catalog-table tbody tr:hover{background:#f4f8fc}
