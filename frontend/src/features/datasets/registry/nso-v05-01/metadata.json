@@ -1,0 +1,63 @@
+{
+  "id": "nso-v05-01",
+  "title": "Số doanh nghiệp đăng ký thành lập mới phân theo ngành kinh tế",
+  "description": "Số doanh nghiệp đăng ký thành lập mới theo 21 mục ngành và năm, từ 2016 đến 2025. Giữ nguyên các nhóm tổng hợp và chi tiết của nguồn.",
+  "csaVersion": "2.1",
+  "csaCodes": [
+    "20203"
+  ],
+  "topicPath": [],
+  "indicators": [
+    "Số doanh nghiệp đăng ký thành lập mới"
+  ],
+  "geography": [
+    "Việt Nam"
+  ],
+  "frequency": "Hàng năm",
+  "years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "source": "Cục Thống kê – PX-Web",
+  "sourceFile": "V05.01.xlsx; V05.01.json",
+  "sheet": "V05.01",
+  "unit": "Doanh nghiệp",
+  "sourceUrl": "https://pxweb.nso.gov.vn:443/api/v1/vi/Doanh%20nghi%E1%BB%87p/V05.01.px",
+  "notes": [
+    "Phân loại CSA 20203 được CT5K gán theo nội dung bảng, không phải mã phân loại do nguồn công bố.",
+    "21 mục ngành bao gồm tổng số, nhóm tổng hợp và nhóm chi tiết; không cộng tất cả các mục ngành vì sẽ trùng lặp. Giữ nguyên tên và mã mục của PX-Web; mã 0–20 không phải mã VSIC.",
+    "Đối chiếu 210/210 quan sát giữa JSON và Excel do nhóm cung cấp. JSON có ký tự NUL cuối tệp, được bỏ qua khi đọc. Trường source của JSON là null và trường updated có giá trị 9999-12-31T16:59:59Z, nên không ghi nhận ngày cập nhật thực tế. Trạng thái sơ bộ/chính thức chưa được xác minh.",
+    "Dữ liệu là bản sao tệp đã tải, chưa kết nối API trực tiếp. Các ô nguồn trong bảng quy chiếu về tệp Excel V05.01.xlsx."
+  ],
+  "columns": [
+    {
+      "key": "industry",
+      "label": "Ngành kinh tế",
+      "role": "dimension"
+    },
+    {
+      "key": "year",
+      "label": "Năm",
+      "role": "time"
+    },
+    {
+      "key": "value",
+      "label": "Số doanh nghiệp",
+      "role": "value"
+    },
+    {
+      "key": "sourceCell",
+      "label": "Ô nguồn (Excel)",
+      "role": "source"
+    }
+  ],
+  "rowCount": 210
+}

@@ -1,0 +1,1682 @@
+[
+  {
+    "industry": "TỔNG SỐ",
+    "year": 2016,
+    "value": 110100,
+    "industryCode": "0",
+    "yearCode": "0",
+    "sourceCell": "V05.01!B4"
+  },
+  {
+    "industry": "TỔNG SỐ",
+    "year": 2017,
+    "value": 126859,
+    "industryCode": "0",
+    "yearCode": "1",
+    "sourceCell": "V05.01!C4"
+  },
+  {
+    "industry": "TỔNG SỐ",
+    "year": 2018,
+    "value": 131275,
+    "industryCode": "0",
+    "yearCode": "2",
+    "sourceCell": "V05.01!D4"
+  },
+  {
+    "industry": "TỔNG SỐ",
+    "year": 2019,
+    "value": 138139,
+    "industryCode": "0",
+    "yearCode": "3",
+    "sourceCell": "V05.01!E4"
+  },
+  {
+    "industry": "TỔNG SỐ",
+    "year": 2020,
+    "value": 134940,
+    "industryCode": "0",
+    "yearCode": "4",
+    "sourceCell": "V05.01!F4"
+  },
+  {
+    "industry": "TỔNG SỐ",
+    "year": 2021,
+    "value": 116839,
+    "industryCode": "0",
+    "yearCode": "5",
+    "sourceCell": "V05.01!G4"
+  },
+  {
+    "industry": "TỔNG SỐ",
+    "year": 2022,
+    "value": 148533,
+    "industryCode": "0",
+    "yearCode": "6",
+    "sourceCell": "V05.01!H4"
+  },
+  {
+    "industry": "TỔNG SỐ",
+    "year": 2023,
+    "value": 159294,
+    "industryCode": "0",
+    "yearCode": "7",
+    "sourceCell": "V05.01!I4"
+  },
+  {
+    "industry": "TỔNG SỐ",
+    "year": 2024,
+    "value": 157240,
+    "industryCode": "0",
+    "yearCode": "8",
+    "sourceCell": "V05.01!J4"
+  },
+  {
+    "industry": "TỔNG SỐ",
+    "year": 2025,
+    "value": 195147,
+    "industryCode": "0",
+    "yearCode": "9",
+    "sourceCell": "V05.01!K4"
+  },
+  {
+    "industry": "Nông nghiệp, lâm nghiệp và thuỷ sản",
+    "year": 2016,
+    "value": 1883,
+    "industryCode": "1",
+    "yearCode": "0",
+    "sourceCell": "V05.01!B5"
+  },
+  {
+    "industry": "Nông nghiệp, lâm nghiệp và thuỷ sản",
+    "year": 2017,
+    "value": 1955,
+    "industryCode": "1",
+    "yearCode": "1",
+    "sourceCell": "V05.01!C5"
+  },
+  {
+    "industry": "Nông nghiệp, lâm nghiệp và thuỷ sản",
+    "year": 2018,
+    "value": 1847,
+    "industryCode": "1",
+    "yearCode": "2",
+    "sourceCell": "V05.01!D5"
+  },
+  {
+    "industry": "Nông nghiệp, lâm nghiệp và thuỷ sản",
+    "year": 2019,
+    "value": 2029,
+    "industryCode": "1",
+    "yearCode": "3",
+    "sourceCell": "V05.01!E5"
+  },
+  {
+    "industry": "Nông nghiệp, lâm nghiệp và thuỷ sản",
+    "year": 2020,
+    "value": 2640,
+    "industryCode": "1",
+    "yearCode": "4",
+    "sourceCell": "V05.01!F5"
+  },
+  {
+    "industry": "Nông nghiệp, lâm nghiệp và thuỷ sản",
+    "year": 2021,
+    "value": 1999,
+    "industryCode": "1",
+    "yearCode": "5",
+    "sourceCell": "V05.01!G5"
+  },
+  {
+    "industry": "Nông nghiệp, lâm nghiệp và thuỷ sản",
+    "year": 2022,
+    "value": 1959,
+    "industryCode": "1",
+    "yearCode": "6",
+    "sourceCell": "V05.01!H5"
+  },
+  {
+    "industry": "Nông nghiệp, lâm nghiệp và thuỷ sản",
+    "year": 2023,
+    "value": 1776,
+    "industryCode": "1",
+    "yearCode": "7",
+    "sourceCell": "V05.01!I5"
+  },
+  {
+    "industry": "Nông nghiệp, lâm nghiệp và thuỷ sản",
+    "year": 2024,
+    "value": 1622,
+    "industryCode": "1",
+    "yearCode": "8",
+    "sourceCell": "V05.01!J5"
+  },
+  {
+    "industry": "Nông nghiệp, lâm nghiệp và thuỷ sản",
+    "year": 2025,
+    "value": 1871,
+    "industryCode": "1",
+    "yearCode": "9",
+    "sourceCell": "V05.01!K5"
+  },
+  {
+    "industry": "Công nghiệp và xây dựng",
+    "year": 2016,
+    "value": 30713,
+    "industryCode": "2",
+    "yearCode": "0",
+    "sourceCell": "V05.01!B6"
+  },
+  {
+    "industry": "Công nghiệp và xây dựng",
+    "year": 2017,
+    "value": 33939,
+    "industryCode": "2",
+    "yearCode": "1",
+    "sourceCell": "V05.01!C6"
+  },
+  {
+    "industry": "Công nghiệp và xây dựng",
+    "year": 2018,
+    "value": 34725,
+    "industryCode": "2",
+    "yearCode": "2",
+    "sourceCell": "V05.01!D6"
+  },
+  {
+    "industry": "Công nghiệp và xây dựng",
+    "year": 2019,
+    "value": 36562,
+    "industryCode": "2",
+    "yearCode": "3",
+    "sourceCell": "V05.01!E6"
+  },
+  {
+    "industry": "Công nghiệp và xây dựng",
+    "year": 2020,
+    "value": 40277,
+    "industryCode": "2",
+    "yearCode": "4",
+    "sourceCell": "V05.01!F6"
+  },
+  {
+    "industry": "Công nghiệp và xây dựng",
+    "year": 2021,
+    "value": 31249,
+    "industryCode": "2",
+    "yearCode": "5",
+    "sourceCell": "V05.01!G6"
+  },
+  {
+    "industry": "Công nghiệp và xây dựng",
+    "year": 2022,
+    "value": 36289,
+    "industryCode": "2",
+    "yearCode": "6",
+    "sourceCell": "V05.01!H6"
+  },
+  {
+    "industry": "Công nghiệp và xây dựng",
+    "year": 2023,
+    "value": 38031,
+    "industryCode": "2",
+    "yearCode": "7",
+    "sourceCell": "V05.01!I6"
+  },
+  {
+    "industry": "Công nghiệp và xây dựng",
+    "year": 2024,
+    "value": 36778,
+    "industryCode": "2",
+    "yearCode": "8",
+    "sourceCell": "V05.01!J6"
+  },
+  {
+    "industry": "Công nghiệp và xây dựng",
+    "year": 2025,
+    "value": 43974,
+    "industryCode": "2",
+    "yearCode": "9",
+    "sourceCell": "V05.01!K6"
+  },
+  {
+    "industry": "Công nghiệp",
+    "year": 2016,
+    "value": 16211,
+    "industryCode": "3",
+    "yearCode": "0",
+    "sourceCell": "V05.01!B7"
+  },
+  {
+    "industry": "Công nghiệp",
+    "year": 2017,
+    "value": 17904,
+    "industryCode": "3",
+    "yearCode": "1",
+    "sourceCell": "V05.01!C7"
+  },
+  {
+    "industry": "Công nghiệp",
+    "year": 2018,
+    "value": 17990,
+    "industryCode": "3",
+    "yearCode": "2",
+    "sourceCell": "V05.01!D7"
+  },
+  {
+    "industry": "Công nghiệp",
+    "year": 2019,
+    "value": 19555,
+    "industryCode": "3",
+    "yearCode": "3",
+    "sourceCell": "V05.01!E7"
+  },
+  {
+    "industry": "Công nghiệp",
+    "year": 2020,
+    "value": 23197,
+    "industryCode": "3",
+    "yearCode": "4",
+    "sourceCell": "V05.01!F7"
+  },
+  {
+    "industry": "Công nghiệp",
+    "year": 2021,
+    "value": 16901,
+    "industryCode": "3",
+    "yearCode": "5",
+    "sourceCell": "V05.01!G7"
+  },
+  {
+    "industry": "Công nghiệp",
+    "year": 2022,
+    "value": 20334,
+    "industryCode": "3",
+    "yearCode": "6",
+    "sourceCell": "V05.01!H7"
+  },
+  {
+    "industry": "Công nghiệp",
+    "year": 2023,
+    "value": 20733,
+    "industryCode": "3",
+    "yearCode": "7",
+    "sourceCell": "V05.01!I7"
+  },
+  {
+    "industry": "Công nghiệp",
+    "year": 2024,
+    "value": 20978,
+    "industryCode": "3",
+    "yearCode": "8",
+    "sourceCell": "V05.01!J7"
+  },
+  {
+    "industry": "Công nghiệp",
+    "year": 2025,
+    "value": 28256,
+    "industryCode": "3",
+    "yearCode": "9",
+    "sourceCell": "V05.01!K7"
+  },
+  {
+    "industry": "Khai khoáng",
+    "year": 2016,
+    "value": 642,
+    "industryCode": "4",
+    "yearCode": "0",
+    "sourceCell": "V05.01!B8"
+  },
+  {
+    "industry": "Khai khoáng",
+    "year": 2017,
+    "value": 687,
+    "industryCode": "4",
+    "yearCode": "1",
+    "sourceCell": "V05.01!C8"
+  },
+  {
+    "industry": "Khai khoáng",
+    "year": 2018,
+    "value": 666,
+    "industryCode": "4",
+    "yearCode": "2",
+    "sourceCell": "V05.01!D8"
+  },
+  {
+    "industry": "Khai khoáng",
+    "year": 2019,
+    "value": 652,
+    "industryCode": "4",
+    "yearCode": "3",
+    "sourceCell": "V05.01!E8"
+  },
+  {
+    "industry": "Khai khoáng",
+    "year": 2020,
+    "value": 684,
+    "industryCode": "4",
+    "yearCode": "4",
+    "sourceCell": "V05.01!F8"
+  },
+  {
+    "industry": "Khai khoáng",
+    "year": 2021,
+    "value": 647,
+    "industryCode": "4",
+    "yearCode": "5",
+    "sourceCell": "V05.01!G8"
+  },
+  {
+    "industry": "Khai khoáng",
+    "year": 2022,
+    "value": 730,
+    "industryCode": "4",
+    "yearCode": "6",
+    "sourceCell": "V05.01!H8"
+  },
+  {
+    "industry": "Khai khoáng",
+    "year": 2023,
+    "value": 796,
+    "industryCode": "4",
+    "yearCode": "7",
+    "sourceCell": "V05.01!I8"
+  },
+  {
+    "industry": "Khai khoáng",
+    "year": 2024,
+    "value": 685,
+    "industryCode": "4",
+    "yearCode": "8",
+    "sourceCell": "V05.01!J8"
+  },
+  {
+    "industry": "Khai khoáng",
+    "year": 2025,
+    "value": 764,
+    "industryCode": "4",
+    "yearCode": "9",
+    "sourceCell": "V05.01!K8"
+  },
+  {
+    "industry": "Công nghiệp chế biến, chế tạo",
+    "year": 2016,
+    "value": 14806,
+    "industryCode": "5",
+    "yearCode": "0",
+    "sourceCell": "V05.01!B9"
+  },
+  {
+    "industry": "Công nghiệp chế biến, chế tạo",
+    "year": 2017,
+    "value": 16191,
+    "industryCode": "5",
+    "yearCode": "1",
+    "sourceCell": "V05.01!C9"
+  },
+  {
+    "industry": "Công nghiệp chế biến, chế tạo",
+    "year": 2018,
+    "value": 16202,
+    "industryCode": "5",
+    "yearCode": "2",
+    "sourceCell": "V05.01!D9"
+  },
+  {
+    "industry": "Công nghiệp chế biến, chế tạo",
+    "year": 2019,
+    "value": 17214,
+    "industryCode": "5",
+    "yearCode": "3",
+    "sourceCell": "V05.01!E9"
+  },
+  {
+    "industry": "Công nghiệp chế biến, chế tạo",
+    "year": 2020,
+    "value": 16719,
+    "industryCode": "5",
+    "yearCode": "4",
+    "sourceCell": "V05.01!F9"
+  },
+  {
+    "industry": "Công nghiệp chế biến, chế tạo",
+    "year": 2021,
+    "value": 15049,
+    "industryCode": "5",
+    "yearCode": "5",
+    "sourceCell": "V05.01!G9"
+  },
+  {
+    "industry": "Công nghiệp chế biến, chế tạo",
+    "year": 2022,
+    "value": 18542,
+    "industryCode": "5",
+    "yearCode": "6",
+    "sourceCell": "V05.01!H9"
+  },
+  {
+    "industry": "Công nghiệp chế biến, chế tạo",
+    "year": 2023,
+    "value": 18816,
+    "industryCode": "5",
+    "yearCode": "7",
+    "sourceCell": "V05.01!I9"
+  },
+  {
+    "industry": "Công nghiệp chế biến, chế tạo",
+    "year": 2024,
+    "value": 19095,
+    "industryCode": "5",
+    "yearCode": "8",
+    "sourceCell": "V05.01!J9"
+  },
+  {
+    "industry": "Công nghiệp chế biến, chế tạo",
+    "year": 2025,
+    "value": 25923,
+    "industryCode": "5",
+    "yearCode": "9",
+    "sourceCell": "V05.01!K9"
+  },
+  {
+    "industry": "Sản xuất và phân phối điện, nước; cung cấp nước; hoạt động quản lý và xử lý rác thải, nước thải",
+    "year": 2016,
+    "value": 763,
+    "industryCode": "6",
+    "yearCode": "0",
+    "sourceCell": "V05.01!B10"
+  },
+  {
+    "industry": "Sản xuất và phân phối điện, nước; cung cấp nước; hoạt động quản lý và xử lý rác thải, nước thải",
+    "year": 2017,
+    "value": 1026,
+    "industryCode": "6",
+    "yearCode": "1",
+    "sourceCell": "V05.01!C10"
+  },
+  {
+    "industry": "Sản xuất và phân phối điện, nước; cung cấp nước; hoạt động quản lý và xử lý rác thải, nước thải",
+    "year": 2018,
+    "value": 1122,
+    "industryCode": "6",
+    "yearCode": "2",
+    "sourceCell": "V05.01!D10"
+  },
+  {
+    "industry": "Sản xuất và phân phối điện, nước; cung cấp nước; hoạt động quản lý và xử lý rác thải, nước thải",
+    "year": 2019,
+    "value": 1689,
+    "industryCode": "6",
+    "yearCode": "3",
+    "sourceCell": "V05.01!E10"
+  },
+  {
+    "industry": "Sản xuất và phân phối điện, nước; cung cấp nước; hoạt động quản lý và xử lý rác thải, nước thải",
+    "year": 2020,
+    "value": 5794,
+    "industryCode": "6",
+    "yearCode": "4",
+    "sourceCell": "V05.01!F10"
+  },
+  {
+    "industry": "Sản xuất và phân phối điện, nước; cung cấp nước; hoạt động quản lý và xử lý rác thải, nước thải",
+    "year": 2021,
+    "value": 1205,
+    "industryCode": "6",
+    "yearCode": "5",
+    "sourceCell": "V05.01!G10"
+  },
+  {
+    "industry": "Sản xuất và phân phối điện, nước; cung cấp nước; hoạt động quản lý và xử lý rác thải, nước thải",
+    "year": 2022,
+    "value": 1062,
+    "industryCode": "6",
+    "yearCode": "6",
+    "sourceCell": "V05.01!H10"
+  },
+  {
+    "industry": "Sản xuất và phân phối điện, nước; cung cấp nước; hoạt động quản lý và xử lý rác thải, nước thải",
+    "year": 2023,
+    "value": 1121,
+    "industryCode": "6",
+    "yearCode": "7",
+    "sourceCell": "V05.01!I10"
+  },
+  {
+    "industry": "Sản xuất và phân phối điện, nước; cung cấp nước; hoạt động quản lý và xử lý rác thải, nước thải",
+    "year": 2024,
+    "value": 1198,
+    "industryCode": "6",
+    "yearCode": "8",
+    "sourceCell": "V05.01!J10"
+  },
+  {
+    "industry": "Sản xuất và phân phối điện, nước; cung cấp nước; hoạt động quản lý và xử lý rác thải, nước thải",
+    "year": 2025,
+    "value": 1569,
+    "industryCode": "6",
+    "yearCode": "9",
+    "sourceCell": "V05.01!K10"
+  },
+  {
+    "industry": "Xây dựng",
+    "year": 2016,
+    "value": 14502,
+    "industryCode": "7",
+    "yearCode": "0",
+    "sourceCell": "V05.01!B11"
+  },
+  {
+    "industry": "Xây dựng",
+    "year": 2017,
+    "value": 16035,
+    "industryCode": "7",
+    "yearCode": "1",
+    "sourceCell": "V05.01!C11"
+  },
+  {
+    "industry": "Xây dựng",
+    "year": 2018,
+    "value": 16735,
+    "industryCode": "7",
+    "yearCode": "2",
+    "sourceCell": "V05.01!D11"
+  },
+  {
+    "industry": "Xây dựng",
+    "year": 2019,
+    "value": 17007,
+    "industryCode": "7",
+    "yearCode": "3",
+    "sourceCell": "V05.01!E11"
+  },
+  {
+    "industry": "Xây dựng",
+    "year": 2020,
+    "value": 17080,
+    "industryCode": "7",
+    "yearCode": "4",
+    "sourceCell": "V05.01!F11"
+  },
+  {
+    "industry": "Xây dựng",
+    "year": 2021,
+    "value": 14348,
+    "industryCode": "7",
+    "yearCode": "5",
+    "sourceCell": "V05.01!G11"
+  },
+  {
+    "industry": "Xây dựng",
+    "year": 2022,
+    "value": 15955,
+    "industryCode": "7",
+    "yearCode": "6",
+    "sourceCell": "V05.01!H11"
+  },
+  {
+    "industry": "Xây dựng",
+    "year": 2023,
+    "value": 17298,
+    "industryCode": "7",
+    "yearCode": "7",
+    "sourceCell": "V05.01!I11"
+  },
+  {
+    "industry": "Xây dựng",
+    "year": 2024,
+    "value": 15800,
+    "industryCode": "7",
+    "yearCode": "8",
+    "sourceCell": "V05.01!J11"
+  },
+  {
+    "industry": "Xây dựng",
+    "year": 2025,
+    "value": 15718,
+    "industryCode": "7",
+    "yearCode": "9",
+    "sourceCell": "V05.01!K11"
+  },
+  {
+    "industry": "Dịch vụ",
+    "year": 2016,
+    "value": 77504,
+    "industryCode": "8",
+    "yearCode": "0",
+    "sourceCell": "V05.01!B12"
+  },
+  {
+    "industry": "Dịch vụ",
+    "year": 2017,
+    "value": 90965,
+    "industryCode": "8",
+    "yearCode": "1",
+    "sourceCell": "V05.01!C12"
+  },
+  {
+    "industry": "Dịch vụ",
+    "year": 2018,
+    "value": 94703,
+    "industryCode": "8",
+    "yearCode": "2",
+    "sourceCell": "V05.01!D12"
+  },
+  {
+    "industry": "Dịch vụ",
+    "year": 2019,
+    "value": 99548,
+    "industryCode": "8",
+    "yearCode": "3",
+    "sourceCell": "V05.01!E12"
+  },
+  {
+    "industry": "Dịch vụ",
+    "year": 2020,
+    "value": 92023,
+    "industryCode": "8",
+    "yearCode": "4",
+    "sourceCell": "V05.01!F12"
+  },
+  {
+    "industry": "Dịch vụ",
+    "year": 2021,
+    "value": 83591,
+    "industryCode": "8",
+    "yearCode": "5",
+    "sourceCell": "V05.01!G12"
+  },
+  {
+    "industry": "Dịch vụ",
+    "year": 2022,
+    "value": 110285,
+    "industryCode": "8",
+    "yearCode": "6",
+    "sourceCell": "V05.01!H12"
+  },
+  {
+    "industry": "Dịch vụ",
+    "year": 2023,
+    "value": 119487,
+    "industryCode": "8",
+    "yearCode": "7",
+    "sourceCell": "V05.01!I12"
+  },
+  {
+    "industry": "Dịch vụ",
+    "year": 2024,
+    "value": 118840,
+    "industryCode": "8",
+    "yearCode": "8",
+    "sourceCell": "V05.01!J12"
+  },
+  {
+    "industry": "Dịch vụ",
+    "year": 2025,
+    "value": 149302,
+    "industryCode": "8",
+    "yearCode": "9",
+    "sourceCell": "V05.01!K12"
+  },
+  {
+    "industry": "Bán buôn và bán lẻ; sửa chữa ô tô, mô tô, xe máy và xe có động cơ khác",
+    "year": 2016,
+    "value": 38956,
+    "industryCode": "9",
+    "yearCode": "0",
+    "sourceCell": "V05.01!B13"
+  },
+  {
+    "industry": "Bán buôn và bán lẻ; sửa chữa ô tô, mô tô, xe máy và xe có động cơ khác",
+    "year": 2017,
+    "value": 45411,
+    "industryCode": "9",
+    "yearCode": "1",
+    "sourceCell": "V05.01!C13"
+  },
+  {
+    "industry": "Bán buôn và bán lẻ; sửa chữa ô tô, mô tô, xe máy và xe có động cơ khác",
+    "year": 2018,
+    "value": 46380,
+    "industryCode": "9",
+    "yearCode": "2",
+    "sourceCell": "V05.01!D13"
+  },
+  {
+    "industry": "Bán buôn và bán lẻ; sửa chữa ô tô, mô tô, xe máy và xe có động cơ khác",
+    "year": 2019,
+    "value": 46110,
+    "industryCode": "9",
+    "yearCode": "3",
+    "sourceCell": "V05.01!E13"
+  },
+  {
+    "industry": "Bán buôn và bán lẻ; sửa chữa ô tô, mô tô, xe máy và xe có động cơ khác",
+    "year": 2020,
+    "value": 44579,
+    "industryCode": "9",
+    "yearCode": "4",
+    "sourceCell": "V05.01!F13"
+  },
+  {
+    "industry": "Bán buôn và bán lẻ; sửa chữa ô tô, mô tô, xe máy và xe có động cơ khác",
+    "year": 2021,
+    "value": 40249,
+    "industryCode": "9",
+    "yearCode": "5",
+    "sourceCell": "V05.01!G13"
+  },
+  {
+    "industry": "Bán buôn và bán lẻ; sửa chữa ô tô, mô tô, xe máy và xe có động cơ khác",
+    "year": 2022,
+    "value": 53135,
+    "industryCode": "9",
+    "yearCode": "6",
+    "sourceCell": "V05.01!H13"
+  },
+  {
+    "industry": "Bán buôn và bán lẻ; sửa chữa ô tô, mô tô, xe máy và xe có động cơ khác",
+    "year": 2023,
+    "value": 62075,
+    "industryCode": "9",
+    "yearCode": "7",
+    "sourceCell": "V05.01!I13"
+  },
+  {
+    "industry": "Bán buôn và bán lẻ; sửa chữa ô tô, mô tô, xe máy và xe có động cơ khác",
+    "year": 2024,
+    "value": 63862,
+    "industryCode": "9",
+    "yearCode": "8",
+    "sourceCell": "V05.01!J13"
+  },
+  {
+    "industry": "Bán buôn và bán lẻ; sửa chữa ô tô, mô tô, xe máy và xe có động cơ khác",
+    "year": 2025,
+    "value": 83201,
+    "industryCode": "9",
+    "yearCode": "9",
+    "sourceCell": "V05.01!K13"
+  },
+  {
+    "industry": "Vận tải, kho bãi",
+    "year": 2016,
+    "value": 6269,
+    "industryCode": "10",
+    "yearCode": "0",
+    "sourceCell": "V05.01!B14"
+  },
+  {
+    "industry": "Vận tải, kho bãi",
+    "year": 2017,
+    "value": 5903,
+    "industryCode": "10",
+    "yearCode": "1",
+    "sourceCell": "V05.01!C14"
+  },
+  {
+    "industry": "Vận tải, kho bãi",
+    "year": 2018,
+    "value": 3899,
+    "industryCode": "10",
+    "yearCode": "2",
+    "sourceCell": "V05.01!D14"
+  },
+  {
+    "industry": "Vận tải, kho bãi",
+    "year": 2019,
+    "value": 5753,
+    "industryCode": "10",
+    "yearCode": "3",
+    "sourceCell": "V05.01!E14"
+  },
+  {
+    "industry": "Vận tải, kho bãi",
+    "year": 2020,
+    "value": 5566,
+    "industryCode": "10",
+    "yearCode": "4",
+    "sourceCell": "V05.01!F14"
+  },
+  {
+    "industry": "Vận tải, kho bãi",
+    "year": 2021,
+    "value": 6056,
+    "industryCode": "10",
+    "yearCode": "5",
+    "sourceCell": "V05.01!G14"
+  },
+  {
+    "industry": "Vận tải, kho bãi",
+    "year": 2022,
+    "value": 7081,
+    "industryCode": "10",
+    "yearCode": "6",
+    "sourceCell": "V05.01!H14"
+  },
+  {
+    "industry": "Vận tải, kho bãi",
+    "year": 2023,
+    "value": 7919,
+    "industryCode": "10",
+    "yearCode": "7",
+    "sourceCell": "V05.01!I14"
+  },
+  {
+    "industry": "Vận tải, kho bãi",
+    "year": 2024,
+    "value": 8487,
+    "industryCode": "10",
+    "yearCode": "8",
+    "sourceCell": "V05.01!J14"
+  },
+  {
+    "industry": "Vận tải, kho bãi",
+    "year": 2025,
+    "value": 11273,
+    "industryCode": "10",
+    "yearCode": "9",
+    "sourceCell": "V05.01!K14"
+  },
+  {
+    "industry": "Dịch vụ lưu trú và ăn uống",
+    "year": 2016,
+    "value": 5303,
+    "industryCode": "11",
+    "yearCode": "0",
+    "sourceCell": "V05.01!B15"
+  },
+  {
+    "industry": "Dịch vụ lưu trú và ăn uống",
+    "year": 2017,
+    "value": 6336,
+    "industryCode": "11",
+    "yearCode": "1",
+    "sourceCell": "V05.01!C15"
+  },
+  {
+    "industry": "Dịch vụ lưu trú và ăn uống",
+    "year": 2018,
+    "value": 6852,
+    "industryCode": "11",
+    "yearCode": "2",
+    "sourceCell": "V05.01!D15"
+  },
+  {
+    "industry": "Dịch vụ lưu trú và ăn uống",
+    "year": 2019,
+    "value": 6709,
+    "industryCode": "11",
+    "yearCode": "3",
+    "sourceCell": "V05.01!E15"
+  },
+  {
+    "industry": "Dịch vụ lưu trú và ăn uống",
+    "year": 2020,
+    "value": 5230,
+    "industryCode": "11",
+    "yearCode": "4",
+    "sourceCell": "V05.01!F15"
+  },
+  {
+    "industry": "Dịch vụ lưu trú và ăn uống",
+    "year": 2021,
+    "value": 3892,
+    "industryCode": "11",
+    "yearCode": "5",
+    "sourceCell": "V05.01!G15"
+  },
+  {
+    "industry": "Dịch vụ lưu trú và ăn uống",
+    "year": 2022,
+    "value": 6474,
+    "industryCode": "11",
+    "yearCode": "6",
+    "sourceCell": "V05.01!H15"
+  },
+  {
+    "industry": "Dịch vụ lưu trú và ăn uống",
+    "year": 2023,
+    "value": 6748,
+    "industryCode": "11",
+    "yearCode": "7",
+    "sourceCell": "V05.01!I15"
+  },
+  {
+    "industry": "Dịch vụ lưu trú và ăn uống",
+    "year": 2024,
+    "value": 5822,
+    "industryCode": "11",
+    "yearCode": "8",
+    "sourceCell": "V05.01!J15"
+  },
+  {
+    "industry": "Dịch vụ lưu trú và ăn uống",
+    "year": 2025,
+    "value": 7935,
+    "industryCode": "11",
+    "yearCode": "9",
+    "sourceCell": "V05.01!K15"
+  },
+  {
+    "industry": "Thông tin và truyền thông",
+    "year": 2016,
+    "value": 2928,
+    "industryCode": "12",
+    "yearCode": "0",
+    "sourceCell": "V05.01!B16"
+  },
+  {
+    "industry": "Thông tin và truyền thông",
+    "year": 2017,
+    "value": 3649,
+    "industryCode": "12",
+    "yearCode": "1",
+    "sourceCell": "V05.01!C16"
+  },
+  {
+    "industry": "Thông tin và truyền thông",
+    "year": 2018,
+    "value": 3510,
+    "industryCode": "12",
+    "yearCode": "2",
+    "sourceCell": "V05.01!D16"
+  },
+  {
+    "industry": "Thông tin và truyền thông",
+    "year": 2019,
+    "value": 3893,
+    "industryCode": "12",
+    "yearCode": "3",
+    "sourceCell": "V05.01!E16"
+  },
+  {
+    "industry": "Thông tin và truyền thông",
+    "year": 2020,
+    "value": 3699,
+    "industryCode": "12",
+    "yearCode": "4",
+    "sourceCell": "V05.01!F16"
+  },
+  {
+    "industry": "Thông tin và truyền thông",
+    "year": 2021,
+    "value": 3839,
+    "industryCode": "12",
+    "yearCode": "5",
+    "sourceCell": "V05.01!G16"
+  },
+  {
+    "industry": "Thông tin và truyền thông",
+    "year": 2022,
+    "value": 4437,
+    "industryCode": "12",
+    "yearCode": "6",
+    "sourceCell": "V05.01!H16"
+  },
+  {
+    "industry": "Thông tin và truyền thông",
+    "year": 2023,
+    "value": 4692,
+    "industryCode": "12",
+    "yearCode": "7",
+    "sourceCell": "V05.01!I16"
+  },
+  {
+    "industry": "Thông tin và truyền thông",
+    "year": 2024,
+    "value": 4896,
+    "industryCode": "12",
+    "yearCode": "8",
+    "sourceCell": "V05.01!J16"
+  },
+  {
+    "industry": "Thông tin và truyền thông",
+    "year": 2025,
+    "value": 5334,
+    "industryCode": "12",
+    "yearCode": "9",
+    "sourceCell": "V05.01!K16"
+  },
+  {
+    "industry": "Hoạt động tài chính, ngân hàng và bảo hiểm",
+    "year": 2016,
+    "value": 1185,
+    "industryCode": "13",
+    "yearCode": "0",
+    "sourceCell": "V05.01!B17"
+  },
+  {
+    "industry": "Hoạt động tài chính, ngân hàng và bảo hiểm",
+    "year": 2017,
+    "value": 1538,
+    "industryCode": "13",
+    "yearCode": "1",
+    "sourceCell": "V05.01!C17"
+  },
+  {
+    "industry": "Hoạt động tài chính, ngân hàng và bảo hiểm",
+    "year": 2018,
+    "value": 1867,
+    "industryCode": "13",
+    "yearCode": "2",
+    "sourceCell": "V05.01!D17"
+  },
+  {
+    "industry": "Hoạt động tài chính, ngân hàng và bảo hiểm",
+    "year": 2019,
+    "value": 1478,
+    "industryCode": "13",
+    "yearCode": "3",
+    "sourceCell": "V05.01!E17"
+  },
+  {
+    "industry": "Hoạt động tài chính, ngân hàng và bảo hiểm",
+    "year": 2020,
+    "value": 1299,
+    "industryCode": "13",
+    "yearCode": "4",
+    "sourceCell": "V05.01!F17"
+  },
+  {
+    "industry": "Hoạt động tài chính, ngân hàng và bảo hiểm",
+    "year": 2021,
+    "value": 1230,
+    "industryCode": "13",
+    "yearCode": "5",
+    "sourceCell": "V05.01!G17"
+  },
+  {
+    "industry": "Hoạt động tài chính, ngân hàng và bảo hiểm",
+    "year": 2022,
+    "value": 1678,
+    "industryCode": "13",
+    "yearCode": "6",
+    "sourceCell": "V05.01!H17"
+  },
+  {
+    "industry": "Hoạt động tài chính, ngân hàng và bảo hiểm",
+    "year": 2023,
+    "value": 1393,
+    "industryCode": "13",
+    "yearCode": "7",
+    "sourceCell": "V05.01!I17"
+  },
+  {
+    "industry": "Hoạt động tài chính, ngân hàng và bảo hiểm",
+    "year": 2024,
+    "value": 1351,
+    "industryCode": "13",
+    "yearCode": "8",
+    "sourceCell": "V05.01!J17"
+  },
+  {
+    "industry": "Hoạt động tài chính, ngân hàng và bảo hiểm",
+    "year": 2025,
+    "value": 1242,
+    "industryCode": "13",
+    "yearCode": "9",
+    "sourceCell": "V05.01!K17"
+  },
+  {
+    "industry": "Hoạt động kinh doanh bất động sản",
+    "year": 2016,
+    "value": 3126,
+    "industryCode": "14",
+    "yearCode": "0",
+    "sourceCell": "V05.01!B18"
+  },
+  {
+    "industry": "Hoạt động kinh doanh bất động sản",
+    "year": 2017,
+    "value": 5065,
+    "industryCode": "14",
+    "yearCode": "1",
+    "sourceCell": "V05.01!C18"
+  },
+  {
+    "industry": "Hoạt động kinh doanh bất động sản",
+    "year": 2018,
+    "value": 7092,
+    "industryCode": "14",
+    "yearCode": "2",
+    "sourceCell": "V05.01!D18"
+  },
+  {
+    "industry": "Hoạt động kinh doanh bất động sản",
+    "year": 2019,
+    "value": 7918,
+    "industryCode": "14",
+    "yearCode": "3",
+    "sourceCell": "V05.01!E18"
+  },
+  {
+    "industry": "Hoạt động kinh doanh bất động sản",
+    "year": 2020,
+    "value": 6694,
+    "industryCode": "14",
+    "yearCode": "4",
+    "sourceCell": "V05.01!F18"
+  },
+  {
+    "industry": "Hoạt động kinh doanh bất động sản",
+    "year": 2021,
+    "value": 7560,
+    "industryCode": "14",
+    "yearCode": "5",
+    "sourceCell": "V05.01!G18"
+  },
+  {
+    "industry": "Hoạt động kinh doanh bất động sản",
+    "year": 2022,
+    "value": 8593,
+    "industryCode": "14",
+    "yearCode": "6",
+    "sourceCell": "V05.01!H18"
+  },
+  {
+    "industry": "Hoạt động kinh doanh bất động sản",
+    "year": 2023,
+    "value": 4725,
+    "industryCode": "14",
+    "yearCode": "7",
+    "sourceCell": "V05.01!I18"
+  },
+  {
+    "industry": "Hoạt động kinh doanh bất động sản",
+    "year": 2024,
+    "value": 4580,
+    "industryCode": "14",
+    "yearCode": "8",
+    "sourceCell": "V05.01!J18"
+  },
+  {
+    "industry": "Hoạt động kinh doanh bất động sản",
+    "year": 2025,
+    "value": 5671,
+    "industryCode": "14",
+    "yearCode": "9",
+    "sourceCell": "V05.01!K18"
+  },
+  {
+    "industry": "Hoạt động chuyên môn, khoa học và công nghệ",
+    "year": 2016,
+    "value": 8430,
+    "industryCode": "15",
+    "yearCode": "0",
+    "sourceCell": "V05.01!B19"
+  },
+  {
+    "industry": "Hoạt động chuyên môn, khoa học và công nghệ",
+    "year": 2017,
+    "value": 9392,
+    "industryCode": "15",
+    "yearCode": "1",
+    "sourceCell": "V05.01!C19"
+  },
+  {
+    "industry": "Hoạt động chuyên môn, khoa học và công nghệ",
+    "year": 2018,
+    "value": 9964,
+    "industryCode": "15",
+    "yearCode": "2",
+    "sourceCell": "V05.01!D19"
+  },
+  {
+    "industry": "Hoạt động chuyên môn, khoa học và công nghệ",
+    "year": 2019,
+    "value": 11367,
+    "industryCode": "15",
+    "yearCode": "3",
+    "sourceCell": "V05.01!E19"
+  },
+  {
+    "industry": "Hoạt động chuyên môn, khoa học và công nghệ",
+    "year": 2020,
+    "value": 11527,
+    "industryCode": "15",
+    "yearCode": "4",
+    "sourceCell": "V05.01!F19"
+  },
+  {
+    "industry": "Hoạt động chuyên môn, khoa học và công nghệ",
+    "year": 2021,
+    "value": 9992,
+    "industryCode": "15",
+    "yearCode": "5",
+    "sourceCell": "V05.01!G19"
+  },
+  {
+    "industry": "Hoạt động chuyên môn, khoa học và công nghệ",
+    "year": 2022,
+    "value": 12182,
+    "industryCode": "15",
+    "yearCode": "6",
+    "sourceCell": "V05.01!H19"
+  },
+  {
+    "industry": "Hoạt động chuyên môn, khoa học và công nghệ",
+    "year": 2023,
+    "value": 12795,
+    "industryCode": "15",
+    "yearCode": "7",
+    "sourceCell": "V05.01!I19"
+  },
+  {
+    "industry": "Hoạt động chuyên môn, khoa học và công nghệ",
+    "year": 2024,
+    "value": 12049,
+    "industryCode": "15",
+    "yearCode": "8",
+    "sourceCell": "V05.01!J19"
+  },
+  {
+    "industry": "Hoạt động chuyên môn, khoa học và công nghệ",
+    "year": 2025,
+    "value": 12500,
+    "industryCode": "15",
+    "yearCode": "9",
+    "sourceCell": "V05.01!K19"
+  },
+  {
+    "industry": "Hoạt động hành chính và dịch vụ hỗ trợ",
+    "year": 2016,
+    "value": 5541,
+    "industryCode": "16",
+    "yearCode": "0",
+    "sourceCell": "V05.01!B20"
+  },
+  {
+    "industry": "Hoạt động hành chính và dịch vụ hỗ trợ",
+    "year": 2017,
+    "value": 6742,
+    "industryCode": "16",
+    "yearCode": "1",
+    "sourceCell": "V05.01!C20"
+  },
+  {
+    "industry": "Hoạt động hành chính và dịch vụ hỗ trợ",
+    "year": 2018,
+    "value": 7631,
+    "industryCode": "16",
+    "yearCode": "2",
+    "sourceCell": "V05.01!D20"
+  },
+  {
+    "industry": "Hoạt động hành chính và dịch vụ hỗ trợ",
+    "year": 2019,
+    "value": 8097,
+    "industryCode": "16",
+    "yearCode": "3",
+    "sourceCell": "V05.01!E20"
+  },
+  {
+    "industry": "Hoạt động hành chính và dịch vụ hỗ trợ",
+    "year": 2020,
+    "value": 6661,
+    "industryCode": "16",
+    "yearCode": "4",
+    "sourceCell": "V05.01!F20"
+  },
+  {
+    "industry": "Hoạt động hành chính và dịch vụ hỗ trợ",
+    "year": 2021,
+    "value": 5304,
+    "industryCode": "16",
+    "yearCode": "5",
+    "sourceCell": "V05.01!G20"
+  },
+  {
+    "industry": "Hoạt động hành chính và dịch vụ hỗ trợ",
+    "year": 2022,
+    "value": 8205,
+    "industryCode": "16",
+    "yearCode": "6",
+    "sourceCell": "V05.01!H20"
+  },
+  {
+    "industry": "Hoạt động hành chính và dịch vụ hỗ trợ",
+    "year": 2023,
+    "value": 9358,
+    "industryCode": "16",
+    "yearCode": "7",
+    "sourceCell": "V05.01!I20"
+  },
+  {
+    "industry": "Hoạt động hành chính và dịch vụ hỗ trợ",
+    "year": 2024,
+    "value": 8361,
+    "industryCode": "16",
+    "yearCode": "8",
+    "sourceCell": "V05.01!J20"
+  },
+  {
+    "industry": "Hoạt động hành chính và dịch vụ hỗ trợ",
+    "year": 2025,
+    "value": 8002,
+    "industryCode": "16",
+    "yearCode": "9",
+    "sourceCell": "V05.01!K20"
+  },
+  {
+    "industry": "Giáo dục và đào tạo",
+    "year": 2016,
+    "value": 2793,
+    "industryCode": "17",
+    "yearCode": "0",
+    "sourceCell": "V05.01!B21"
+  },
+  {
+    "industry": "Giáo dục và đào tạo",
+    "year": 2017,
+    "value": 3435,
+    "industryCode": "17",
+    "yearCode": "1",
+    "sourceCell": "V05.01!C21"
+  },
+  {
+    "industry": "Giáo dục và đào tạo",
+    "year": 2018,
+    "value": 3860,
+    "industryCode": "17",
+    "yearCode": "2",
+    "sourceCell": "V05.01!D21"
+  },
+  {
+    "industry": "Giáo dục và đào tạo",
+    "year": 2019,
+    "value": 4132,
+    "industryCode": "17",
+    "yearCode": "3",
+    "sourceCell": "V05.01!E21"
+  },
+  {
+    "industry": "Giáo dục và đào tạo",
+    "year": 2020,
+    "value": 3739,
+    "industryCode": "17",
+    "yearCode": "4",
+    "sourceCell": "V05.01!F21"
+  },
+  {
+    "industry": "Giáo dục và đào tạo",
+    "year": 2021,
+    "value": 2931,
+    "industryCode": "17",
+    "yearCode": "5",
+    "sourceCell": "V05.01!G21"
+  },
+  {
+    "industry": "Giáo dục và đào tạo",
+    "year": 2022,
+    "value": 4220,
+    "industryCode": "17",
+    "yearCode": "6",
+    "sourceCell": "V05.01!H21"
+  },
+  {
+    "industry": "Giáo dục và đào tạo",
+    "year": 2023,
+    "value": 5359,
+    "industryCode": "17",
+    "yearCode": "7",
+    "sourceCell": "V05.01!I21"
+  },
+  {
+    "industry": "Giáo dục và đào tạo",
+    "year": 2024,
+    "value": 4934,
+    "industryCode": "17",
+    "yearCode": "8",
+    "sourceCell": "V05.01!J21"
+  },
+  {
+    "industry": "Giáo dục và đào tạo",
+    "year": 2025,
+    "value": 8606,
+    "industryCode": "17",
+    "yearCode": "9",
+    "sourceCell": "V05.01!K21"
+  },
+  {
+    "industry": "Y tế và hoạt động trợ giúp xã hội",
+    "year": 2016,
+    "value": 535,
+    "industryCode": "18",
+    "yearCode": "0",
+    "sourceCell": "V05.01!B22"
+  },
+  {
+    "industry": "Y tế và hoạt động trợ giúp xã hội",
+    "year": 2017,
+    "value": 741,
+    "industryCode": "18",
+    "yearCode": "1",
+    "sourceCell": "V05.01!C22"
+  },
+  {
+    "industry": "Y tế và hoạt động trợ giúp xã hội",
+    "year": 2018,
+    "value": 871,
+    "industryCode": "18",
+    "yearCode": "2",
+    "sourceCell": "V05.01!D22"
+  },
+  {
+    "industry": "Y tế và hoạt động trợ giúp xã hội",
+    "year": 2019,
+    "value": 951,
+    "industryCode": "18",
+    "yearCode": "3",
+    "sourceCell": "V05.01!E22"
+  },
+  {
+    "industry": "Y tế và hoạt động trợ giúp xã hội",
+    "year": 2020,
+    "value": 901,
+    "industryCode": "18",
+    "yearCode": "4",
+    "sourceCell": "V05.01!F22"
+  },
+  {
+    "industry": "Y tế và hoạt động trợ giúp xã hội",
+    "year": 2021,
+    "value": 885,
+    "industryCode": "18",
+    "yearCode": "5",
+    "sourceCell": "V05.01!G22"
+  },
+  {
+    "industry": "Y tế và hoạt động trợ giúp xã hội",
+    "year": 2022,
+    "value": 1465,
+    "industryCode": "18",
+    "yearCode": "6",
+    "sourceCell": "V05.01!H22"
+  },
+  {
+    "industry": "Y tế và hoạt động trợ giúp xã hội",
+    "year": 2023,
+    "value": 1638,
+    "industryCode": "18",
+    "yearCode": "7",
+    "sourceCell": "V05.01!I22"
+  },
+  {
+    "industry": "Y tế và hoạt động trợ giúp xã hội",
+    "year": 2024,
+    "value": 1576,
+    "industryCode": "18",
+    "yearCode": "8",
+    "sourceCell": "V05.01!J22"
+  },
+  {
+    "industry": "Y tế và hoạt động trợ giúp xã hội",
+    "year": 2025,
+    "value": 2117,
+    "industryCode": "18",
+    "yearCode": "9",
+    "sourceCell": "V05.01!K22"
+  },
+  {
+    "industry": "Nghệ thuật, vui chơi và giải trí",
+    "year": 2016,
+    "value": 1403,
+    "industryCode": "19",
+    "yearCode": "0",
+    "sourceCell": "V05.01!B23"
+  },
+  {
+    "industry": "Nghệ thuật, vui chơi và giải trí",
+    "year": 2017,
+    "value": 1518,
+    "industryCode": "19",
+    "yearCode": "1",
+    "sourceCell": "V05.01!C23"
+  },
+  {
+    "industry": "Nghệ thuật, vui chơi và giải trí",
+    "year": 2018,
+    "value": 1380,
+    "industryCode": "19",
+    "yearCode": "2",
+    "sourceCell": "V05.01!D23"
+  },
+  {
+    "industry": "Nghệ thuật, vui chơi và giải trí",
+    "year": 2019,
+    "value": 1379,
+    "industryCode": "19",
+    "yearCode": "3",
+    "sourceCell": "V05.01!E23"
+  },
+  {
+    "industry": "Nghệ thuật, vui chơi và giải trí",
+    "year": 2020,
+    "value": 915,
+    "industryCode": "19",
+    "yearCode": "4",
+    "sourceCell": "V05.01!F23"
+  },
+  {
+    "industry": "Nghệ thuật, vui chơi và giải trí",
+    "year": 2021,
+    "value": 705,
+    "industryCode": "19",
+    "yearCode": "5",
+    "sourceCell": "V05.01!G23"
+  },
+  {
+    "industry": "Nghệ thuật, vui chơi và giải trí",
+    "year": 2022,
+    "value": 1167,
+    "industryCode": "19",
+    "yearCode": "6",
+    "sourceCell": "V05.01!H23"
+  },
+  {
+    "industry": "Nghệ thuật, vui chơi và giải trí",
+    "year": 2023,
+    "value": 1190,
+    "industryCode": "19",
+    "yearCode": "7",
+    "sourceCell": "V05.01!I23"
+  },
+  {
+    "industry": "Nghệ thuật, vui chơi và giải trí",
+    "year": 2024,
+    "value": 1374,
+    "industryCode": "19",
+    "yearCode": "8",
+    "sourceCell": "V05.01!J23"
+  },
+  {
+    "industry": "Nghệ thuật, vui chơi và giải trí",
+    "year": 2025,
+    "value": 1525,
+    "industryCode": "19",
+    "yearCode": "9",
+    "sourceCell": "V05.01!K23"
+  },
+  {
+    "industry": "Hoạt động dịch vụ khác",
+    "year": 2016,
+    "value": 1035,
+    "industryCode": "20",
+    "yearCode": "0",
+    "sourceCell": "V05.01!B24"
+  },
+  {
+    "industry": "Hoạt động dịch vụ khác",
+    "year": 2017,
+    "value": 1235,
+    "industryCode": "20",
+    "yearCode": "1",
+    "sourceCell": "V05.01!C24"
+  },
+  {
+    "industry": "Hoạt động dịch vụ khác",
+    "year": 2018,
+    "value": 1397,
+    "industryCode": "20",
+    "yearCode": "2",
+    "sourceCell": "V05.01!D24"
+  },
+  {
+    "industry": "Hoạt động dịch vụ khác",
+    "year": 2019,
+    "value": 1761,
+    "industryCode": "20",
+    "yearCode": "3",
+    "sourceCell": "V05.01!E24"
+  },
+  {
+    "industry": "Hoạt động dịch vụ khác",
+    "year": 2020,
+    "value": 1213,
+    "industryCode": "20",
+    "yearCode": "4",
+    "sourceCell": "V05.01!F24"
+  },
+  {
+    "industry": "Hoạt động dịch vụ khác",
+    "year": 2021,
+    "value": 948,
+    "industryCode": "20",
+    "yearCode": "5",
+    "sourceCell": "V05.01!G24"
+  },
+  {
+    "industry": "Hoạt động dịch vụ khác",
+    "year": 2022,
+    "value": 1648,
+    "industryCode": "20",
+    "yearCode": "6",
+    "sourceCell": "V05.01!H24"
+  },
+  {
+    "industry": "Hoạt động dịch vụ khác",
+    "year": 2023,
+    "value": 1595,
+    "industryCode": "20",
+    "yearCode": "7",
+    "sourceCell": "V05.01!I24"
+  },
+  {
+    "industry": "Hoạt động dịch vụ khác",
+    "year": 2024,
+    "value": 1548,
+    "industryCode": "20",
+    "yearCode": "8",
+    "sourceCell": "V05.01!J24"
+  },
+  {
+    "industry": "Hoạt động dịch vụ khác",
+    "year": 2025,
+    "value": 1896,
+    "industryCode": "20",
+    "yearCode": "9",
+    "sourceCell": "V05.01!K24"
+  }
+]
