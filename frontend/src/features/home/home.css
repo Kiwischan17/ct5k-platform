@@ -5,7 +5,7 @@
 .public-shell .brand-lockup>span{border-left:1px solid var(--ink);padding-left:16px}
 .public-shell .brand-lockup small{font:400 12px var(--font-body);letter-spacing:0;margin-top:4px}
 .public-shell .header-nav{font-size:16px;gap:clamp(18px,3vw,46px);font-weight:600}
-.public-shell main{padding:0;max-width:none}
+.public-shell > main{padding:0;max-width:none}
 .home-v2{overflow:hidden}
 .intro-hero{position:relative;display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);align-items:center;min-height:560px;padding:32px 0 62px clamp(24px,5.35vw,90px);background:linear-gradient(175deg,#fff 20%,#fbfdff 65%,#eef7fc 100%);gap:0;isolation:isolate}
 .intro-copy{position:relative;z-index:2;padding:28px 0}
@@ -105,3 +105,10 @@
 @media(max-width:1000px){.discovery-heading .discovery-grains{width:28px;height:24px;margin-right:6px}}
 @media(max-width:760px){.discovery-heading .discovery-grains{display:none}.intro-first-line .headline-grains{width:.55em;height:.5em;flex-basis:.55em}}
 @media(max-width:400px){.intro-first-line .headline-grains{display:none}}
+
+/* Keep the homepage navigation stable while the content scrolls. */
+@media screen {
+ .public-shell > .site-header { height: var(--home-header-height,84px); border-bottom: 1px solid var(--line); }
+ .public-shell .intro-primary:hover { transform:none; }
+ .public-shell .discovery-item:hover .glyph { transform:none; }
+}

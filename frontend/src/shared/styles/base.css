@@ -75,12 +75,47 @@
 }
 @media print { .site-footer { display: none !important; } }
 
-/* Stable application shell: only the workspace scrolls. Public pages keep
-   ordinary document scrolling. The header and navigation never change tracks
-   as the routed content grows, loads, or becomes shorter. */
+/* Stable application and public shells: only the main content scrolls.
+   The navigation stays in a fixed-height grid track. */
 @media screen {
-  html:has(.public-shell) { scrollbar-gutter: stable; }
-  html:has(.app-shell), body:has(.app-shell) { height: 100%; overflow: hidden; }
+  html:has(.public-shell), body:has(.public-shell),
+  html:has(.app-shell), body:has(.app-shell) { height: 100%; overflow: hidden; overscroll-behavior: none; }
+  .public-shell {
+    --home-header-height: 84px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--home-header-height) minmax(0, 1fr);
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .public-shell > .site-header {
+    grid-row: 1;
+    grid-column: 1;
+    position: relative;
+    top: auto;
+    min-width: 0;
+    z-index: 20;
+  }
+  .public-shell > main {
+    grid-row: 2;
+    grid-column: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    overflow: auto;
+    overscroll-behavior: none;
+    scrollbar-gutter: stable;
+    scroll-behavior: auto;
+  }
+  @media (max-width: 760px) {
+    .public-shell { --home-header-height: 68px; }
+    .public-shell > main { scrollbar-gutter: auto; }
+  }
   .app-shell {
     --app-header-height: 76px;
     height: 100vh;
@@ -122,7 +157,7 @@
     width: 100%;
     height: 100%;
     overflow: auto;
-    overscroll-behavior: contain;
+    overscroll-behavior: none;
     scrollbar-gutter: stable;
     scroll-behavior: auto;
     scroll-padding-top: 16px;
@@ -160,7 +195,7 @@
   }
 }
 @media print {
-  html, body, #root, .app-shell, .app-shell > main {
+  html, body, #root, .app-shell, .app-shell > main, .public-shell, .public-shell > main {
     height: auto !important;
     min-height: 0 !important;
     overflow: visible !important;
