@@ -272,3 +272,55 @@
 @media print{.m4-word-ribbon{display:none!important}.m4-print .m4-rich-preview{overflow:visible}}
 
 .m4-rich-field table,.m4-rich-preview table{border-collapse:collapse;width:100%;font-size:calc(var(--report-size) - 2pt)}.m4-rich-field :is(td,th),.m4-rich-preview :is(td,th){border:1px solid #c8d1da;padding:5px 8px;white-space:normal;vertical-align:top}
+
+/* Desktop Word-style shell. App branding stays in the title bar; no simulated Office account. */
+.m4-word-overlay{padding:0;place-items:stretch;overflow:hidden}
+.m4-artifact.m4-word-window{display:flex;flex-direction:column;width:100%;height:100dvh;max-height:100dvh;border-radius:0;overflow:hidden;background:#e8e8e8;box-shadow:none;color:#242424;font-family:var(--font-ui)}
+.m4-word-chrome{flex:none;background:#fff;box-shadow:0 1px 4px #00000016;z-index:3}
+.m4-word-window .m4-artifact-header{position:relative;top:auto;display:flex;flex-wrap:nowrap;align-items:center;padding:5px 12px;min-height:42px;background:#f6f7f8;color:#242424;border-bottom:1px solid #dedfe1;gap:8px}
+.m4-word-titlebar{display:flex;align-items:center;gap:9px;min-width:0;flex:1;font-size:12px}
+.m4-word-titlebar>.glyph{color:#185abd;font-size:23px}
+.m4-word-filename{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m4-word-appname{white-space:nowrap;color:#626262;font-size:11px}
+.m4-word-window .m4-artifact-header .m4-button{background:transparent;border:0;border-radius:3px;color:#333;font-size:12px;min-height:28px;padding:4px 9px}
+.m4-word-window .m4-artifact-header .m4-button:hover{background:#e5e5e5}
+.m4-word-window .m4-word-ribbon{position:relative;top:auto;background:#fff;color:#262626;border:0;font-family:var(--font-ui);font-size:12px}
+.m4-word-window .m4-ribbon-tabs{gap:3px;padding:0 8px;border-bottom:1px solid #dedede;background:#f7f7f7;min-height:34px}
+.m4-word-window .m4-ribbon-tabs button{padding:7px 12px;border-bottom:2px solid transparent;white-space:nowrap;color:#303030}
+.m4-word-window .m4-ribbon-tabs [aria-selected=true]{background:#fff;color:#185abd;border-bottom-color:#185abd;font-weight:600}
+.m4-word-window .m4-ribbon-tabs .m4-word-file{color:#185abd}
+.m4-word-window .m4-ribbon-groups{padding:5px 4px 3px;min-height:108px;gap:0;background:#fff}
+.m4-word-window .m4-ribbon-group{padding:0 8px;border-right:1px solid #dedede;gap:3px;min-height:98px}
+.m4-word-group-body{flex:1;display:flex;flex-direction:column;gap:4px;justify-content:flex-start}
+.m4-word-window .m4-ribbon-group small{font-size:11px;color:#686868;line-height:1.35;margin-top:auto}
+.m4-word-window .m4-ribbon-row{gap:2px;min-height:28px}
+.m4-word-window .m4-ribbon-group select,.m4-word-equation{height:25px;min-height:25px;background:#fff;color:#252525;border:1px solid #bdbdbd;border-radius:2px;padding:2px 4px;font:12px var(--font-ui)}
+.m4-word-font{width:143px}
+.m4-word-window .m4-ribbon-btn,.m4-word-window .m4-ribbon-color{width:27px;min-width:27px;height:26px;padding:2px;color:#333;border-radius:2px}
+.m4-word-window .m4-ribbon-btn .glyph,.m4-word-window .m4-ribbon-color .glyph{font-size:18px}
+.m4-word-window .m4-ribbon-btn:hover:not(:disabled),.m4-word-window .m4-ribbon-btn.is-active{background:#dce7f6;outline:1px solid #c3d3e9}
+.m4-word-large-row,.m4-word-clipboard{display:flex;align-items:flex-start;gap:5px}
+.m4-word-stack{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.m4-word-large{min-width:54px;min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:transparent;border:1px solid transparent;border-radius:2px;color:#333;padding:4px;font:12px var(--font-ui)}
+.m4-word-large>.glyph,.m4-word-layout-item>.glyph{font-size:29px;color:#315e9b}
+.m4-word-large:hover:not(:disabled){background:#e9f0fa;border-color:#cbd8ea}
+.m4-word-large:disabled{opacity:.45;cursor:default}
+.m4-word-styles{display:flex;gap:2px}
+.m4-word-styles button{width:82px;height:51px;border:1px solid #ddd;background:#fff;color:#444;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:2px;font:11px var(--font-ui)}
+.m4-word-styles button:hover:not(:disabled){border-color:#185abd;background:#f0f5ff}
+.m4-style-sample{font:18px/1.2 "Times New Roman",serif}
+.m4-style-sample.h2{color:#2f5496;font-size:19px}.m4-style-sample.h3{color:#2f5496;font-size:16px}.m4-style-sample.h4{color:#555;font-style:italic;font-size:15px}
+.m4-word-heading-size{display:flex;align-items:center;justify-content:flex-end;gap:5px}
+.m4-word-layout-item{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:75px}
+.m4-word-equation{width:140px}
+.m4-word-scroll{flex:1;min-height:0;overflow:auto;position:relative;background:#e7e7e7;overscroll-behavior:contain}
+.m4-word-ruler{height:27px;position:sticky;top:0;z-index:2;background:#e7e7e7;display:flex;justify-content:center;align-items:center;min-width:max-content}
+.m4-word-ruler-inner{width:var(--report-width);height:21px;display:flex;overflow:hidden;box-sizing:border-box;background:linear-gradient(to right,#ccc 0 var(--report-margin),#fff var(--report-margin) calc(100% - var(--report-margin)),#ccc calc(100% - var(--report-margin)));border:1px solid #c4c4c4;color:#555;font:10px Arial,sans-serif}
+.m4-word-ruler-inner span{flex:0 0 10mm;position:relative;text-align:left;padding-left:2px;background:repeating-linear-gradient(to right,#777 0 1px,transparent 1px 2mm) bottom/100% 4px no-repeat}
+.m4-word-pageframe{min-width:var(--report-width);padding:13px 24px 30px;box-sizing:content-box}
+.m4-word-window .m4-document.m4-report-format{width:var(--report-width);min-height:var(--report-height);max-width:none;padding:var(--report-margin);margin:0 auto 16px;background:white;color:#111;border:1px solid #c6c6c6;box-shadow:0 1px 4px #00000020}
+.m4-word-ai{width:var(--report-width);max-width:100%;margin:0 auto;padding:16px;background:#fafafa;border:1px solid #ccc;font-family:var(--font-ui)}
+.m4-word-status{flex:none;display:flex;align-items:center;gap:12px;padding:3px 12px;background:#f6f6f6;border-top:1px solid #c9c9c9;color:#333;font:11px var(--font-ui);min-height:26px}
+.m4-word-status-spacer{flex:1}.m4-word-status input{width:110px;accent-color:#185abd}.m4-word-status button{background:transparent;border:0;padding:0 3px;color:inherit;font:inherit;display:flex;align-items:center}.m4-word-status .glyph{font-size:15px}
+@media(max-width:600px){.m4-word-appname{display:none}.m4-word-window .m4-ribbon-tabs{overflow:auto}.m4-word-window .m4-ribbon-tabs button{padding:7px 8px}.m4-word-pageframe{padding-inline:10px}.m4-word-status{gap:6px}.m4-word-status input{width:70px}}
+@media print{.m4-word-window,.m4-word-overlay{display:none!important}}
