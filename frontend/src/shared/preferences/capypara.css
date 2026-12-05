@@ -25,3 +25,32 @@
   :root[data-ct-theme="capypara"] .ct-home-refresh .ct-discovery-classic .discovery-item:hover{background:var(--ct-hover)}
   :root[data-ct-theme="capypara"] .site-footer{background:var(--ct-hover)}
 }
+
+/* Decorative animation is isolated to Capypara, never to tables or controls. */
+.capy-preview{height:auto;aspect-ratio:180/76;overflow:hidden;border-radius:5px;background:#fff1de}
+.capy-preview>svg{display:block;width:100%;height:100%;object-fit:contain}
+:root[data-ct-theme="capypara"] .ct-capy-hero{background:#fff1de;border-radius:24px}
+:root[data-ct-theme="capypara"] .capy-scene{position:relative;width:100%;line-height:0}
+:root[data-ct-theme="capypara"] .ct-capy-hero .capy-scene>svg{display:block;width:100%;height:auto;aspect-ratio:640/400}
+:root[data-ct-theme="capypara"] .capy-motion-toggle{position:absolute;right:10px;bottom:10px;border:1px solid #d9b38c;border-radius:50%;width:32px;height:32px;background:#fffaf0;color:#704a37;display:grid;place-items:center;font:700 14px/1 system-ui}
+:root[data-ct-theme="capypara"] .capy-home-icon{display:block;width:48px;height:46px;flex:none}
+:root[data-ct-theme="capypara"] .capy-sticker{display:block;max-width:100%;width:100%;height:auto;overflow:visible}
+:root[data-ct-theme="capypara"] .capy-module-art{width:100%;height:100%;max-width:100%;object-fit:contain}
+:root[data-ct-theme="capypara"] .capy-about-art{width:180px;max-width:30%;flex:none}
+:root[data-ct-theme="capypara"] .capy-footer-art{display:block;width:74px;margin-top:8px}
+:root[data-ct-theme="capypara"] .capy-animated .capy-bob{animation:ct-capy-bob 3.2s ease-in-out infinite}
+:root[data-ct-theme="capypara"] .capy-animated .capy-delay{animation-delay:-1.2s}
+:root[data-ct-theme="capypara"] .capy-animated .capy-head{transform-box:fill-box;transform-origin:50% 85%;animation:ct-capy-nod 2.8s ease-in-out infinite}
+:root[data-ct-theme="capypara"] .capy-animated .capy-chew{transform-box:fill-box;transform-origin:center;animation:ct-capy-chew .65s ease-in-out infinite}
+:root[data-ct-theme="capypara"] .capy-animated .capy-grass{transform-box:fill-box;transform-origin:0% 0%;animation:ct-capy-grass .65s ease-in-out infinite}
+:root[data-ct-theme="capypara"] .capy-animated .capy-carrot{transform-box:fill-box;transform-origin:15% 80%;animation:ct-capy-carrot 2.6s ease-in-out infinite}
+:root[data-ct-theme="capypara"] .capy-animated .capy-eyes{transform-box:fill-box;transform-origin:center;animation:ct-capy-blink 4.5s infinite}
+:root[data-ct-theme="capypara"] .capy-sticker.capy-animated .capy-head,:root[data-ct-theme="capypara"] .capy-sticker.capy-animated .capy-eyes{animation-iteration-count:1}
+@keyframes ct-capy-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes ct-capy-nod{0%,100%{transform:rotate(0)}45%,60%{transform:rotate(2deg)}}
+@keyframes ct-capy-chew{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.45)}}
+@keyframes ct-capy-grass{0%,100%{transform:rotate(0)}50%{transform:rotate(9deg)}}
+@keyframes ct-capy-carrot{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(15deg)}}
+@keyframes ct-capy-blink{0%,43%,48%,100%{transform:scaleY(1)}45%,46%{transform:scaleY(.08)}}
+@media(max-width:640px){:root[data-ct-theme="capypara"] .capy-home-icon{width:40px;height:40px}:root[data-ct-theme="capypara"] .capy-about-art{max-width:45%;align-self:center}}
+@media(prefers-reduced-motion:reduce){:root[data-ct-theme="capypara"] .capy-animated *{animation:none!important}:root[data-ct-theme="capypara"] .capy-motion-toggle{display:none}}
