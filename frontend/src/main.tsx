@@ -1,6 +1,7 @@
 import React from 'react';
 import {createRoot} from 'react-dom/client';
 import {BrowserRouter} from 'react-router-dom';
+import {PreferencesProvider} from './shared/preferences/preferences';
 import App from './app/App';
 import './shared/styles/colors.css';
 import './shared/styles/typography.css';
@@ -9,4 +10,5 @@ import './features/home/home.css';
 import './features/datasets/datasets.css';
 import './features/analytics/analytics.css';
 import 'material-symbols/rounded.css';
-createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter><App/></BrowserRouter></React.StrictMode>);
+import './shared/preferences/theme.css';
+createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter><PreferencesProvider><App/></PreferencesProvider></BrowserRouter></React.StrictMode>);
