@@ -5,7 +5,7 @@ export type AnalysisRole='identifier'|'category'|'time'|'measure'|'unit'|'base'|
 export type Field=Column & {kind:Kind;semanticType?:SemanticType;analysisRole?:AnalysisRole};
 export const isMeasure=(c:Field)=>c.kind==='number'&&(c.analysisRole?c.analysisRole==='measure':!['time','unit','status','source'].includes(c.role)&&!['date','period'].includes(c.semanticType??'')&&!/^(nam|year|month|quarter|date|time|thang|quy|ngay|ky|period|stt|id|code|ma)$/.test(c.label.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase().trim()));
 export type Frame={name:string;source:string;fields:Field[];rows:Observation[];notes:string[];metadata?:Metadata};
-export type Step={label:string;frame:Frame;versionId?:string;parentIndex?:number;operation?:Operation};
+export type Step={label:string;frame:Frame;versionId?:string;parentIndex?:number;operation?:Operation;tableName?:string};
 // Shared missing-value policy. Ambiguous codes (NA, -, ..., 999, 0) require an explicit conversion.
 const missingTokens=new Set(['n/a','#n/a','nan','null','<na>']);
 export const missing=(v:Cell|undefined)=>v==null||typeof v==='number'&&Number.isNaN(v)||typeof v==='string'&&(!v.trim()||missingTokens.has(v.trim().toLowerCase()));
