@@ -1,6 +1,6 @@
 import type {EChartsOption} from 'echarts';
 import {chartOption,initialChart,palette,type ChartConfig} from './charts';
-import {aggregate,groupLabel,fmt,isMeasure,missing,numeric,type Frame,type Field} from './engine';
+import {aggregate,groupLabel,fmt,isMeasure,missing,numeric,periodIndex,type Frame,type Field} from './engine';
 
 export const visualGroups=[
  ['So sánh', [['bar','bar_chart','Cột đơn'],['groupbar','bar_chart_4_bars','Cột nhóm'],['stackbar','stacked_bar_chart','Cột chồng'],['percentbar','stacked_bar_chart','Cột 100%'],['horizontal','align_horizontal_left','Thanh ngang'],['grouph','align_horizontal_left','Thanh nhóm'],['stackh','stacked_bar_chart','Thanh chồng'],['percenth','stacked_bar_chart','Thanh 100%']]],
@@ -18,9 +18,10 @@ export const nameOf=(f:Frame,k:string)=>f.fields.find(c=>c.key===k)?.label??k;
 const fail=(message:string):VisualResult=>({kind:'error',message});
 const chart=(option:unknown):VisualResult=>({kind:'chart',option:option as EChartsOption});
 const typeName=(t:string)=>visualTypes.find(v=>v[0]===t)?.[2]??'Biểu đồ';
-const ordered=(c?:Field)=>!!c&&(c.role==='time'||c.analysisRole==='time'||['date','period'].includes(c.semanticType??'')||isMeasure(c));
+const inferredPeriod=(c:Field,f:Frame)=>{if(c.analysisRole&&c.analysisRole!=='time')return false;const label=c.label.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase().trim();if(!/^(nam|year|thang|month|quy|quarter|ngay|date|ky|period|time|thoi gian)$/.test(label))return false;const values=f.rows.map(r=>r[c.key]).filter(v=>!missing(v));if(!values.length)return false;const periods=values.map(periodIndex);return periods.every(Boolean)&&new Set(periods.map(p=>p?.kind)).size===1};
+const ordered=(c:Field|undefined,f:Frame)=>!!c&&(c.role==='time'||c.analysisRole==='time'||['date','period'].includes(c.semanticType??'')||isMeasure(c)||inferredPeriod(c,f));
 export function defaultVisual(f:Frame):VisualConfig{
- const t=f.fields.find(c=>ordered(c)&&!isMeasure(c)),y=f.fields.find(isMeasure);
+ const t=f.fields.find(c=>ordered(c,f)&&!isMeasure(c)),y=f.fields.find(isMeasure);
  return {...initialChart,type:t?'line':'horizontal',x:t?.key??f.fields.find(c=>c.key!==y?.key)?.key??'',y:y?.key??'',legend:true,y2:'',size:'',close:'',low:'',high:'',order:'data',filterKey:'',filterValue:''};
 }
 export function newVisual(f:Frame,type?:string):VisualObject{
@@ -69,7 +70,7 @@ export function buildVisual(frame:Frame,c:VisualConfig):VisualResult{
  if(usesX(t)&&!exists(c.x))return fail('Chọn trường dữ liệu cho danh mục hoặc trục X.');
  if(needsGroup(t)&&(!exists(c.group)||c.group===c.x||c.group===c.y))return fail('Chọn trường phân nhóm hoặc chiều thứ hai khác với các trường đã chọn.');
  if(usesGroup(t)&&c.group&&(!exists(c.group)||c.group===c.x||c.group===c.y))return fail('Chọn trường phân nhóm khác với trường trục và giá trị.');
- if(['line','area','stackarea','combo','candle'].includes(t)&&!ordered(fields.find(x=>x.key===c.x)))return fail('Chọn biến thời gian hoặc biến số có thứ tự.');
+ if(['line','area','stackarea','combo','candle'].includes(t)&&!ordered(fields.find(x=>x.key===c.x),f))return fail('Chọn biến thời gian hoặc biến số có thứ tự.');
  const values=f.rows.map(r=>numeric(r[c.y])).filter((v):v is number=>v!==null);
  if(!values.length)return fail('Không có giá trị số hợp lệ.');
  const base={animationDuration:200,color:[c.color,...palette.filter(x=>x!==c.color),...['#E07A35','#2D9CDB','#7A5195','#B54764','#397D54','#CC9B23','#5B6F8C','#C46C9A','#2B8F9E','#805B45','#7B9E2C','#C4514A','#5271C4','#3B7C85','#A56B9D','#9A873B'].filter(x=>x!==c.color)],tooltip:{trigger:'axis',confine:true},legend:{show:c.legend&&!!c.group,bottom:0,type:'scroll'},grid:{left:18,right:24,top:35,bottom:45,containLabel:true},textStyle:{fontFamily:'Roboto, sans-serif'}};
