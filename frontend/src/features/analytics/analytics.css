@@ -457,3 +457,13 @@ dialog.m2-workspace-dialog.m2-dialog-form{width:540px;min-width:0}
 .m2-filter-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e5edf4;padding-top:7px;gap:8px}.m2-filter-footer button{border:0;background:transparent;color:#005a9c;font-size:12px;cursor:pointer;padding:6px 8px;border-radius:5px}.m2-filter-footer .m2-filter-done{background:#005a9c;color:white}
 .m2-quick-dialog:has(.m2-report-table-popover){min-height:min(570px,85dvh)}
 @media(max-width:520px){.m2-report-table-popover{position:relative;top:auto;width:100%;margin-top:4px}.m2-quick-dialog:has(.m2-report-table-popover){min-height:0}}
+
+/* Keep editing discoverable on each report object without squeezing the title. */
+.m2-dashboard-card{container-type:inline-size}
+.m2-dashboard-card-head{display:grid;grid-template-columns:25px minmax(0,1fr) auto;align-items:center;gap:4px}
+.m2-dashboard-card-head>.m2-dashboard-title{min-width:0;line-height:1.4}
+.m2-dashboard-card-tools{justify-content:flex-end;flex-wrap:nowrap;gap:1px}
+.m2-dashboard-card-tools>.m2-visual-icon{flex:0 0 25px}
+.m2-dashboard-card-tools>.m2-visual-icon[aria-label="Chỉnh sửa nội dung"]{color:#005a9c}
+@container (max-width:390px){.m2-dashboard-card-head{grid-template-columns:25px minmax(0,1fr)}.m2-dashboard-card-tools{grid-column:1/-1;justify-self:end}}
+@media print{.m2-dashboard-card-head{display:block}.m2-dashboard-card{container-type:normal}}
