@@ -1,4 +1,4 @@
-import Tami from '../../shared/components/Tami';
+import ModuleArt from '../../shared/components/ModuleArt';
 import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
 import {Link, NavLink, useLocation, useSearchParams} from 'react-router-dom';
 import {Glyph} from '../../shared/components/ui';
@@ -250,7 +250,7 @@ export default function News() {
         <div className="ct-module-kicker">NEWS</div><h1>Tin tức thị trường</h1>
         
       </div>
-      {section === 'analytics' ? <Pulse items={items}/> : <div className="ct-news-art" aria-hidden="true"><Tami variant="report" size={90} hideIfMissing/></div>}
+      {section === 'analytics' ? <Pulse items={items}/> : <div className="ct-news-art" aria-hidden="true"><ModuleArt kind="news"/></div>}
     </div>
     <nav className="mk-nav" aria-label="Điều hướng thị trường">
       {tabs.map(tab => <NavLink key={tab.path} to={tab.path} end><Glyph name={tab.icon}/>{tab.label}</NavLink>)}
