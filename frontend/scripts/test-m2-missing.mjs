@@ -71,3 +71,16 @@ assert.equal(selection2.stats,3);assert.equal(selection2.clean,1);
 const invalidTime={...frame,fields:frame.fields.map(c=>c.key==='c0'?{...c,label:'Mã',analysisRole:'identifier'}:c)};
 assert.equal(buildVisual(invalidTime,cfg).kind,'error');
 console.log('M2 independent workspace selection tests passed');
+
+const archiveCode=ts.transpileModule(fs.readFileSync(new URL('../src/features/analytics/tableArchive.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+const {captureSteps,restoreSteps}=await import(urlOf(archiveCode));
+const versions=[{label:'Nhập',frame,versionId:'root'},{label:'A',frame,versionId:'a',parentIndex:0},{label:'B',frame,versionId:'b',parentIndex:0},{label:'C',frame,versionId:'c',parentIndex:1}];
+const captured=captureSteps(versions,3,'Bảng C');
+assert.deepEqual(captured.map(s=>s.versionId),['root','a','c']);
+assert.deepEqual(captured.map(s=>s.parentIndex),[undefined,0,1]);
+assert.equal(captured.at(-1).tableName,'Bảng C');assert.equal(versions[3].tableName,undefined);
+const restored=restoreSteps([versions[0],versions[2]],captured);
+assert.deepEqual(restored.history.map(s=>s.versionId),['root','b','a','c']);
+assert.equal(restored.history[3].parentIndex,2);assert.equal(restored.history[2].parentIndex,0);assert.equal(restored.index,3);
+assert.equal(restoreSteps(restored.history,captured).history.length,4);
+console.log('M2 saved table lineage tests passed');
