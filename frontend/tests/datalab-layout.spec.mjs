@@ -141,3 +141,12 @@ test('SPI shows all sector names in Chinese while retaining ranks and scores',as
  for(const row of await page.locator('.ev-rank-row').all()){await expect(row.locator('.ev-sector-name')).toContainText(/[\u3400-\u9fff]/);await expect(row.locator('.ev-rank-value b')).toContainText(/\d/)}
  await expect(page.locator('.ev-sector-name').filter({hasText:'采矿业'})).toHaveCount(1);
 });
+
+test('About page provides a responsive CT5K introduction and working module links',async({page})=>{
+ await page.goto('http://127.0.0.1:5173/about');
+ await expect(page.locator('.ct-about h1')).toBeVisible();
+ await expect(page.locator('.ct-about-capabilities>div')).toHaveCount(3);
+ await expect(page.locator('.ct-about-modules>a')).toHaveCount(5);
+ for(const width of [1440,390]){await page.setViewportSize({width,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy()}
+ await page.locator('.ct-about-hero .ct-about-primary').click();await expect(page).toHaveURL(/\/datasets$/);
+});

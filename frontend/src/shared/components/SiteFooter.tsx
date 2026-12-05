@@ -27,7 +27,7 @@ export default function SiteFooter() {
             <span>© 2026 CT5K Platform</span>
             <span>Phát triển bởi Cơm Tấm 5 Kí</span>
           </small>
-          <button className="footer-top" type="button" onClick={()=>{const main=document.getElementById('main');if(main)main.scrollTo({top:0,behavior:'auto'});else window.scrollTo({top:0,behavior:'auto'});}}>Về đầu trang <Glyph name="arrow_upward"/></button>
+          <button className="footer-top" type="button" onClick={()=>{const main=document.getElementById('main');if(main)main.scrollTo({top:0,behavior:'auto'});window.scrollTo({top:0,behavior:'auto'});}}>Về đầu trang <Glyph name="arrow_upward"/></button>
         </div>
       </div>
     </footer>
