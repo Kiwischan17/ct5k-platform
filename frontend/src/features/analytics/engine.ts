@@ -6,7 +6,9 @@ export type Field=Column & {kind:Kind;semanticType?:SemanticType;analysisRole?:A
 export const isMeasure=(c:Field)=>c.kind==='number'&&(c.analysisRole?c.analysisRole==='measure':!['time','unit','status','source'].includes(c.role)&&!['date','period'].includes(c.semanticType??'')&&!/^(nam|year|month|quarter|date|time|thang|quy|ngay|ky|period|stt|id|code|ma)$/.test(c.label.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase().trim()));
 export type Frame={name:string;source:string;fields:Field[];rows:Observation[];notes:string[];metadata?:Metadata};
 export function chooseWorkspaceTable<T extends string>(selection:Partial<Record<T,number>>,tool:T,index:number):Partial<Record<T,number>>{return {...selection,[tool]:index}}
-export type Step={label:string;frame:Frame;versionId?:string;parentIndex?:number;operation?:Operation;tableName?:string};
+export type Step={label:string;frame:Frame;versionId?:string;parentIndex?:number;operation?:Operation;tableName?:string;workspaceOwner?:string;sharedInput?:boolean};
+export function isSharedTable(step:Step|undefined,savedIds:ReadonlySet<string>):boolean{return !!step&&(step.sharedInput===true||!!step.versionId&&savedIds.has(step.versionId))}
+export function canUseWorkspaceTable(step:Step|undefined,tool:string,savedIds:ReadonlySet<string>):boolean{return !!step&&(isSharedTable(step,savedIds)||step.workspaceOwner===tool)}
 // Shared missing-value policy. Ambiguous codes (NA, -, ..., 999, 0) require an explicit conversion.
 const missingTokens=new Set(['n/a','#n/a','nan','null','<na>']);
 export const missing=(v:Cell|undefined)=>v==null||typeof v==='number'&&Number.isNaN(v)||typeof v==='string'&&(!v.trim()||missingTokens.has(v.trim().toLowerCase()));
