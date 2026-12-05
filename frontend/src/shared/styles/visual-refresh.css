@@ -128,3 +128,9 @@
 .ct5k-shell .ev-models .ev-model:hover{background:var(--ct-hover);border-color:var(--ct-light-accent)}
 @media(max-width:650px){.ct-metric-hero .ct-metric-art{flex-basis:100px;height:70px}.ct-metric-hero .ct-metric-art>.ct-editorial-art{display:block}}
 }
+
+/* Align brand numerals with uppercase letters, including CT5K in headings. */
+.ct-home-refresh .ct-home-section-head h2,.ct-home-refresh .ct-home-eyebrow,.ct-home-refresh .ct-module-top>span:first-child{font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1;font-synthesis:none}
+.ct-home-refresh .ct-home-section-head{justify-content:flex-start}
+.ct-home-refresh .ct-module-top>span:first-child{white-space:nowrap;line-height:1.2;flex-shrink:0}
+.ct-home-refresh .ct-home-section-head h2{font-family:var(--font-body);letter-spacing:.015em}
