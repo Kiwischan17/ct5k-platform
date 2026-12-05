@@ -1,4 +1,5 @@
 import type {VisualObject} from './visuals';
+import {freeReportLayout,appendReportItem} from './reportLayout';
 export type ReportSlot={width:number;height:number;type:string;label:string};
 export type ReportTemplate={id:string;name:string;description:string;slots:ReportSlot[]};
 const slot=(width:number,height:number,type:string,label:string):ReportSlot=>({width,height,type,label});
@@ -13,8 +14,9 @@ export function reportTemplate(id:string){return reportTemplates.find(t=>t.id===
 export function templateSize(id:string,index:number,v:VisualObject):VisualObject{
  const s=reportTemplate(id)?.slots[index];return s?{...v,width:s.width,height:s.height,reportSlot:index}:v;
 }
-export function applyReportTemplate(id:string,items:VisualObject[]):VisualObject[]{return items.map((v,i)=>templateSize(id,i,v.reportSlot===undefined?v:{...v,reportSlot:undefined}))}
+export function applyReportTemplate(id:string,items:VisualObject[]):VisualObject[]{return id==='free'?freeReportLayout(reportOrder(items)):items.map((v,i)=>templateSize(id,i,v.reportSlot===undefined&&v.reportPosition===undefined?v:{...v,reportSlot:undefined,reportPosition:undefined}))}
 export function placeReportItem(id:string,items:VisualObject[],item:VisualObject):VisualObject{
+ if(id==='free')return appendReportItem(items,item);
  const slots=reportTemplate(id)?.slots??[],occupied=new Set(items.map(v=>v.reportSlot));
  const requested=item.reportSlot;
  const i=requested!==undefined&&requested>=0&&requested<slots.length&&!occupied.has(requested)?requested:slots.findIndex((_,j)=>!occupied.has(j));

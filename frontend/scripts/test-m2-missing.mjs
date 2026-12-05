@@ -96,7 +96,9 @@ assert.equal(canUseWorkspaceTable(scopedDraft,'viz',new Set(['draft-new'])),true
 assert.equal(canUseWorkspaceTable({...scopedDraft,versionId:'saved-new'},'profile',scopedArchive),true);
 console.log('M2 scoped temporary tables tests passed');
 
-const reportTemplateCode=ts.transpileModule(fs.readFileSync(new URL('../src/features/analytics/reportTemplates.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+const layoutCode=ts.transpileModule(fs.readFileSync(new URL('../src/features/analytics/reportLayout.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+const layoutURL=urlOf(layoutCode);const {freeReportLayout,positionReportItem,appendReportItem,reportHeight}=await import(layoutURL);
+const reportTemplateCode=ts.transpileModule(fs.readFileSync(new URL('../src/features/analytics/reportTemplates.ts',import.meta.url),'utf8').replace("from './reportLayout'","from '"+layoutURL+"'"),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
 const {reportTemplates,applyReportTemplate,templateSize,placeReportItem,reportOrder,moveReportItem}=await import(urlOf(reportTemplateCode));
 assert.equal(reportTemplates.length,5);
 for(const t of reportTemplates){let total=0;for(const s of t.slots){assert.ok(s.width>=3&&s.width<=12);total+=s.width;if(total===12)total=0;else assert.ok(total<12)}assert.equal(total,0)}
@@ -153,3 +155,62 @@ assert.equal(revokeArchiveAccess(deletionHistory,'root-report',[])[0].sharedInpu
 assert.equal(revokeArchiveAccess(deletionHistory,'saved-report',[archiveItem]),deletionHistory);
 assert.deepEqual(collectReportSources(revoked,[],{},false).map(x=>x.id),['root-report']);
 console.log('M2 saved table metadata and deletion tests passed');
+
+const {filterValue,tableFilterOptions,filterReportRows,projectReportTable,validReportFilters}=await import(compileSource('reportTableFilters',{engine:engineUrl}));
+const sampleReport=rowsToFrame('Doanh nghiệp','CSV',[['Ngành','Năm','Số doanh nghiệp'],['A',2024,10],['A',2025,20],['B',2025,30],['Tổng số',2025,50],['B',2024,0]]);
+const pickYear={key:'c1',mode:'include',values:[filterValue(sampleReport.rows[1].c1)],min:'',max:''};
+const omitTotal={key:'c0',mode:'exclude',values:[filterValue('Tổng số')],min:'',max:''};
+const filteredReport=projectReportTable({frame:sampleReport,columns:['c0','c2'],filters:[pickYear,omitTotal]});
+assert.deepEqual(filteredReport.rows.map(r=>r.c2),[20,30]);assert.equal(filteredReport.fields.length,2);assert.equal(sampleReport.rows.length,5);
+assert.equal(tableFilterOptions(sampleReport,'c0').length,3);
+assert.deepEqual(filterReportRows(sampleReport,[{key:'c2',mode:'range',values:[],min:'0',max:'20'}]).rows.map(r=>r.c2),[10,20,0]);
+assert.equal(validReportFilters([{key:'c2',mode:'range',values:[],min:'20',max:'10'}]),false);
+assert.equal(filterReportRows(sampleReport,[{...pickYear,values:[]}]),sampleReport);
+assert.notEqual(filterValue(null),filterValue('(Thiếu)'));
+console.log('M2 dashboard table filters tests passed');
+
+const {checkedReportValues,updateReportValueSelection}=await import(compileSource('reportTableFilters',{engine:engineUrl}));
+const industryOptions=tableFilterOptions(sampleReport,'c0');
+assert.equal(checkedReportValues(industryOptions).size,3);
+const onlyA=new Set([filterValue('A')]);
+const simpleFilters=updateReportValueSelection([pickYear],'c0',industryOptions,onlyA);
+assert.deepEqual(filterReportRows(sampleReport,simpleFilters).rows.map(r=>r.c2),[20]);
+assert.deepEqual([...checkedReportValues(industryOptions,simpleFilters[1])],[filterValue('A')]);
+assert.equal(filterReportRows(sampleReport,updateReportValueSelection([],'c0',industryOptions,new Set())).rows.length,0);
+assert.deepEqual(updateReportValueSelection(simpleFilters,'c0',industryOptions,new Set(industryOptions.map(o=>o.id))),[pickYear]);
+assert.equal(checkedReportValues(industryOptions,omitTotal).size,2);
+console.log('M2 spreadsheet-style filter selection tests passed');
+
+const reportFilterURL=compileSource('reportTableFilters',{engine:engineUrl});
+const {composeReport}=await import(compileSource('reportComposition',{engine:engineUrl,reportTableFilters:reportFilterURL}));
+const source2025=rowsToFrame('Năm 2025','CSV',[['Ngành','Năm','Số DN'],['A',2025,20],['B',2025,30]]);
+const source2024=rowsToFrame('Năm 2024','CSV',[['Ngành','Năm','Số DN'],['B',2024,15],['A',2024,10]]);
+const m1={id:'m1',name:'2025',sourceId:'2025',sourceName:'Năm 2025',frame:source2025,keys:['c0'],field:'c2',method:'none',filters:[]};
+const m2={...m1,id:'m2',name:'2024',sourceId:'2024',sourceName:'Năm 2024',frame:source2024};
+const recipe={base:source2025,keys:['c0'],filters:[],measures:[m1,m2],formulas:[{id:'growth',name:'Tăng trưởng (%)',method:'growth',left:'m1',right:'m2'}]};
+const report=composeReport(recipe);
+assert.deepEqual(report.frame.rows.map(r=>[r.c0,r.m1,r.m2,r.growth]),[['A',20,10,100],['B',30,15,100]]);
+assert.equal(report.unmatched,0);assert.equal(source2025.rows[0].m1,undefined);
+const missingSource={...m2,frame:{...source2024,rows:source2024.rows.slice(0,1)}};
+const missingReport=composeReport({...recipe,measures:[m1,missingSource]});
+assert.equal(missingReport.frame.rows[0].m2,null);assert.equal(missingReport.frame.rows[0].growth,null);assert.equal(missingReport.unmatched,1);
+const duplicateSource={...m2,frame:{...source2024,rows:[...source2024.rows,source2024.rows[0]]}};
+assert.throws(()=>composeReport({...recipe,measures:[m1,duplicateSource]}),/nhiều dòng cùng khóa/);
+assert.equal(composeReport({...recipe,measures:[m1,{...duplicateSource,method:'sum'}]}).frame.rows[1].m2,30);
+const mFromHistory={...m1,frame:sampleReport,filters:[pickYear,omitTotal]};
+assert.deepEqual(composeReport({...recipe,measures:[mFromHistory,m2]}).frame.rows.map(r=>r.m1),[20,30]);
+const annualText={...source2025,rows:source2025.rows.map(r=>({...r,c1:String(r.c1)}))};
+assert.equal(composeReport({base:source2025,keys:['c0','c1'],filters:[],measures:[{...m1,frame:annualText,keys:['c0','c1']}],formulas:[]}).unmatched,0);
+const zeroSource={...m2,frame:{...source2024,rows:source2024.rows.map(r=>({...r,c2:0}))}};
+assert.equal(composeReport({...recipe,measures:[m1,zeroSource]}).frame.rows[0].growth,null);
+assert.throws(()=>composeReport({...recipe,keys:['c0','c0']}),/khóa phân nhóm/);
+console.log('M2 multi-source grouped report composition tests passed');
+
+const freeItems=applyReportTemplate('free',reportItems);
+assert.equal(freeItems[0].reportPosition.x,0);assert.ok(freeItems[1].reportPosition.y>=reportHeight(freeItems[0]));
+assert.equal(freeItems[0].frame,reportItems[0].frame);assert.equal(freeItems[0].config,reportItems[0].config);
+const placed=positionReportItem(freeItems[0],[freeItems[0]],5,123);assert.deepEqual(placed.reportPosition,{x:5,y:120});
+const clamped=positionReportItem(freeItems[0],[],100,-100);assert.deepEqual(clamped.reportPosition,{x:6,y:0});
+const added=appendReportItem(freeItems,{...reportItems[0],id:'new'});assert.ok(added.reportPosition.y>=freeItems[1].reportPosition.y+reportHeight(freeItems[1]));
+assert.equal(applyReportTemplate('overview',freeItems)[0].reportPosition,undefined);
+console.log('M2 free dashboard positioning tests passed');
