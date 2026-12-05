@@ -12,3 +12,14 @@ export function filterReportRows(frame:Frame,filters:ReportFilter[]):Frame{
 }
 export function projectReportTable(selection:ReportTableSelection):Frame{const f=filterReportRows(selection.frame,selection.filters);return {...f,fields:f.fields.filter(c=>selection.columns.includes(c.key))}}
 export function validReportFilters(filters:ReportFilter[]):boolean{return filters.every(r=>r.mode!=='range'||((!r.min.trim()||Number.isFinite(Number(r.min)))&&(!r.max.trim()||Number.isFinite(Number(r.max)))&&(!r.min.trim()||!r.max.trim()||Number(r.min)<=Number(r.max))))}
+
+export function checkedReportValues(options:{id:string}[],rule?:ReportFilter):Set<string>{
+ if(!rule||rule.mode==='range'||!rule.values.length)return new Set(options.map(o=>o.id));
+ const values=new Set(rule.values);return new Set(options.filter(o=>rule.mode==='include'?values.has(o.id):!values.has(o.id)).map(o=>o.id));
+}
+export function updateReportValueSelection(filters:ReportFilter[],key:string,options:{id:string}[],checked:ReadonlySet<string>):ReportFilter[]{
+ const rest=filters.filter(r=>r.key!==key),selected=options.filter(o=>checked.has(o.id)).map(o=>o.id);
+ if(selected.length===options.length)return rest;
+ // An empty selection must match no rows, rather than the legacy empty inclusion (no restriction).
+ return [...rest,{key,mode:selected.length?'include':'exclude',values:selected.length?selected:options.map(o=>o.id),min:'',max:''}];
+}

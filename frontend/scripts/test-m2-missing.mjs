@@ -166,3 +166,15 @@ assert.equal(validReportFilters([{key:'c2',mode:'range',values:[],min:'20',max:'
 assert.equal(filterReportRows(sampleReport,[{...pickYear,values:[]}]),sampleReport);
 assert.notEqual(filterValue(null),filterValue('(Thiếu)'));
 console.log('M2 dashboard table filters tests passed');
+
+const {checkedReportValues,updateReportValueSelection}=await import(compileSource('reportTableFilters',{engine:engineUrl}));
+const industryOptions=tableFilterOptions(sampleReport,'c0');
+assert.equal(checkedReportValues(industryOptions).size,3);
+const onlyA=new Set([filterValue('A')]);
+const simpleFilters=updateReportValueSelection([pickYear],'c0',industryOptions,onlyA);
+assert.deepEqual(filterReportRows(sampleReport,simpleFilters).rows.map(r=>r.c2),[20]);
+assert.deepEqual([...checkedReportValues(industryOptions,simpleFilters[1])],[filterValue('A')]);
+assert.equal(filterReportRows(sampleReport,updateReportValueSelection([],'c0',industryOptions,new Set())).rows.length,0);
+assert.deepEqual(updateReportValueSelection(simpleFilters,'c0',industryOptions,new Set(industryOptions.map(o=>o.id))),[pickYear]);
+assert.equal(checkedReportValues(industryOptions,omitTotal).size,2);
+console.log('M2 spreadsheet-style filter selection tests passed');
