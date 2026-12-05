@@ -325,3 +325,22 @@
  .m2-dashboard-workspace .m2-visual-inspector{height:auto;max-height:600px;overflow:auto}
  .m2-dashboard-sheet>.m2-report-title{position:static}
 }
+
+/* Compact history rail: title and controls stay on one line. */
+.m2-clean-history>.m2-history-panel{padding:10px;scrollbar-gutter:auto}
+.m2-history-header{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;align-items:center;gap:5px;min-height:28px;padding:0 1px 6px}
+.m2-history-header strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m2-history-header small,.m2-history-header>.glyph{white-space:nowrap;flex:none}
+.m2-history-step{display:grid;grid-template-columns:22px minmax(0,1fr) 16px;align-items:center;gap:6px}
+.m2-history-copy strong{overflow-wrap:break-word;word-break:normal}
+.m2-history-copy small{line-height:1.45}
+.m2-history-step>.glyph{justify-self:center}
+.m2-history-collapsed .m2-history-header{display:grid;grid-template-columns:1fr;padding:0}
+.m2-history-collapsed .m2-clean-history>.m2-history-panel{padding:0}
+@media screen and (min-width:1024px) and (min-height:680px){
+ .m2-workspace-body>.m2-clean-layout:not(.m2-history-collapsed){grid-template-columns:minmax(205px,260px) minmax(0,1fr) clamp(180px,15vw,220px)}
+}
+@media screen and (min-width:761px) and (max-width:1023px){
+ .m2-clean-layout:not(.m2-history-collapsed){grid-template-columns:minmax(170px,.8fr) minmax(0,2.7fr)}
+ .m2-clean-layout:not(.m2-history-collapsed)>.m2-clean-history{grid-column:1/-1}
+}
