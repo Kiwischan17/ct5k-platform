@@ -25,12 +25,12 @@ export function composeReport(r:ReportComposition):{frame:Frame;unmatched:number
   if(!['none','sum','mean','median','count','min','max'].includes(m.method)||!validReportFilters(m.filters))throw Error(label+': phép tính hoặc bộ lọc không hợp lệ.');
   const groups=new Map<string,{n:number;values:number[]}>();
   for(const row of filterReportRows(m.frame,m.filters).rows){const k=token(row,mk as Field[]);if(k===null||!rows.has(k))continue;let g=groups.get(k);if(!g){g={n:0,values:[]};groups.set(k,g)}g.n++;const v=numeric(row[m.field]);if(v!==null)g.values.push(v)}
-  for(const [k,row] of rows){const g=groups.get(k);if(!g){row[m.id]=null;unmatched++;continue}if(m.method==='none'&&g.n!==1)throw Error(label+': nhiều dòng cùng khóa. Lọc thêm hoặc chọn phép tổng hợp phù hợp.');row[m.id]=m.method==='none'?g.values[0]??null:aggregate(g.values,m.method)}
+  for(const [k,row] of rows){const g=groups.get(k);if(!g){row[m.id]=null;unmatched++;continue}if(m.method==='none'&&g.n!==1)throw Error(label+': nhiều dòng cùng khóa. Lọc thêm hoặc chọn phép tổng hợp phù hợp.');const value=m.method==='none'?g.values[0]??null:aggregate(g.values,m.method);row[m.id]=value!==null&&Number.isFinite(value)?value:null}
   outputFields.push({key:m.id,label,role:'dimension',kind:'number',analysisRole:'measure'});
   notes.push(label+': '+m.sourceName+'; '+m.method+'; khóa '+(mk as Field[]).map(c=>c.label).join(', ')+'; lọc '+JSON.stringify(m.filters));
  }
  for(const m of r.formulas){if(!outputFields.some(c=>c.key===m.left&&isMeasure(c))||!outputFields.some(c=>c.key===m.right&&isMeasure(c))||m.left===m.right)throw Error('Chọn hai chỉ tiêu khác nhau cho '+(m.name||'cột tính')+'.');
-  for(const row of rows.values()){const a=numeric(row[m.left]),b=numeric(row[m.right]);row[m.id]=a===null||b===null?null:m.method==='difference'?a-b:m.method==='ratio'?b!==0?100*a/b:null:b>0?100*(a-b)/b:null}
+  for(const row of rows.values()){const a=numeric(row[m.left]),b=numeric(row[m.right]);const value=a===null||b===null?null:m.method==='difference'?a-b:m.method==='ratio'?b!==0?100*a/b:null:b>0?100*(a-b)/b:null;row[m.id]=value!==null&&Number.isFinite(value)?value:null}
   const label=m.name.trim()||(m.method==='difference'?'Chênh lệch':m.method==='ratio'?'Tỷ lệ (%)':'Tăng trưởng (%)');outputFields.push({key:m.id,label,role:'dimension',kind:'number',analysisRole:'measure'});notes.push(label+': '+m.method+' ('+m.left+', '+m.right+')');
  }
  if(unmatched)notes.push(unmatched+' ô không có khóa tương ứng, giữ trống.');if(missingKeys)notes.push(missingKeys+' dòng nguồn thiếu khóa, không đưa vào nhóm.');

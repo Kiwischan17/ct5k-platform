@@ -178,3 +178,28 @@ assert.equal(filterReportRows(sampleReport,updateReportValueSelection([],'c0',in
 assert.deepEqual(updateReportValueSelection(simpleFilters,'c0',industryOptions,new Set(industryOptions.map(o=>o.id))),[pickYear]);
 assert.equal(checkedReportValues(industryOptions,omitTotal).size,2);
 console.log('M2 spreadsheet-style filter selection tests passed');
+
+const reportFilterURL=compileSource('reportTableFilters',{engine:engineUrl});
+const {composeReport}=await import(compileSource('reportComposition',{engine:engineUrl,reportTableFilters:reportFilterURL}));
+const source2025=rowsToFrame('Năm 2025','CSV',[['Ngành','Năm','Số DN'],['A',2025,20],['B',2025,30]]);
+const source2024=rowsToFrame('Năm 2024','CSV',[['Ngành','Năm','Số DN'],['B',2024,15],['A',2024,10]]);
+const m1={id:'m1',name:'2025',sourceId:'2025',sourceName:'Năm 2025',frame:source2025,keys:['c0'],field:'c2',method:'none',filters:[]};
+const m2={...m1,id:'m2',name:'2024',sourceId:'2024',sourceName:'Năm 2024',frame:source2024};
+const recipe={base:source2025,keys:['c0'],filters:[],measures:[m1,m2],formulas:[{id:'growth',name:'Tăng trưởng (%)',method:'growth',left:'m1',right:'m2'}]};
+const report=composeReport(recipe);
+assert.deepEqual(report.frame.rows.map(r=>[r.c0,r.m1,r.m2,r.growth]),[['A',20,10,100],['B',30,15,100]]);
+assert.equal(report.unmatched,0);assert.equal(source2025.rows[0].m1,undefined);
+const missingSource={...m2,frame:{...source2024,rows:source2024.rows.slice(0,1)}};
+const missingReport=composeReport({...recipe,measures:[m1,missingSource]});
+assert.equal(missingReport.frame.rows[0].m2,null);assert.equal(missingReport.frame.rows[0].growth,null);assert.equal(missingReport.unmatched,1);
+const duplicateSource={...m2,frame:{...source2024,rows:[...source2024.rows,source2024.rows[0]]}};
+assert.throws(()=>composeReport({...recipe,measures:[m1,duplicateSource]}),/nhiều dòng cùng khóa/);
+assert.equal(composeReport({...recipe,measures:[m1,{...duplicateSource,method:'sum'}]}).frame.rows[1].m2,30);
+const mFromHistory={...m1,frame:sampleReport,filters:[pickYear,omitTotal]};
+assert.deepEqual(composeReport({...recipe,measures:[mFromHistory,m2]}).frame.rows.map(r=>r.m1),[20,30]);
+const annualText={...source2025,rows:source2025.rows.map(r=>({...r,c1:String(r.c1)}))};
+assert.equal(composeReport({base:source2025,keys:['c0','c1'],filters:[],measures:[{...m1,frame:annualText,keys:['c0','c1']}],formulas:[]}).unmatched,0);
+const zeroSource={...m2,frame:{...source2024,rows:source2024.rows.map(r=>({...r,c2:0}))}};
+assert.equal(composeReport({...recipe,measures:[m1,zeroSource]}).frame.rows[0].growth,null);
+assert.throws(()=>composeReport({...recipe,keys:['c0','c0']}),/khóa phân nhóm/);
+console.log('M2 multi-source grouped report composition tests passed');
