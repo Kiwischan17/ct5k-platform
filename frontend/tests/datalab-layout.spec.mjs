@@ -132,3 +132,12 @@ test('English DataHub translates CSA names and dataset counts without changing d
  await expect(page.locator('.m1-section-head a')).toContainText('All datasets');
  await card.click();await expect(page.locator('.m1-topic-banner h1')).toHaveText('Demographic and social statistics');
 });
+
+test('SPI shows all sector names in Chinese while retaining ranks and scores',async({page})=>{
+ await page.addInitScript(()=>localStorage.setItem('ct5k.preferences.v1',JSON.stringify({lang:'zh-CN'})));
+ await page.route('**/api/translate',route=>{const p=route.request().postDataJSON();return route.fulfill({json:{translations:p.texts}})});
+ await page.goto('http://127.0.0.1:5173/evaluation/spi');
+ await expect(page.locator('.ev-rank-row')).toHaveCount(18);
+ for(const row of await page.locator('.ev-rank-row').all()){await expect(row.locator('.ev-sector-name')).toContainText(/[\u3400-\u9fff]/);await expect(row.locator('.ev-rank-value b')).toContainText(/\d/)}
+ await expect(page.locator('.ev-sector-name').filter({hasText:'采矿业'})).toHaveCount(1);
+});

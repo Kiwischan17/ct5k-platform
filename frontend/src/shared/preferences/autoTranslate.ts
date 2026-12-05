@@ -1,6 +1,7 @@
 import {useEffect,useSyncExternalStore} from 'react';
 import type {Lang} from './preferences';
 import {tr} from './locale';
+import {sectorTranslations} from './sectorTranslations';
 import {csaLabels,csaEnglish} from '../../features/datasets/csa';
 import {uiStrings} from 'virtual:ct5k-ui-strings';
 // Prefer the official UNSD English terminology, not a generated translation.
@@ -12,9 +13,9 @@ const countLabels:Record<string,Record<string,string>>={
  es:{'chủ đề':'temas','bộ dữ liệu':'conjuntos de datos','nhóm chủ đề':'grupos temáticos','chủ đề con':'subtemas'},
  ar:{'chủ đề':'موضوعات','bộ dữ liệu':'مجموعات بيانات','nhóm chủ đề':'مجموعات مواضيع','chủ đề con':'مواضيع فرعية'}
 };
-function known(lang:Lang,key:string){return countLabels[lang]?.[key]??(lang==='en'?officialEnglish.get(key):undefined)??tr(lang,key)}
+function known(lang:Lang,key:string){return sectorTranslations[lang]?.[key]??countLabels[lang]?.[key]??(lang==='en'?officialEnglish.get(key):undefined)??tr(lang,key)}
 const norm=(v:string)=>v.trim().replace(/\s+/g,' ');
-const allowed=new Set(uiStrings.map(norm));
+const allowed=new Set([...uiStrings,...Object.keys(sectorTranslations.en)].map(norm));
 // Dynamic labels containing numbers are translated using their static source phrases.
 // Never send captured values or unknown user content to the service.
 const fragments=[...allowed].filter(x=>x.length>=3&&x.length<=100&&!/\d/.test(x)).sort((a,b)=>b.length-a.length);
