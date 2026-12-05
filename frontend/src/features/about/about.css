@@ -94,7 +94,7 @@
 .ct-team-editorial .ct-about-members{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));column-gap:clamp(14px,2.2vw,32px);row-gap:clamp(28px,4vw,52px);padding:clamp(24px,3.5vw,48px) 0 0;align-items:start}
 .ct-team-editorial .ct-about-member{grid-column:span 2;position:relative;min-width:0;width:auto}
 .ct-team-editorial .ct-about-member:nth-child(even){margin-top:clamp(22px,4vw,55px)}
-.ct-team-editorial .ct-about-member-photo{aspect-ratio:4/5;position:relative;border:0;border-radius:4px 28px 4px 4px;isolation:isolate;background:var(--ct-active);overflow:hidden}
+.ct-team-editorial .ct-about-member-photo{aspect-ratio:4/5;position:relative;border:0;border-radius:50% 50% 8px 8px / 40% 40% 8px 8px;isolation:isolate;background:var(--ct-active);overflow:hidden}
 .ct-team-editorial .ct-about-member-photo img{object-fit:cover;object-position:50% 35%;transition:transform .4s ease}
 .ct-team-editorial .ct-about-member:hover .ct-about-member-photo img{transform:scale(1.035)}
 .ct-team-editorial .ct-team-caption{border-top:2px solid var(--ct-accent-foreground);margin-top:12px;padding-top:11px}
@@ -102,5 +102,10 @@
 .ct-team-editorial .ct-about-member p{font:400 .83rem/1.7 var(--font-body);max-width:none;margin:0}
 .ct-team-editorial .ct-about-member-id{margin-bottom:7px}
 @media(max-width:950px){.ct-team-editorial .ct-about-members{grid-template-columns:repeat(6,minmax(0,1fr))}.ct-team-editorial .ct-about-member:nth-child(4){grid-column:2/span 2}.ct-team-editorial .ct-about-member:nth-child(5){grid-column:4/span 2}.ct-team-editorial .ct-about-member:nth-child(even){margin-top:20px}}
-@media(max-width:560px){.ct-team-editorial .ct-team-masthead{grid-template-columns:1fr;gap:22px;align-items:start}.ct-team-intro{justify-self:start}.ct-team-intro img{width:75px}.ct-team-editorial .ct-about-members{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 16px}.ct-team-editorial .ct-about-member,.ct-team-editorial .ct-about-member:nth-child(4){grid-column:auto}.ct-team-editorial .ct-about-member:nth-child(even){margin-top:0}.ct-team-editorial .ct-about-member:nth-child(5){grid-column:1/-1;width:calc((100% - 16px)/2);justify-self:center}.ct-team-editorial .ct-about-member-photo{border-radius:4px 20px 4px 4px}}
+@media(max-width:560px){.ct-team-editorial .ct-team-masthead{grid-template-columns:1fr;gap:22px;align-items:start}.ct-team-intro{justify-self:start}.ct-team-intro img{width:75px}.ct-team-editorial .ct-about-members{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 16px}.ct-team-editorial .ct-about-member,.ct-team-editorial .ct-about-member:nth-child(4){grid-column:auto}.ct-team-editorial .ct-about-member:nth-child(even){margin-top:0}.ct-team-editorial .ct-about-member:nth-child(5){grid-column:1/-1;width:calc((100% - 16px)/2);justify-self:center}.ct-team-editorial .ct-about-member-photo{border-radius:50% 50% 6px 6px / 40% 40% 6px 6px}}
 @media(prefers-reduced-motion:reduce){.ct-team-editorial .ct-about-member-photo img{transition:none}.ct-team-editorial .ct-about-member:hover .ct-about-member-photo img{transform:none}}
+
+/* Soft arch portraits retain the full lower portrait, with a subtle themed outline. */
+.ct-team-editorial .ct-about-member-photo{border:1px solid var(--ct-border);aspect-ratio:4/5}
+.ct-team-editorial .ct-about-member-photo img{object-position:50% 35%}
+.ct-team-editorial .ct-team-caption{border-top-width:1px}
