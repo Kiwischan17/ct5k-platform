@@ -1,10 +1,23 @@
 import {Link} from 'react-router-dom';
-import {useEffect} from 'react';
+import {useEffect,useState} from 'react';
 import {modules} from '../../app/modules';
 import {Glyph} from '../../shared/components/ui';
 import ModuleArt from '../../shared/components/ModuleArt';
 import Tami from '../../shared/components/Tami';
 import './about.css';
+
+type Member={id:string;name:string;role:string;photo?:string};
+const members:Member[]=[
+ {id:'ky-quyen',name:'Lê Trương Kỳ Quyên',role:'Phát triển nội dung và nền tảng web'},
+ {id:'hoai-thi',name:'Nguyễn Thị Hoài Thi',role:'Phát triển nội dung và thiết kế bài trình bày'},
+ {id:'thanh-tam',name:'Trương Thị Thanh Tâm',role:'Phát triển nội dung và thiết kế bài trình bày'},
+ {id:'phuong-linh',name:'Phạm Lê Phương Linh',role:'Phát triển nội dung, cơ sở phương pháp và thuật toán SPI, chuẩn hóa trình bày'},
+ {id:'trung-kien',name:'Nguyễn Trung Kiên',role:'Phát triển nội dung và xây dựng cơ sở nghiên cứu ESG'}
+];
+function MemberCard({member}:{member:Member}){
+ const [failed,setFailed]=useState(false);
+ return <article className="ct-about-member"><div className="ct-about-member-photo">{member.photo&&!failed?<img src={member.photo} alt={member.name} width={480} height={600} loading="lazy" decoding="async" onError={()=>setFailed(true)}/>:<div className="ct-about-member-placeholder" aria-hidden="true"><Glyph name="person"/></div>}</div><h3 translate="no">{member.name}</h3><p>{member.role}</p></article>
+}
 
 const values=[
  {icon:'verified',title:'Tin cậy',description:'Tôn trọng dữ liệu gốc, minh bạch nguồn công bố và giới hạn của phương pháp.'},
@@ -31,7 +44,7 @@ export default function About(){
   <section className="ct-about-section ct-about-wrap"><div className="ct-about-section-head"><span className="ct-about-kicker">GIÁ TRỊ CỐT LÕI</span><h2>Điều chúng tôi theo đuổi</h2></div><div className="ct-about-values">{values.map(v=><div key={v.icon}><span className="ct-about-value-icon"><Glyph name={v.icon}/></span><h3>{v.title}</h3><p>{v.description}</p></div>)}</div></section>
   <section className="ct-about-journey"><div className="ct-about-wrap ct-about-section ct-about-journey-grid"><div><span className="ct-about-kicker">CÂU CHUYỆN CT5K</span><h2>Hành trình từ ý tưởng đến nền tảng</h2><p>Được định hình từ nhu cầu nghiên cứu và thực hành phân tích kinh tế, CT5K là sự kết nối giữa dữ liệu, phương pháp và trải nghiệm người dùng.</p></div><div className="ct-about-timeline">{journey.map((v,i)=><section key={v.name}><span className="ct-about-step">{String(i+1).padStart(2,'0')}</span><div><span className="ct-about-kicker">{v.name}</span><h3>{v.title}</h3><p>{v.body}</p></div></section>)}</div></div></section>
   <section className="ct-about-section ct-about-wrap"><div className="ct-about-section-head"><span className="ct-about-kicker">HỆ SINH THÁI</span><h2>Một nền tảng, năm không gian làm việc</h2></div><div className="ct-about-modules">{modules.map(m=><Link key={m.path} to={m.path}><span className="ct-about-module-icon"><Glyph name={m.icon}/></span><div><strong>{m.name}</strong><span>{m.title}</span></div><Glyph name="arrow_forward"/></Link>)}</div></section>
-  <section className="ct-about-team"><div className="ct-about-wrap ct-about-team-grid"><div className="ct-about-team-mark"><img src="/brand/logo.svg" alt="CT5K"/></div><div><span className="ct-about-kicker">ĐỘI NGŨ PHÁT TRIỂN</span><h2>Cơm Tấm 5 Kí</h2><p>CT5K Platform là dự án của nhóm Cơm Tấm 5 Kí, với định hướng kết hợp kiến thức kinh tế, phương pháp định lượng và công nghệ dữ liệu.</p><a className="ct-about-text-link" href="https://github.com/Kiwischan17/ct5k-platform" target="_blank" rel="noreferrer">Khám phá dự án <Glyph name="open_in_new"/></a></div></div></section>
+  <section className="ct-about-team"><div className="ct-about-wrap ct-about-team-grid"><div className="ct-about-team-mark"><img src="/brand/logo.svg" alt="CT5K"/></div><div><span className="ct-about-kicker">ĐỘI NGŨ PHÁT TRIỂN</span><h2>Cơm Tấm 5 Kí</h2><p>CT5K Platform là dự án của nhóm Cơm Tấm 5 Kí, với định hướng kết hợp kiến thức kinh tế, phương pháp định lượng và công nghệ dữ liệu.</p><a className="ct-about-text-link" href="https://github.com/Kiwischan17/ct5k-platform" target="_blank" rel="noreferrer">Khám phá dự án <Glyph name="open_in_new"/></a></div></div><div className="ct-about-wrap ct-about-members" aria-label="Thành viên nhóm">{members.map(member=><MemberCard key={member.id} member={member}/>)}</div></section>
   <section className="ct-about-cta"><div className="ct-about-wrap"><h2>Dữ liệu đầy ví, ý tưởng hết ý.</h2><Link className="ct-about-primary" to="/analytics">Bắt đầu phân tích <Glyph name="arrow_forward"/></Link></div></section>
  </article>
 }
