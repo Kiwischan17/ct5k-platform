@@ -19,7 +19,7 @@ export function makeContext(q:string,sources:Source[],catalog:Metadata[],scope:s
  if(verified?.alignment)out.push({id:'verified-m1-spi-alignment',label:'CT5K: đối chiếu M1–SPI cùng kỳ',text:JSON.stringify(verified.alignment)});
  if(verified?.sectorProfile)out.push({id:'verified-sector-profile',label:'CT5K: chuỗi ngành, CAGR, YoY, độ lệch chuẩn mẫu',href:verified.source.href,text:JSON.stringify(verified.sectorProfile)});
  for(const s of sources.slice(0,12)){
- const href=s.id==='ct5k-spi'?'/evaluation/spi':s.id==='ct5k-esg'?'/evaluation/esg':s.kind==='table'&&s.metadata?'/datasets/'+encodeURIComponent(s.metadata.id):undefined;
+ const href=s.kind==='document'&&s.href?s.href:s.id==='ct5k-spi'?'/evaluation/spi':s.id==='ct5k-esg'?'/evaluation/esg':s.kind==='table'&&s.metadata?'/datasets/'+encodeURIComponent(s.metadata.id):undefined;
  const data=s.kind==='document'?{kind:'document',title:s.title,publisher:s.publisher,coverage:'trích đoạn giới hạn',passages:[...s.passages].sort((a,b)=>rank(q,b.text)-rank(q,a.text)).slice(0,s.id==='ct5k-spi'?8:5)}:{kind:'table',title:s.title,publisher:s.publisher,metadata:s.metadata,columns:s.fields.map(f=>({key:f.key,label:f.label,kind:f.kind})),rowCount:s.rows.length,sampleRows:s.rows.map((r,i)=>({r,i,score:rank(q,Object.values(r).join(' '))})).sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,12).map(x=>x.r),coverage:'Mẫu dòng không đại diện toàn bảng'};
  out.push({id:s.id,label:s.title,href,text:JSON.stringify(data).slice(0,s.id==='ct5k-spi'?12000:6500)});
  }

@@ -7,7 +7,7 @@ export type TableSource = {
 };
 export type Passage = {text: string; location: string};
 export type DocumentSource = {
-  kind: 'document'; id: string; title: string; publisher: string; passages: Passage[];
+  kind: 'document'; id: string; title: string; publisher: string; href?: string; passages: Passage[];
 };
 export type Source = TableSource | DocumentSource;
 

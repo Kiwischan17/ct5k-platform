@@ -3,7 +3,7 @@ import {Link, NavLink, useLocation, useSearchParams} from 'react-router-dom';
 import {Glyph} from '../../shared/components/ui';
 import {industries, sources, topics, type SourceId, type Topic} from './catalog.mjs';
 import {
-  downloadContext, filterArticles, formatDate, getFilters, mergeArticles, readArticles, readState,
+  filterArticles, formatDate, getFilters, mergeArticles, readArticles, readState,
   relatedDataset, timeline, topicCounts, withinRange, writeState,
   type Article, type Filters,
 } from './newsData';
@@ -105,8 +105,7 @@ function ArticleTile({article, saved, onSave, onOpen, lead = false}: {
         <a href={article.url} target="_blank" rel="noreferrer" onClick={() => onOpen(article)}
           aria-label={`Đọc bài gốc, ${article.title}`}>Đọc bài gốc <Glyph name="open_in_new"/></a>
         {dataset && <Link to={`/datasets/${dataset}`} title="Mở bộ V05.01 trong Kho dữ liệu">Dữ liệu liên quan</Link>}
-        <button type="button" className="mk-inline" onClick={() => downloadContext(article)}
-          title="Dùng trong Trợ lý AI" aria-label={`Tải ngữ cảnh cho Trợ lý AI, ${article.title}`}>Tải ngữ cảnh</button>
+        <Link to="/ai-assistant" state={{newsArticle: article}} aria-label={`Hỏi Tami về ${article.title}`}>Hỏi Tami <Glyph name="auto_awesome"/></Link>
       </div>
     </div>
   </article>;
