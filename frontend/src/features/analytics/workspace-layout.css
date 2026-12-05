@@ -1,0 +1,83 @@
+/* Single normal-flow control stack. Loaded after shared theme overrides. */
+@media screen {
+  .ct5k-shell.m2-shell > main > .m2-viewport-workspace {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    grid-auto-rows: max-content;
+    align-content: start;
+    height: auto;
+    min-height: 0;
+    gap: 8px;
+    overflow: visible;
+  }
+  .ct5k-shell.m2-shell .m2-viewport-workspace > .m2-control-stack {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: minmax(44px,auto) minmax(46px,auto);
+    align-content: start;
+    gap: 8px;
+    position: relative;
+    z-index: 12;
+    min-width: 0;
+    overflow: visible;
+    height: auto;
+    margin: 0;
+  }
+  .ct5k-shell.m2-shell .m2-control-stack > .m2-tabs {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    display: grid;
+    grid-template-columns: repeat(6,minmax(0,1fr));
+    align-items: stretch;
+    height: auto !important;
+    min-height: 44px;
+    max-height: none;
+    margin: 0 !important;
+    padding: 3px;
+    z-index: auto;
+    overflow: visible;
+  }
+  .ct5k-shell.m2-shell .m2-control-stack > .m2-tabs > button {
+    min-height: 36px;
+    height: auto;
+    padding: 6px;
+    justify-content: center;
+    align-items: center;
+    white-space: normal;
+    min-width: 0;
+  }
+  .ct5k-shell.m2-shell .m2-control-stack > .m2-workbar {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    min-height: 46px;
+    height: auto !important;
+    max-height: none;
+    margin: 0 !important;
+    overflow: visible;
+    z-index: 2;
+  }
+  .ct5k-shell.m2-shell .m2-viewport-workspace > .m2-workspace-body {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    overflow: visible;
+    z-index: 0;
+  }
+  .ct5k-shell.m2-shell .m2-visual-toolbar {
+    position: relative !important;
+    inset: auto !important;
+    margin-top: 0;
+  }
+  @media (max-width: 1000px) {
+    .ct5k-shell.m2-shell .m2-control-stack > .m2-tabs {grid-template-columns: repeat(3,minmax(0,1fr))}
+  }
+  @media (max-width: 480px) {
+    .ct5k-shell.m2-shell .m2-control-stack > .m2-tabs {grid-template-columns: repeat(2,minmax(0,1fr))}
+  }
+}
+@media print {
+  body:has(.m2-dashboard-workspace) .m2-control-stack {display:none!important}
+}
