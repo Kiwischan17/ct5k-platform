@@ -21,12 +21,12 @@ export function placeReportItem(id:string,items:VisualObject[],item:VisualObject
  return i>=0?templateSize(id,i,item):{...item,reportSlot:undefined};
 }
 export function reportOrder(items:VisualObject[]):VisualObject[]{return [...items].sort((a,b)=>(a.reportSlot??Infinity)-(b.reportSlot??Infinity))}
-export function moveReportItem(items:VisualObject[],id:string,targetId?:string,targetSlot?:number):VisualObject[]{
+export function moveReportItem(items:VisualObject[],id:string,targetId?:string,targetSlot?:number,templateId=''):VisualObject[]{
  const source=items.find(v=>v.id===id);if(!source)return items;
  const target=targetId?items.find(v=>v.id===targetId):items.find(v=>v.reportSlot===targetSlot);
  if(source.id===target?.id)return items;
  if(source.reportSlot!==undefined||target?.reportSlot!==undefined||targetSlot!==undefined){
-  return items.map(v=>v.id===source.id?{...v,reportSlot:target?.reportSlot??targetSlot}:v.id===target?.id?{...v,reportSlot:source.reportSlot}:v);
+  const assign=(v:VisualObject,slot:number|undefined)=>slot===undefined?{...v,reportSlot:undefined}:templateSize(templateId,slot,{...v,reportSlot:slot});return items.map(v=>v.id===source.id?assign(v,target?.reportSlot??targetSlot):v.id===target?.id?assign(v,source.reportSlot):v);
  }
  if(!target)return items;const next=items.slice(),from=next.findIndex(v=>v.id===id),to=next.findIndex(v=>v.id===target.id);const [v]=next.splice(from,1);next.splice(to,0,v);return next;
 }

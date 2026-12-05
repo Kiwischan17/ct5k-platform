@@ -97,7 +97,7 @@ assert.equal(canUseWorkspaceTable({...scopedDraft,versionId:'saved-new'},'profil
 console.log('M2 scoped temporary tables tests passed');
 
 const reportTemplateCode=ts.transpileModule(fs.readFileSync(new URL('../src/features/analytics/reportTemplates.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
-const {reportTemplates,applyReportTemplate,templateSize}=await import(urlOf(reportTemplateCode));
+const {reportTemplates,applyReportTemplate,templateSize,placeReportItem,reportOrder,moveReportItem}=await import(urlOf(reportTemplateCode));
 assert.equal(reportTemplates.length,5);
 for(const t of reportTemplates){let total=0;for(const s of t.slots){assert.ok(s.width>=3&&s.width<=12);total+=s.width;if(total===12)total=0;else assert.ok(total<12)}assert.equal(total,0)}
 const reportItems=[{id:'one',frame,config:{type:'line',x:'c0',y:'c2'},width:6,height:330},{id:'two',frame,config:{type:'table'},width:12,height:330}];
@@ -108,3 +108,15 @@ assert.equal(templateSize('overview',1,reportItems[0]).width,4);
 assert.equal(templateSize('overview',100,reportItems[0]),reportItems[0]);
 assert.deepEqual(applyReportTemplate('',reportItems),reportItems);
 console.log('M2 dashboard template layout tests passed');
+
+const chosen=placeReportItem('overview',[],{...reportItems[0],reportSlot:4});
+assert.equal(chosen.reportSlot,4);assert.equal(chosen.width,4);
+const first=placeReportItem('overview',[chosen],reportItems[1]);assert.equal(first.reportSlot,0);
+assert.equal(placeReportItem('overview',[chosen,first],{...reportItems[0],id:'three',reportSlot:4}).reportSlot,1);
+assert.deepEqual(reportOrder([chosen,first]).map(v=>v.id),['two','one']);
+const swapped=moveReportItem([chosen,first],'one','two',undefined,'overview');
+assert.equal(swapped[0].reportSlot,0);assert.equal(swapped[1].reportSlot,4);
+const moved=moveReportItem(swapped,'one',undefined,3,'overview');assert.equal(moved[0].reportSlot,3);assert.equal(moved[0].width,8);
+assert.equal(moved[0].frame,chosen.frame);assert.equal(moved[0].config,chosen.config);
+assert.equal(applyReportTemplate('custom',moved)[0].reportSlot,undefined);
+console.log('M2 independent report slots tests passed');
