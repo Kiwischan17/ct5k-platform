@@ -1,5 +1,7 @@
 import type {ButtonHTMLAttributes,ReactNode} from 'react';
-export function Glyph({name}:{name:string}){return <span className="material-symbols-rounded glyph" aria-hidden="true">{name}</span>}
+import {usePreferences} from '../preferences/preferences';
+import {CapySticker,capyIconPose} from './CapyArt';
+export function Glyph({name}:{name:string}){const {prefs}=usePreferences();const pose=capyIconPose(name);return prefs.theme==='capypara'&&pose?<span className="glyph capy-glyph" aria-hidden="true"><CapySticker pose={pose}/></span>:<span className="material-symbols-rounded glyph" aria-hidden="true">{name}</span>}
 export function Button({children,className='',...props}:ButtonHTMLAttributes<HTMLButtonElement>){return <button className={'button '+className} {...props}>{children}</button>}
 export function EmptyState({title,children}:{title:string;children:ReactNode}){return <div className="empty-state"><Glyph name="info"/><h3>{title}</h3><p>{children}</p></div>}
 export function Brand(){return <span className="brand-lockup"><img src="/brand/logo.svg" alt="" width="64" height="43"/><span><span className="brand-name">CT5K Platform</span><small>DỮ LIỆU ĐẦY VÍ, Ý TƯỞNG HẾT Ý</small></span></span>}
