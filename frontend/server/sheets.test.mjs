@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {handleSheets} from './sheets.mjs';
+const url='https://docs.google.com/spreadsheets/d/abcdefghijklmnop123/edit#gid=42';
+const request=(format='csv',u=url)=>new Request('https://ct5k.example/api/sheets?'+new URLSearchParams({url:u,gid:'42',format}));
+test('returns CSV from allowed Google export',async()=>{const r=await handleSheets(request(),{fetcher:async(target)=>{assert.equal(target.hostname,'docs.google.com');assert.equal(target.searchParams.get('gid'),'42');return new Response('Year,Value\n2025,10',{headers:{'Content-Type':'text/csv'}})}});assert.equal(r.status,200);assert.equal(await r.text(),'Year,Value\n2025,10')});
+test('blocks arbitrary hosts and login redirects',async()=>{assert.equal((await handleSheets(request('csv','https://example.org/spreadsheets/d/abcdefghijklmnop123/edit'))).status,400);assert.equal((await handleSheets(request(),{fetcher:async()=>new Response(null,{status:302,headers:{location:'https://accounts.google.com/login'}})})).status,403)});
+test('rejects invalid XLSX and accepts Google redirect',async()=>{assert.equal((await handleSheets(request('xlsx'),{fetcher:async()=>new Response('not a workbook')})).status,422);let count=0;const r=await handleSheets(request('xlsx'),{fetcher:async()=>++count===1?new Response(null,{status:302,headers:{location:'https://doc-123.googleusercontent.com/export'}}):new Response(new Uint8Array([80,75,3,4,1,2]))});assert.equal(r.status,200)});
+test('published links support CSV only',async()=>{const pub='https://docs.google.com/spreadsheets/d/e/abcdefghijklmnop123/pubhtml';assert.equal((await handleSheets(request('xlsx',pub))).status,422);const r=await handleSheets(request('csv',pub),{fetcher:async target=>{assert.equal(target.searchParams.get('output'),'csv');return new Response('a,b\n1,2')}});assert.equal(r.status,200)});

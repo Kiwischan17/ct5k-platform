@@ -3,7 +3,20 @@ import react from '@vitejs/plugin-react';
 import {Readable} from 'node:stream';
 import {createAdvisorHandler} from './server/advisor.mjs';
 import {handleNews} from './server/news.mjs';
+import {handleSheets} from './server/sheets.mjs';
 
+function sheetsDev(): Plugin {
+  return {name:'ct5k-sheets-dev',configureServer(server){
+    server.middlewares.use(async(req,res,next)=>{
+      if(req.url?.split('?')[0]!=='/api/sheets')return next();
+      try{
+        const response=await handleSheets(new Request(new URL(req.url,'http://localhost'),{method:req.method??'GET'}));
+        res.writeHead(response.status,Object.fromEntries(response.headers));
+        res.end(Buffer.from(await response.arrayBuffer()));
+      }catch{res.writeHead(502,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'Không đọc được Google Sheets'}))}
+    });
+  }};
+}
 function newsDev(): Plugin {
   return {
     name: 'ct5k-news-dev',
@@ -47,6 +60,6 @@ function advisorDev(env: Record<string, string>): Plugin {
 }
 
 export default defineConfig(({mode}) => ({
-  plugins: [react(), newsDev(), advisorDev(loadEnv(mode, process.cwd(), ['GEMINI_', 'GROQ_', 'OPENROUTER_', 'CLOUDFLARE_']))],
+  plugins: [react(), newsDev(), sheetsDev(), advisorDev(loadEnv(mode, process.cwd(), ['GEMINI_', 'GROQ_', 'OPENROUTER_', 'CLOUDFLARE_']))],
   server: {proxy: {'/api/spi': 'http://127.0.0.1:8783'}},
 }));
