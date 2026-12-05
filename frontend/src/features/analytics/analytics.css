@@ -395,3 +395,22 @@
 .m2-table-context>button:hover,.m2-table-context>button:focus-visible{background:#e7f0fa;outline:none}
 .m2-table-context>button.danger{border-top:1px solid #e5edf4;border-radius:0 0 4px 4px;color:#a52c34}.m2-table-context>button.danger>.glyph{color:#a52c34}
 .m2-delete-table{max-width:500px;margin:auto;padding:4px 0 6px}.m2-delete-table p{line-height:1.5;overflow-wrap:anywhere}.m2-delete-table>.m2-toolbar{justify-content:flex-end;margin-top:16px}.m2-delete-confirm{background:#a52c34!important;color:white!important;border-color:#a52c34!important}
+
+/* Table selector: compact desktop-style dropdown and contextual menu. */
+.m2-table-options{padding:4px;gap:2px;border-radius:8px;box-shadow:0 6px 22px rgba(27,54,93,.12);scrollbar-gutter:auto}
+.m2-table-option-row{min-height:36px;gap:0;border-radius:5px}
+.m2-table-option-row>.m2-table-option{padding:8px 10px;min-height:36px;font-size:13px;line-height:1.4;gap:8px}
+.m2-table-option-row.selected,.m2-table-option-row.context-active{background:#e7f0fa}
+.m2-table-option-row:not(.selected):not(.context-active):hover{background:#f3f7fb}
+.m2-table-option-row>.m2-table-option:hover:not([aria-pressed=true]){background:transparent}
+.m2-table-more{margin-right:5px;color:#657f97}
+.m2-table-more .glyph{font-size:18px}
+.m2-table-option-row.context-active>.m2-table-more{opacity:1;background:#d9e8f5}
+.m2-table-context{width:228px;max-width:calc(100vw - 16px);padding:5px;border:1px solid #d5e0e9;border-radius:8px;box-shadow:0 10px 28px rgba(27,54,93,.16),0 2px 5px rgba(27,54,93,.06);gap:2px}
+.m2-table-context>button{min-height:36px;display:grid;grid-template-columns:20px minmax(0,1fr);align-items:center;gap:10px;padding:7px 10px;border-radius:5px;font-size:13px;line-height:1.35}
+.m2-table-context>button>.glyph{font-size:18px;justify-self:center;color:#526f89}
+.m2-table-context>button:hover,.m2-table-context>button:focus-visible{background:#edf4fb;color:#005a9c}
+.m2-table-context>button:focus-visible{outline:1px solid #8eb7d5;outline-offset:-1px}
+.m2-table-context>button.danger{border-top:0;border-radius:5px;position:relative;margin-top:5px}
+.m2-table-context>button.danger::before{content:'';position:absolute;top:-4px;left:7px;right:7px;height:1px;background:#e6edf3}
+.m2-table-context>button.danger:hover,.m2-table-context>button.danger:focus-visible{background:#fbecef;color:#a52c34}
