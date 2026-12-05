@@ -120,3 +120,25 @@ const moved=moveReportItem(swapped,'one',undefined,3,'overview');assert.equal(mo
 assert.equal(moved[0].frame,chosen.frame);assert.equal(moved[0].config,chosen.config);
 assert.equal(applyReportTemplate('custom',moved)[0].reportSlot,undefined);
 console.log('M2 independent report slots tests passed');
+
+const compileSource=(name,imports)=>{let src=fs.readFileSync(new URL('../src/features/analytics/'+name+'.ts',import.meta.url),'utf8');for(const [key,url] of Object.entries(imports))src=src.replaceAll("from './"+key+"'","from '"+url+"'");return urlOf(ts.transpileModule(src,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText)};
+const recognitionURL=compileSource('recognition',{engine:engineUrl});
+const profilingURL=compileSource('profiling',{engine:engineUrl,recognition:recognitionURL});
+const sourcesURL=compileSource('reportSources',{engine:engineUrl,profiling:profilingURL,tableArchive:urlOf(archiveCode)});
+const {collectReportSources}=await import(sourcesURL);
+const rootFrame=rowsToFrame('Bảng gốc','CSV',[['Ngành','Số doanh nghiệp'],['A',10],['B',20]]);
+const savedFrame=rowsToFrame('Bảng tính','CSV',[['Nhóm','Trung bình'],['A',100],['B',300]]);
+const baseStep={label:'Nhập',frame:rootFrame,versionId:'root-report',sharedInput:true};
+const tempStep={label:'Tạm',frame:savedFrame,versionId:'temp-report',workspaceOwner:'clean',parentIndex:0};
+const savedStep={label:'Tổng hợp',frame:savedFrame,versionId:'saved-report',parentIndex:0};
+const archiveItem={id:'archive-report',name:'Trung bình ngành',steps:[baseStep,savedStep],rules:{'saved-report':{c1:{type:'number',max:200}}}};
+const reportSourcesTest=collectReportSources([baseStep,tempStep],[archiveItem],{},true);
+assert.deepEqual(reportSourcesTest.map(x=>x.id),['root-report','saved-report']);
+assert.equal(reportSourcesTest[1].name,'Trung bình ngành');
+assert.equal(reportSourcesTest[1].masked,1);
+assert.deepEqual(vals(reportSourcesTest[1].frame,'c1'),[100]);
+assert.deepEqual(vals(reportSourcesTest[1].rawFrame,'c1'),[100,300]);
+assert.deepEqual(vals(reportSourcesTest[0].frame,'c1'),[10,20]);
+assert.equal(collectReportSources([baseStep,savedStep],[archiveItem],{},false).length,2);
+assert.deepEqual(vals(collectReportSources([baseStep],[archiveItem],{},false)[1].frame,'c1'),[100,300]);
+console.log('M2 independent dashboard data sources tests passed');
