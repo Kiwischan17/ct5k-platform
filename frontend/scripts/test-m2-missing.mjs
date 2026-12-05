@@ -153,3 +153,16 @@ assert.equal(revokeArchiveAccess(deletionHistory,'root-report',[])[0].sharedInpu
 assert.equal(revokeArchiveAccess(deletionHistory,'saved-report',[archiveItem]),deletionHistory);
 assert.deepEqual(collectReportSources(revoked,[],{},false).map(x=>x.id),['root-report']);
 console.log('M2 saved table metadata and deletion tests passed');
+
+const {filterValue,tableFilterOptions,filterReportRows,projectReportTable,validReportFilters}=await import(compileSource('reportTableFilters',{engine:engineUrl}));
+const sampleReport=rowsToFrame('Doanh nghiệp','CSV',[['Ngành','Năm','Số doanh nghiệp'],['A',2024,10],['A',2025,20],['B',2025,30],['Tổng số',2025,50],['B',2024,0]]);
+const pickYear={key:'c1',mode:'include',values:[filterValue(sampleReport.rows[1].c1)],min:'',max:''};
+const omitTotal={key:'c0',mode:'exclude',values:[filterValue('Tổng số')],min:'',max:''};
+const filteredReport=projectReportTable({frame:sampleReport,columns:['c0','c2'],filters:[pickYear,omitTotal]});
+assert.deepEqual(filteredReport.rows.map(r=>r.c2),[20,30]);assert.equal(filteredReport.fields.length,2);assert.equal(sampleReport.rows.length,5);
+assert.equal(tableFilterOptions(sampleReport,'c0').length,3);
+assert.deepEqual(filterReportRows(sampleReport,[{key:'c2',mode:'range',values:[],min:'0',max:'20'}]).rows.map(r=>r.c2),[10,20,0]);
+assert.equal(validReportFilters([{key:'c2',mode:'range',values:[],min:'20',max:'10'}]),false);
+assert.equal(filterReportRows(sampleReport,[{...pickYear,values:[]}]),sampleReport);
+assert.notEqual(filterValue(null),filterValue('(Thiếu)'));
+console.log('M2 dashboard table filters tests passed');

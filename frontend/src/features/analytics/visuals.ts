@@ -1,4 +1,5 @@
 import type {EChartsOption} from 'echarts';
+import type {ReportTableSelection} from './reportTableFilters';
 import {chartOption,initialChart,palette,type ChartConfig} from './charts';
 import {aggregate,groupLabel,fmt,isMeasure,missing,numeric,periodIndex,type Frame,type Field} from './engine';
 
@@ -11,7 +12,7 @@ export const visualGroups=[
 ] as const;
 export const visualTypes:ReadonlyArray<readonly [string,string,string]>=visualGroups.flatMap<readonly [string,string,string]>(([,items])=>[...items]);
 export type VisualConfig=ChartConfig&{y2:string;size:string;close:string;low:string;high:string;order:string;filterKey:string;filterValue:string;selectedGroups?:string[]};
-export type VisualObject={id:string;frame:Frame;config:VisualConfig;width:number;height:number;versionId?:string;versionLabel?:string;origin?:'preview'|'profile'|'clean'|'stats'|'viz';methodNote?:string;reportChart?:EChartsOption;reportSlot?:number;reportKind?:'text'|'divider';reportText?:string};
+export type VisualObject={id:string;frame:Frame;config:VisualConfig;width:number;height:number;versionId?:string;versionLabel?:string;origin?:'preview'|'profile'|'clean'|'stats'|'viz';methodNote?:string;reportChart?:EChartsOption;reportSlot?:number;reportKind?:'text'|'divider';reportText?:string;reportTable?:ReportTableSelection};
 export type VisualResult={kind:'error';message:string}|{kind:'chart';option:EChartsOption}|{kind:'table';headers:string[];rows:unknown[][]}|{kind:'metric';value:number|null};
 export const visualMethods=[['none','Không tổng hợp'],['sum','Tổng'],['mean','Trung bình'],['median','Trung vị'],['count','Đếm giá trị số'],['min','Nhỏ nhất'],['max','Lớn nhất']] as const;
 export const nameOf=(f:Frame,k:string)=>f.fields.find(c=>c.key===k)?.label??k;
