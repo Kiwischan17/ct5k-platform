@@ -237,3 +237,36 @@
 .m4-report-format .m4-muted{font-size:calc(var(--report-size) - 2pt)}
 .m4-math{display:inline-block;max-width:100%;vertical-align:middle}.m4-math-block{display:block;text-align:center;overflow-x:auto;margin:12px 0}.m4-math math{font-size:1.08em}
 @media print{@page{size:A4;margin:20mm}.m4-print.m4-report-format{font-family:var(--report-font);font-size:var(--report-size);line-height:var(--report-line);color:#000!important;width:100%;max-width:none}.m4-print.m4-report-format :is(h1,h2,h3,h4){color:#000!important;break-after:avoid}.m4-print .m4-print-chart{margin:12pt 0;break-inside:avoid;max-width:100%}.m4-print-chart figcaption{text-align:center;font-weight:bold}.m4-print-chart img{width:auto;height:auto;max-width:100%;max-height:210mm;display:block;margin:8pt auto}.m4-print .m4-table :is(td,th){white-space:normal;overflow-wrap:anywhere}.m4-print .m4-table{border-radius:0;overflow:visible}.m4-print .m4-table thead{display:table-header-group}.m4-print .m4-table tr{break-inside:avoid}body:has(.m4-print),body:has(.m4-print) #root,body:has(.m4-print) .app-shell,body:has(.m4-print) main,body:has(.m4-print) .m4-page{height:auto!important;max-height:none!important;overflow:visible!important}}
+
+/* Word-inspired ribbon and editable A4 workspace. */
+.m4-artifact:has(.m4-word-ribbon){width:min(100%,1280px)}
+.m4-word-ribbon{background:var(--ct-panel,#fff);position:sticky;top:68px;z-index:1;border-bottom:1px solid var(--ct-border,#dce7ef);font:400 .83rem var(--font-ui);color:var(--ct-text)}
+.m4-ribbon-tabs{display:flex;align-items:center;padding:0 16px;gap:16px;border-bottom:1px solid var(--ct-border)}
+.m4-ribbon-tabs button{border:0;border-bottom:2px solid transparent;background:transparent;padding:9px 5px;color:inherit;font:inherit}
+.m4-ribbon-tabs [aria-selected=true]{border-color:var(--ct-accent-solid);font-weight:650;color:var(--ct-accent-foreground)}
+.m4-ribbon-tabs .m4-ribbon-edit{margin-left:auto;display:flex;align-items:center;gap:5px}
+.m4-ribbon-groups{display:flex;align-items:stretch;overflow-x:auto;padding:8px 12px;gap:0}
+.m4-ribbon-group{display:flex;flex-direction:column;gap:5px;padding:0 12px;border-right:1px solid var(--ct-border);flex-shrink:0;justify-content:flex-start}
+.m4-ribbon-group:last-child{border:0}
+.m4-ribbon-row{display:flex;align-items:center;gap:4px;min-height:29px}
+.m4-ribbon-row label{display:flex;align-items:center;gap:5px}
+.m4-ribbon-group small{margin-top:auto;text-align:center;color:var(--ct-muted);font-size:.7rem}
+.m4-ribbon-group select{min-height:29px;max-width:180px;padding:3px 6px;border:1px solid var(--ct-border);border-radius:3px;color:inherit;background:var(--ct-panel)}
+.m4-ribbon-btn,.m4-ribbon-color{height:29px;min-width:29px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:4px;background:transparent;color:inherit;padding:3px}
+.m4-ribbon-btn .glyph,.m4-ribbon-color .glyph{font-size:19px}
+.m4-ribbon-btn:hover:not(:disabled),.m4-ribbon-btn.is-active{background:var(--ct-active)}
+.m4-ribbon-btn:disabled{opacity:.4;cursor:default}
+.m4-ribbon-color{position:relative;cursor:pointer;overflow:hidden}.m4-ribbon-color input{width:22px;height:7px;padding:0;border:0;position:absolute;bottom:0;left:3px}
+.m4-document.m4-report-format{width:min(calc(100% - 32px),var(--report-width));max-width:none;min-height:var(--report-height);padding:clamp(18px,5vw,var(--report-margin));border-radius:0;background:#fff;color:#171717;box-shadow:0 2px 12px #14273f12}
+.m4-rich-field{outline:1px dashed transparent;min-height:1.5em;overflow-wrap:anywhere;white-space:pre-wrap;cursor:text}
+.m4-rich-field:hover{outline-color:var(--ct-border)}
+.m4-rich-field:focus{outline:1px solid var(--ct-light-accent);outline-offset:3px}
+.m4-rich-title{font-size:calc(var(--report-heading) + 4pt);font-weight:700;line-height:1.25;margin-bottom:12px}
+.m4-rich-heading{font-size:var(--report-heading);font-weight:700;line-height:1.3;margin-bottom:.45rem}
+.m4-rich-field p,.m4-rich-preview p{margin:.5em 0}
+.m4-rich-field :is(ol,ul),.m4-rich-preview :is(ol,ul){padding-inline-start:1.5em}
+.m4-rich-field p,.m4-rich-preview p{text-align:inherit}
+.m4-rich-field,.m4-rich-preview{text-align:var(--report-align)}
+.m4-rich-title p,.m4-rich-heading p{margin:0}
+@media(max-width:700px){.m4-word-ribbon{position:relative;top:auto}.m4-ribbon-tabs{gap:8px}.m4-document.m4-report-format{min-height:600px;padding:18px}}
+@media print{.m4-word-ribbon{display:none!important}.m4-print .m4-rich-preview{overflow:visible}}
