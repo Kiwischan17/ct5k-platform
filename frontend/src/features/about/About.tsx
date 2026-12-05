@@ -8,11 +8,11 @@ import './about.css';
 
 type Member={id:string;name:string;role:string;studentId?:string;photo?:string};
 const members:Member[]=[
- {id:'ky-quyen',name:'Lê Trương Kỳ Quyên',studentId:'K244131531',role:'Định hướng phát triển dự án, xây dựng nội dung và phát triển nền tảng web'},
- {id:'hoai-thi',name:'Nguyễn Thị Hoài Thi',role:'Phát triển nội dung và thiết kế bài trình bày'},
- {id:'thanh-tam',name:'Trương Thị Thanh Tâm',role:'Phát triển nội dung và thiết kế bài trình bày'},
- {id:'phuong-linh',name:'Phạm Lê Phương Linh',role:'Phát triển nội dung, cơ sở phương pháp và thuật toán SPI, chuẩn hóa trình bày'},
- {id:'trung-kien',name:'Nguyễn Trung Kiên',role:'Phát triển nội dung và xây dựng cơ sở nghiên cứu ESG'}
+ {id:'ky-quyen',name:'Lê Trương Kỳ Quyên',studentId:'K244131531',role:'Định hướng phát triển dự án, xây dựng nội dung chuyên môn và phát triển nền tảng web CT5K'},
+ {id:'hoai-thi',name:'Nguyễn Thị Hoài Thi',role:'Xây dựng nội dung chuyên môn các module và thiết kế bài trình bày'},
+ {id:'thanh-tam',name:'Trương Thị Thanh Tâm',role:'Xây dựng nội dung chuyên môn các module và thiết kế bài trình bày'},
+ {id:'phuong-linh',name:'Phạm Lê Phương Linh',role:'MetricLab (SPI): Xây dựng cơ sở phương pháp, phát triển thuật toán và chuẩn hóa trình bày'},
+ {id:'trung-kien',name:'Nguyễn Trung Kiên',role:'MetricLab (ESG): Xây dựng nội dung chuyên môn và cơ sở nghiên cứu đánh giá ESG'}
 ];
 function MemberCard({member}:{member:Member}){
  const [failed,setFailed]=useState(false);
