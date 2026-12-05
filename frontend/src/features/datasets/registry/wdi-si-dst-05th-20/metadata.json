@@ -1,0 +1,66 @@
+{
+  "id": "wdi-si-dst-05th-20",
+  "title": "Tỷ trọng thu nhập hoặc tiêu dùng của nhóm 20% cao nhất",
+  "description": "Tỷ trọng thu nhập hoặc tiêu dùng của nhóm 20% cao nhất tại Việt Nam, dữ liệu WDI.",
+  "csaCodes": [
+    "106"
+  ],
+  "csaVersion": "2.1",
+  "topicPath": [],
+  "indicators": [
+    "Tỷ trọng thu nhập hoặc tiêu dùng của nhóm 20% cao nhất"
+  ],
+  "geography": [
+    "Việt Nam"
+  ],
+  "frequency": "Hàng năm",
+  "years": [
+    2010,
+    2012,
+    2014,
+    2016,
+    2018,
+    2020,
+    2022
+  ],
+  "source": "World Bank – World Development Indicators",
+  "sourceFile": "SI.DST.05TH.20",
+  "sheet": "SI.DST.05TH.20",
+  "unit": "%",
+  "sourceUrl": "https://api.worldbank.org/v2/country/VNM/indicator/SI.DST.05TH.20?format=json&source=2&date=2010%3A2026&per_page=100",
+  "sourcePage": "https://data.worldbank.org/indicator/SI.DST.05TH.20?locations=VN",
+  "tableCode": "SI.DST.05TH.20",
+  "notes": [
+    "Chỉ lấy các quan sát có giá trị do API công bố. Năm thiếu không được nội suy.",
+    "Phân loại CSA 2.1 do CT5K gán. WDI có thể hiệu chỉnh chuỗi lịch sử.",
+    "Định nghĩa gốc: Percentage share of income or consumption is the share that accrues to subgroups of population indicated by deciles or quintiles. Percentage shares by quintile may not sum to 100 because of rounding.",
+    "Nguồn gốc của chỉ tiêu: World Bank, Poverty and Inequality Platform. Data are based on primary household survey data obtained from government statistical agencies and World Bank country departments. Data for high-income economies are mostly from the Luxembourg Income Study database. For more information and methodology, please see http://pip.worldbank.org., World Bank (WB), uri: http://pip.worldbank.org, note: Data are based on primary household survey data obtained from government statistical agencies and World Bank country departments. Data for high-income economies are mostly from the Luxembourg Income Study database."
+  ],
+  "publicNotes": [
+    "Dữ liệu công bố qua WDI; có thể được hiệu chỉnh. Năm không có số liệu được bỏ trống, không thay bằng 0."
+  ],
+  "columns": [
+    {
+      "key": "country",
+      "label": "Quốc gia",
+      "role": "dimension"
+    },
+    {
+      "key": "year",
+      "label": "Năm",
+      "role": "time"
+    },
+    {
+      "key": "value",
+      "label": "Tỷ trọng thu nhập hoặc tiêu dùng của nhóm 20% cao nhất",
+      "role": "value"
+    },
+    {
+      "key": "sourceCell",
+      "label": "Mã quan sát nguồn",
+      "role": "source"
+    }
+  ],
+  "rowCount": 7,
+  "updated": "2026-11-11"
+}

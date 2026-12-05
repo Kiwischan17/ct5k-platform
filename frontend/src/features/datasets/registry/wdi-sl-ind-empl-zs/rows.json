@@ -1,0 +1,98 @@
+[
+  {
+    "country": "Việt Nam",
+    "year": 2010,
+    "value": 21.6785952420111,
+    "sourceCell": "SL.IND.EMPL.ZS / VNM / 2010"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2011,
+    "value": 21.2757181730152,
+    "sourceCell": "SL.IND.EMPL.ZS / VNM / 2011"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2012,
+    "value": 21.1899640109416,
+    "sourceCell": "SL.IND.EMPL.ZS / VNM / 2012"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2013,
+    "value": 21.1832292145355,
+    "sourceCell": "SL.IND.EMPL.ZS / VNM / 2013"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2014,
+    "value": 21.4461042822337,
+    "sourceCell": "SL.IND.EMPL.ZS / VNM / 2014"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2015,
+    "value": 22.7436707500954,
+    "sourceCell": "SL.IND.EMPL.ZS / VNM / 2015"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2016,
+    "value": 24.7622070388361,
+    "sourceCell": "SL.IND.EMPL.ZS / VNM / 2016"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2017,
+    "value": 25.7768318231697,
+    "sourceCell": "SL.IND.EMPL.ZS / VNM / 2017"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2018,
+    "value": 26.7047230561435,
+    "sourceCell": "SL.IND.EMPL.ZS / VNM / 2018"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2019,
+    "value": 29.5891842687317,
+    "sourceCell": "SL.IND.EMPL.ZS / VNM / 2019"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2020,
+    "value": 31.0698896075906,
+    "sourceCell": "SL.IND.EMPL.ZS / VNM / 2020"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2021,
+    "value": 33.1255735800284,
+    "sourceCell": "SL.IND.EMPL.ZS / VNM / 2021"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2022,
+    "value": 30.6825928896503,
+    "sourceCell": "SL.IND.EMPL.ZS / VNM / 2022"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2023,
+    "value": 33.467876483268,
+    "sourceCell": "SL.IND.EMPL.ZS / VNM / 2023"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2024,
+    "value": 34.3195198506067,
+    "sourceCell": "SL.IND.EMPL.ZS / VNM / 2024"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2025,
+    "value": 34.8260889132074,
+    "sourceCell": "SL.IND.EMPL.ZS / VNM / 2025"
+  }
+]

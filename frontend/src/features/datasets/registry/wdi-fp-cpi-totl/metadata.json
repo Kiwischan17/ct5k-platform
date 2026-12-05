@@ -1,0 +1,75 @@
+{
+  "id": "wdi-fp-cpi-totl",
+  "title": "Chỉ số giá tiêu dùng (2010 = 100)",
+  "description": "Chỉ số giá tiêu dùng (2010 = 100) tại Việt Nam, dữ liệu WDI.",
+  "csaCodes": [
+    "205"
+  ],
+  "csaVersion": "2.1",
+  "topicPath": [],
+  "indicators": [
+    "Chỉ số giá tiêu dùng (2010 = 100)"
+  ],
+  "geography": [
+    "Việt Nam"
+  ],
+  "frequency": "Hàng năm",
+  "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "source": "World Bank – World Development Indicators",
+  "sourceFile": "FP.CPI.TOTL",
+  "sheet": "FP.CPI.TOTL",
+  "unit": "Chỉ số",
+  "sourceUrl": "https://api.worldbank.org/v2/country/VNM/indicator/FP.CPI.TOTL?format=json&source=2&date=2010%3A2026&per_page=100",
+  "sourcePage": "https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=VN",
+  "tableCode": "FP.CPI.TOTL",
+  "notes": [
+    "Chỉ lấy các quan sát có giá trị do API công bố. Năm thiếu không được nội suy.",
+    "Phân loại CSA 2.1 do CT5K gán. WDI có thể hiệu chỉnh chuỗi lịch sử.",
+    "Định nghĩa gốc: Index of the prices of consumption goods and services, as compared to a certain reference period (2010=100).",
+    "Nguồn gốc của chỉ tiêu: International Financial Statistics database, International Monetary Fund (IMF)"
+  ],
+  "publicNotes": [
+    "Dữ liệu công bố qua WDI; có thể được hiệu chỉnh. Năm không có số liệu được bỏ trống, không thay bằng 0."
+  ],
+  "columns": [
+    {
+      "key": "country",
+      "label": "Quốc gia",
+      "role": "dimension"
+    },
+    {
+      "key": "year",
+      "label": "Năm",
+      "role": "time"
+    },
+    {
+      "key": "value",
+      "label": "Chỉ số giá tiêu dùng (2010 = 100)",
+      "role": "value"
+    },
+    {
+      "key": "sourceCell",
+      "label": "Mã quan sát nguồn",
+      "role": "source"
+    }
+  ],
+  "rowCount": 16,
+  "updated": "2026-11-11"
+}

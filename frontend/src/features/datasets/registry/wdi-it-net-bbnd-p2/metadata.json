@@ -1,0 +1,74 @@
+{
+  "id": "wdi-it-net-bbnd-p2",
+  "title": "Thuê bao băng rộng cố định",
+  "description": "Thuê bao băng rộng cố định tại Việt Nam, dữ liệu WDI.",
+  "csaCodes": [
+    "508"
+  ],
+  "csaVersion": "2.1",
+  "topicPath": [],
+  "indicators": [
+    "Thuê bao băng rộng cố định"
+  ],
+  "geography": [
+    "Việt Nam"
+  ],
+  "frequency": "Hàng năm",
+  "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "source": "World Bank – World Development Indicators",
+  "sourceFile": "IT.NET.BBND.P2",
+  "sheet": "IT.NET.BBND.P2",
+  "unit": "Thuê bao/100 người",
+  "sourceUrl": "https://api.worldbank.org/v2/country/VNM/indicator/IT.NET.BBND.P2?format=json&source=2&date=2010%3A2026&per_page=100",
+  "sourcePage": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=VN",
+  "tableCode": "IT.NET.BBND.P2",
+  "notes": [
+    "Chỉ lấy các quan sát có giá trị do API công bố. Năm thiếu không được nội suy.",
+    "Phân loại CSA 2.1 do CT5K gán. WDI có thể hiệu chỉnh chuỗi lịch sử.",
+    "Định nghĩa gốc: Fixed broadband subscriptions refers to fixed subscriptions to high-speed access to the public Internet (a TCP/IP connection), at downstream speeds equal to, or greater than, 256 kbit/s. This includes cable modem, DSL, fiber-to-the-home/building, other fixed (wired)-broadband subscriptions, satellite broadband and terrestrial fixed wireless broadband. This total is measured irrespective of the method of payment. It excludes subscriptions that have access to data communications (including the Internet) via mobile-cellular networks. It should include fixed WiMAX and any other fixed wireless technologies. It includes both residential subscriptions and subscriptions for organizations.",
+    "Nguồn gốc của chỉ tiêu: World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU)"
+  ],
+  "publicNotes": [
+    "Dữ liệu công bố qua WDI; có thể được hiệu chỉnh. Năm không có số liệu được bỏ trống, không thay bằng 0."
+  ],
+  "columns": [
+    {
+      "key": "country",
+      "label": "Quốc gia",
+      "role": "dimension"
+    },
+    {
+      "key": "year",
+      "label": "Năm",
+      "role": "time"
+    },
+    {
+      "key": "value",
+      "label": "Thuê bao băng rộng cố định",
+      "role": "value"
+    },
+    {
+      "key": "sourceCell",
+      "label": "Mã quan sát nguồn",
+      "role": "source"
+    }
+  ],
+  "rowCount": 15,
+  "updated": "2026-11-11"
+}

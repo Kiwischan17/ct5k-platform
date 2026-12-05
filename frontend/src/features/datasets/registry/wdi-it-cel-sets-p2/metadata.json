@@ -1,0 +1,74 @@
+{
+  "id": "wdi-it-cel-sets-p2",
+  "title": "Thuê bao di động",
+  "description": "Thuê bao di động tại Việt Nam, dữ liệu WDI.",
+  "csaCodes": [
+    "508"
+  ],
+  "csaVersion": "2.1",
+  "topicPath": [],
+  "indicators": [
+    "Thuê bao di động"
+  ],
+  "geography": [
+    "Việt Nam"
+  ],
+  "frequency": "Hàng năm",
+  "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "source": "World Bank – World Development Indicators",
+  "sourceFile": "IT.CEL.SETS.P2",
+  "sheet": "IT.CEL.SETS.P2",
+  "unit": "Thuê bao/100 người",
+  "sourceUrl": "https://api.worldbank.org/v2/country/VNM/indicator/IT.CEL.SETS.P2?format=json&source=2&date=2010%3A2026&per_page=100",
+  "sourcePage": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2?locations=VN",
+  "tableCode": "IT.CEL.SETS.P2",
+  "notes": [
+    "Chỉ lấy các quan sát có giá trị do API công bố. Năm thiếu không được nội suy.",
+    "Phân loại CSA 2.1 do CT5K gán. WDI có thể hiệu chỉnh chuỗi lịch sử.",
+    "Định nghĩa gốc: Mobile cellular telephone subscriptions are subscriptions to a public mobile telephone service that provide access to the PSTN using cellular technology. The indicator includes (and is split into) the number of postpaid subscriptions, and the number of active prepaid accounts (i.e. that have been used during the last three months). The indicator applies to all mobile cellular subscriptions that offer voice communications. It excludes subscriptions via data cards or USB modems, subscriptions to public mobile data services, private trunked mobile radio, telepoint, radio paging and telemetry services.",
+    "Nguồn gốc của chỉ tiêu: World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU)"
+  ],
+  "publicNotes": [
+    "Dữ liệu công bố qua WDI; có thể được hiệu chỉnh. Năm không có số liệu được bỏ trống, không thay bằng 0."
+  ],
+  "columns": [
+    {
+      "key": "country",
+      "label": "Quốc gia",
+      "role": "dimension"
+    },
+    {
+      "key": "year",
+      "label": "Năm",
+      "role": "time"
+    },
+    {
+      "key": "value",
+      "label": "Thuê bao di động",
+      "role": "value"
+    },
+    {
+      "key": "sourceCell",
+      "label": "Mã quan sát nguồn",
+      "role": "source"
+    }
+  ],
+  "rowCount": 15,
+  "updated": "2026-11-11"
+}

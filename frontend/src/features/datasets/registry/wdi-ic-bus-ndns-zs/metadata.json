@@ -1,0 +1,73 @@
+{
+  "id": "wdi-ic-bus-ndns-zs",
+  "title": "Mật độ doanh nghiệp đăng ký mới",
+  "description": "Mật độ doanh nghiệp đăng ký mới tại Việt Nam, dữ liệu WDI.",
+  "csaCodes": [
+    "20203"
+  ],
+  "csaVersion": "2.1",
+  "topicPath": [],
+  "indicators": [
+    "Mật độ doanh nghiệp đăng ký mới"
+  ],
+  "geography": [
+    "Việt Nam"
+  ],
+  "frequency": "Hàng năm",
+  "years": [
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "source": "World Bank – World Development Indicators",
+  "sourceFile": "IC.BUS.NDNS.ZS",
+  "sheet": "IC.BUS.NDNS.ZS",
+  "unit": "Doanh nghiệp/1.000 người 15–64 tuổi",
+  "sourceUrl": "https://api.worldbank.org/v2/country/VNM/indicator/IC.BUS.NDNS.ZS?format=json&source=2&date=2010%3A2026&per_page=100",
+  "sourcePage": "https://data.worldbank.org/indicator/IC.BUS.NDNS.ZS?locations=VN",
+  "tableCode": "IC.BUS.NDNS.ZS",
+  "notes": [
+    "Chỉ lấy các quan sát có giá trị do API công bố. Năm thiếu không được nội suy.",
+    "Phân loại CSA 2.1 do CT5K gán. WDI có thể hiệu chỉnh chuỗi lịch sử.",
+    "Định nghĩa gốc: The number of newly registered firms with limited liability per 1,000 working-age people (ages 15-64) per calendar year.",
+    "Nguồn gốc của chỉ tiêu: Entrepreneurship Database, World Bank (WB), uri: https://www.worldbank.org/en/programs/entrepreneurship"
+  ],
+  "publicNotes": [
+    "Dữ liệu công bố qua WDI; có thể được hiệu chỉnh. Năm không có số liệu được bỏ trống, không thay bằng 0."
+  ],
+  "columns": [
+    {
+      "key": "country",
+      "label": "Quốc gia",
+      "role": "dimension"
+    },
+    {
+      "key": "year",
+      "label": "Năm",
+      "role": "time"
+    },
+    {
+      "key": "value",
+      "label": "Mật độ doanh nghiệp đăng ký mới",
+      "role": "value"
+    },
+    {
+      "key": "sourceCell",
+      "label": "Mã quan sát nguồn",
+      "role": "source"
+    }
+  ],
+  "rowCount": 14,
+  "updated": "2026-11-11"
+}
