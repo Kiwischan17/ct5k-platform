@@ -8,7 +8,7 @@ import './about.css';
 
 type Member={id:string;name:string;role:string;studentId?:string;photo?:string};
 const members:Member[]=[
- {id:'ky-quyen',name:'Lê Trương Kỳ Quyên',studentId:'K244131531',role:'Phát triển nội dung và nền tảng web'},
+ {id:'ky-quyen',name:'Lê Trương Kỳ Quyên',studentId:'K244131531',role:'Định hướng phát triển dự án, xây dựng nội dung và phát triển nền tảng web'},
  {id:'hoai-thi',name:'Nguyễn Thị Hoài Thi',role:'Phát triển nội dung và thiết kế bài trình bày'},
  {id:'thanh-tam',name:'Trương Thị Thanh Tâm',role:'Phát triển nội dung và thiết kế bài trình bày'},
  {id:'phuong-linh',name:'Phạm Lê Phương Linh',role:'Phát triển nội dung, cơ sở phương pháp và thuật toán SPI, chuẩn hóa trình bày'},
