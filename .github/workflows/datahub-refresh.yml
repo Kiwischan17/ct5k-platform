@@ -1,0 +1,34 @@
+name: DataHub WDI refresh
+on:
+  push:
+    branches: [feature/data-update]
+    paths:
+      - scripts/refresh_datahub_wdi.py
+      - scripts/datahub-wdi.json
+      - .github/workflows/datahub-refresh.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: datahub-refresh-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  fetch:
+    if: github.ref == 'refs/heads/feature/data-update'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch and validate WDI observations
+        run: python scripts/refresh_datahub_wdi.py
+      - name: Commit verified snapshots to data branch only
+        run: |
+          git config user.name "ct5k-data[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontend/src/features/datasets/registry/wdi-*
+          if git diff --cached --quiet; then echo "No data changes"; exit 0; fi
+          git commit -m "data: refresh validated World Bank WDI snapshots"
+          git push origin HEAD:feature/data-update

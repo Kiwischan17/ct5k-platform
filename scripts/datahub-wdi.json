@@ -1,0 +1,350 @@
+[
+  {
+    "code": "NY.GDP.MKTP.CD",
+    "title": "GDP theo giá hiện hành",
+    "unit": "USD",
+    "csa": "20101"
+  },
+  {
+    "code": "NY.GDP.MKTP.KD.ZG",
+    "title": "Tăng trưởng GDP thực",
+    "unit": "%",
+    "csa": "20101"
+  },
+  {
+    "code": "NY.GDP.PCAP.CD",
+    "title": "GDP bình quân đầu người",
+    "unit": "USD/người",
+    "csa": "20101"
+  },
+  {
+    "code": "NY.GDP.PCAP.KD.ZG",
+    "title": "Tăng trưởng GDP thực bình quân đầu người",
+    "unit": "%",
+    "csa": "20101"
+  },
+  {
+    "code": "NY.GNP.PCAP.CD",
+    "title": "GNI bình quân đầu người theo phương pháp Atlas",
+    "unit": "USD/người",
+    "csa": "20101"
+  },
+  {
+    "code": "NE.CON.PRVT.CD",
+    "title": "Chi tiêu tiêu dùng cuối cùng của hộ gia đình và tổ chức phi lợi nhuận phục vụ hộ gia đình",
+    "unit": "USD",
+    "csa": "20101"
+  },
+  {
+    "code": "NE.CON.PRVT.ZS",
+    "title": "Chi tiêu tiêu dùng cuối cùng của hộ gia đình và tổ chức phi lợi nhuận so với GDP",
+    "unit": "% GDP",
+    "csa": "20101"
+  },
+  {
+    "code": "NE.CON.PRVT.KD.ZG",
+    "title": "Tăng trưởng chi tiêu tiêu dùng thực của hộ gia đình và tổ chức phi lợi nhuận",
+    "unit": "%",
+    "csa": "20101"
+  },
+  {
+    "code": "NE.GDI.FTOT.ZS",
+    "title": "Tích lũy tài sản cố định gộp",
+    "unit": "% GDP",
+    "csa": "20101"
+  },
+  {
+    "code": "NE.GDI.TOTL.ZS",
+    "title": "Tích lũy tài sản gộp",
+    "unit": "% GDP",
+    "csa": "20101"
+  },
+  {
+    "code": "NE.CON.GOVT.ZS",
+    "title": "Chi tiêu tiêu dùng cuối cùng của chính phủ",
+    "unit": "% GDP",
+    "csa": "20101"
+  },
+  {
+    "code": "FP.CPI.TOTL.ZG",
+    "title": "Lạm phát theo chỉ số giá tiêu dùng",
+    "unit": "%",
+    "csa": "205"
+  },
+  {
+    "code": "FP.CPI.TOTL",
+    "title": "Chỉ số giá tiêu dùng (2010 = 100)",
+    "unit": "Chỉ số",
+    "csa": "205"
+  },
+  {
+    "code": "NY.GDP.DEFL.KD.ZG",
+    "title": "Lạm phát theo chỉ số giảm phát GDP",
+    "unit": "%",
+    "csa": "205"
+  },
+  {
+    "code": "SP.POP.TOTL",
+    "title": "Tổng dân số",
+    "unit": "Người",
+    "csa": "101"
+  },
+  {
+    "code": "SP.POP.GROW",
+    "title": "Tăng trưởng dân số",
+    "unit": "%",
+    "csa": "101"
+  },
+  {
+    "code": "SP.URB.TOTL.IN.ZS",
+    "title": "Tỷ lệ dân số thành thị",
+    "unit": "% dân số",
+    "csa": "101"
+  },
+  {
+    "code": "SP.RUR.TOTL.ZS",
+    "title": "Tỷ lệ dân số nông thôn",
+    "unit": "% dân số",
+    "csa": "101"
+  },
+  {
+    "code": "SP.POP.0014.TO.ZS",
+    "title": "Dân số từ 0 đến 14 tuổi",
+    "unit": "% dân số",
+    "csa": "101"
+  },
+  {
+    "code": "SP.POP.1564.TO.ZS",
+    "title": "Dân số từ 15 đến 64 tuổi",
+    "unit": "% dân số",
+    "csa": "101"
+  },
+  {
+    "code": "SP.POP.65UP.TO.ZS",
+    "title": "Dân số từ 65 tuổi trở lên",
+    "unit": "% dân số",
+    "csa": "101"
+  },
+  {
+    "code": "SP.POP.TOTL.FE.ZS",
+    "title": "Tỷ lệ dân số nữ",
+    "unit": "% dân số",
+    "csa": "101"
+  },
+  {
+    "code": "SP.DYN.LE00.IN",
+    "title": "Tuổi thọ kỳ vọng khi sinh",
+    "unit": "Năm",
+    "csa": "105"
+  },
+  {
+    "code": "SP.DYN.TFRT.IN",
+    "title": "Tổng tỷ suất sinh",
+    "unit": "Con/phụ nữ",
+    "csa": "101"
+  },
+  {
+    "code": "SL.TLF.CACT.ZS",
+    "title": "Tỷ lệ tham gia lực lượng lao động từ 15 tuổi (ước tính ILO)",
+    "unit": "%",
+    "csa": "103"
+  },
+  {
+    "code": "SL.UEM.TOTL.ZS",
+    "title": "Tỷ lệ thất nghiệp (ước tính ILO)",
+    "unit": "% lực lượng lao động",
+    "csa": "103"
+  },
+  {
+    "code": "SL.UEM.1524.ZS",
+    "title": "Tỷ lệ thất nghiệp thanh niên (ước tính ILO)",
+    "unit": "% lực lượng lao động 15–24 tuổi",
+    "csa": "103"
+  },
+  {
+    "code": "SL.EMP.TOTL.SP.ZS",
+    "title": "Tỷ lệ việc làm trên dân số từ 15 tuổi (ước tính ILO)",
+    "unit": "%",
+    "csa": "103"
+  },
+  {
+    "code": "SL.AGR.EMPL.ZS",
+    "title": "Việc làm trong nông nghiệp (ước tính ILO)",
+    "unit": "% tổng việc làm",
+    "csa": "103"
+  },
+  {
+    "code": "SL.IND.EMPL.ZS",
+    "title": "Việc làm trong công nghiệp (ước tính ILO)",
+    "unit": "% tổng việc làm",
+    "csa": "103"
+  },
+  {
+    "code": "SL.SRV.EMPL.ZS",
+    "title": "Việc làm trong dịch vụ (ước tính ILO)",
+    "unit": "% tổng việc làm",
+    "csa": "103"
+  },
+  {
+    "code": "SI.POV.GINI",
+    "title": "Chỉ số Gini",
+    "unit": "Chỉ số (0–100)",
+    "csa": "106"
+  },
+  {
+    "code": "SI.DST.FRST.20",
+    "title": "Tỷ trọng thu nhập hoặc tiêu dùng của nhóm 20% thấp nhất",
+    "unit": "%",
+    "csa": "106"
+  },
+  {
+    "code": "SI.DST.05TH.20",
+    "title": "Tỷ trọng thu nhập hoặc tiêu dùng của nhóm 20% cao nhất",
+    "unit": "%",
+    "csa": "106"
+  },
+  {
+    "code": "SI.POV.NAHC",
+    "title": "Tỷ lệ nghèo theo chuẩn quốc gia",
+    "unit": "% dân số",
+    "csa": "505"
+  },
+  {
+    "code": "SI.POV.DDAY",
+    "title": "Tỷ lệ nghèo theo chuẩn nghèo quốc tế của World Bank",
+    "unit": "% dân số",
+    "csa": "505"
+  },
+  {
+    "code": "NE.EXP.GNFS.CD",
+    "title": "Xuất khẩu hàng hóa và dịch vụ",
+    "unit": "USD",
+    "csa": "204"
+  },
+  {
+    "code": "NE.IMP.GNFS.CD",
+    "title": "Nhập khẩu hàng hóa và dịch vụ",
+    "unit": "USD",
+    "csa": "204"
+  },
+  {
+    "code": "NE.TRD.GNFS.ZS",
+    "title": "Độ mở thương mại",
+    "unit": "% GDP",
+    "csa": "204"
+  },
+  {
+    "code": "BX.KLT.DINV.WD.GD.ZS",
+    "title": "Đầu tư trực tiếp nước ngoài ròng vào Việt Nam",
+    "unit": "% GDP",
+    "csa": "20102"
+  },
+  {
+    "code": "BX.TRF.PWKR.DT.GD.ZS",
+    "title": "Kiều hối nhận được",
+    "unit": "% GDP",
+    "csa": "20102"
+  },
+  {
+    "code": "NV.AGR.TOTL.ZS",
+    "title": "Giá trị tăng thêm nông, lâm nghiệp và thủy sản",
+    "unit": "% GDP",
+    "csa": "20301"
+  },
+  {
+    "code": "NV.IND.TOTL.ZS",
+    "title": "Giá trị tăng thêm công nghiệp gồm xây dựng",
+    "unit": "% GDP",
+    "csa": "20303"
+  },
+  {
+    "code": "NV.IND.MANF.ZS",
+    "title": "Giá trị tăng thêm chế biến chế tạo",
+    "unit": "% GDP",
+    "csa": "20303"
+  },
+  {
+    "code": "NV.SRV.TOTL.ZS",
+    "title": "Giá trị tăng thêm dịch vụ",
+    "unit": "% GDP",
+    "csa": "20399"
+  },
+  {
+    "code": "IT.NET.USER.ZS",
+    "title": "Tỷ lệ dân số sử dụng Internet",
+    "unit": "% dân số",
+    "csa": "508"
+  },
+  {
+    "code": "IT.CEL.SETS.P2",
+    "title": "Thuê bao di động",
+    "unit": "Thuê bao/100 người",
+    "csa": "508"
+  },
+  {
+    "code": "IT.NET.BBND.P2",
+    "title": "Thuê bao băng rộng cố định",
+    "unit": "Thuê bao/100 người",
+    "csa": "508"
+  },
+  {
+    "code": "FD.AST.PRVT.GD.ZS",
+    "title": "Tín dụng khu vực tư nhân",
+    "unit": "% GDP",
+    "csa": "20104"
+  },
+  {
+    "code": "FR.INR.LEND",
+    "title": "Lãi suất cho vay",
+    "unit": "%",
+    "csa": "20104"
+  },
+  {
+    "code": "PA.NUS.FCRF",
+    "title": "Tỷ giá chính thức bình quân năm",
+    "unit": "VND/USD",
+    "csa": "20104"
+  },
+  {
+    "code": "IC.BUS.NDNS.ZS",
+    "title": "Mật độ doanh nghiệp đăng ký mới",
+    "unit": "Doanh nghiệp/1.000 người 15–64 tuổi",
+    "csa": "20203"
+  },
+  {
+    "code": "IC.BUS.NREG",
+    "title": "Số doanh nghiệp đăng ký mới (định nghĩa World Bank)",
+    "unit": "Doanh nghiệp",
+    "csa": "20203"
+  },
+  {
+    "code": "EG.ELC.ACCS.ZS",
+    "title": "Tỷ lệ dân số tiếp cận điện",
+    "unit": "% dân số",
+    "csa": "20302"
+  },
+  {
+    "code": "SE.TER.ENRR",
+    "title": "Tỷ lệ nhập học bậc đại học (gộp)",
+    "unit": "%",
+    "csa": "104"
+  },
+  {
+    "code": "SH.XPD.CHEX.GD.ZS",
+    "title": "Chi tiêu y tế hiện hành",
+    "unit": "% GDP",
+    "csa": "105"
+  },
+  {
+    "code": "ST.INT.ARVL",
+    "title": "Lượt khách du lịch quốc tế đến",
+    "unit": "Lượt",
+    "csa": "20305"
+  },
+  {
+    "code": "ST.INT.RCPT.CD",
+    "title": "Thu từ du lịch quốc tế",
+    "unit": "USD",
+    "csa": "20305"
+  }
+]
