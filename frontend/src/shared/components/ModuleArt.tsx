@@ -1,14 +1,13 @@
 import {useId} from 'react';
 import {usePreferences} from '../preferences/preferences';
-import {CapySticker,type CapyPose} from './CapyArt';
+import {CapyBrandSticker} from './CapyBrandSticker';
 type Kind='datahub'|'datalab'|'metriclab'|'news';
 // Original decorative illustrations; charts are not actual measurements.
 export default function ModuleArt({kind}:{kind:Kind}){
  const id=useId().replace(/[^a-zA-Z0-9_-]/g,''),g='paper'+id,b='blue'+id,f='shadow'+id;
  const paper='url(#'+g+')',blue='url(#'+b+')',shadow='url(#'+f+')';
  const {prefs}=usePreferences();
- const poses:Record<Kind,CapyPose>={datahub:'search',datalab:'laptop',metriclab:'shock',news:'news'};
- if(prefs.theme==='capypara')return <CapySticker pose={poses[kind]} animated className={'ct-editorial-art capy-module-art art-'+kind}/>;
+ if(prefs.theme==='capypara')return <CapyBrandSticker kind={kind} className={'ct-editorial-art capy-module-art art-'+kind}/>;
  return <svg className={'ct-editorial-art art-'+kind} viewBox="0 0 320 184" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" focusable="false">
  <defs><linearGradient id={g} x2="100%" y2="100%"><stop stopColor="var(--ct-panel,#fff)"/><stop offset="1" stopColor="var(--ct-active,#e7f0fa)"/></linearGradient><linearGradient id={b} x2="100%" y2="100%"><stop stopColor="var(--ct-light-accent,#60c1e5)"/><stop offset="1" stopColor="var(--ct-accent-solid,#005a9c)"/></linearGradient><filter id={f} x="-35%" y="-35%" width="180%" height="185%"><feDropShadow dx="0" dy="5" stdDeviation="6" floodColor="var(--ct-accent-solid,#005a9c)" floodOpacity=".13"/></filter></defs>
  {kind==='datahub'?<>
