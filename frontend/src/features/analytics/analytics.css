@@ -414,3 +414,25 @@
 .m2-table-context>button.danger{border-top:0;border-radius:5px;position:relative;margin-top:5px}
 .m2-table-context>button.danger::before{content:'';position:absolute;top:-4px;left:7px;right:7px;height:1px;background:#e6edf3}
 .m2-table-context>button.danger:hover,.m2-table-context>button.danger:focus-visible{background:#fbecef;color:#a52c34}
+
+/* Dialog sizes follow the task, rather than the width of the data workspace. */
+dialog.m2-workspace-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;max-width:calc(100vw - 32px);max-height:calc(100dvh - 40px);height:max-content;padding:0;border:1px solid #e1e8ef;border-radius:12px;box-shadow:0 20px 64px rgba(15,32,51,.18),0 4px 12px rgba(15,32,51,.07);text-align:left}
+dialog.m2-workspace-dialog::backdrop{background:rgba(15,23,42,.37)}
+dialog.m2-workspace-dialog.m2-dialog-compact{width:420px;min-width:0}
+dialog.m2-workspace-dialog.m2-dialog-form{width:540px;min-width:0}
+.m2-dialog-form>.m2-card,.m2-dialog-compact>.m2-card{margin:0;padding:22px 24px;background:white;box-shadow:none;border-radius:12px}
+.m2-dialog-form .m2-archive-form,.m2-dialog-compact .m2-archive-form{max-width:none;margin:0;padding:0}
+.m2-confirm-dialog{padding:24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.m2-confirm-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.m2-confirm-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fcebed;color:#b42332}
+.m2-confirm-icon>.glyph{font-size:23px}
+.m2-confirm-heading>.m2-icon-action{margin:-5px -5px 0 0;color:#64748b}
+.m2-confirm-dialog h3{margin:2px 0 0;color:#1b365d;font-size:18px;font-weight:600;line-height:1.35}
+.m2-confirm-dialog p{margin:0;font-size:13px;line-height:1.65;color:#526478;overflow-wrap:anywhere}
+.m2-confirm-dialog p strong{color:#233c56;font-weight:600}
+.m2-confirm-dialog .m2-error{color:#a52c34}
+.m2-confirm-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:10px}
+.m2-confirm-actions>.m2-btn{min-height:36px;padding:7px 16px;border-radius:6px;font-size:13px}
+.m2-confirm-actions>.m2-delete-confirm{background:#b42332!important;border-color:#b42332!important}
+.m2-confirm-actions>.m2-delete-confirm:hover:not(:disabled){background:#95212c!important;border-color:#95212c!important}
+@media(max-width:460px){.m2-confirm-dialog,.m2-dialog-form>.m2-card,.m2-dialog-compact>.m2-card{padding:18px}}
