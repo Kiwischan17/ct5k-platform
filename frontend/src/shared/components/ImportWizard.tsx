@@ -9,12 +9,12 @@ type CellPoint={row:number;col:number};
 const address=(r:ImportRange)=>columnName(r.firstCol)+r.header+':'+columnName(r.lastCol)+r.lastRow;
 const colNumber=(s:string)=>[...s.toUpperCase()].reduce((n,c)=>n*26+c.charCodeAt(0)-64,0);
 
-export default function ImportWizard({file,sourceLabel,initialSelection,onCancel,onImport}:{file:File;sourceLabel?:string;initialSelection?:NavigatorSelection;onCancel:()=>void;onImport:(frame:Frame,selection:NavigatorSelection)=>void}){
+export default function ImportWizard({file,sourceLabel,initialSelection,preloadedSheets,onCancel,onImport}:{file:File;sourceLabel?:string;initialSelection?:NavigatorSelection;preloadedSheets?:Sheet[];onCancel:()=>void;onImport:(frame:Frame,selection:NavigatorSelection)=>void}){
  const [sheets,setSheets]=useState<Sheet[]>([]),[idx,setIdx]=useState(0),[range,setRange]=useState<ImportRange|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(true),[raw,setRaw]=useState(true),[page,setPage]=useState(0),[rangeText,setRangeText]=useState('');
  const [drag,setDrag]=useState<{start:CellPoint;end:CellPoint}|null>(null);
  const dragRef=useRef<{start:CellPoint;end:CellPoint}|null>(null);
  const tableRef=useRef<HTMLDivElement>(null);
- useEffect(()=>{let alive=true;setLoading(true);setError('');loadSheets(file).then(ss=>{if(alive){const i=initialSelection&&ss[initialSelection.sheetIndex]?initialSelection.sheetIndex:0;setSheets(ss);setIdx(i);setRange(initialSelection&&i===initialSelection.sheetIndex?initialSelection.range:suggest(ss[i].rows));setPage(0)}}).catch(e=>{if(alive)setError(e instanceof Error?e.message:'Không đọc được tệp.')}).finally(()=>{if(alive)setLoading(false)});return()=>{alive=false}},[file,initialSelection]);
+ useEffect(()=>{let alive=true;setLoading(true);setError('');(preloadedSheets?Promise.resolve(preloadedSheets):loadSheets(file)).then(ss=>{if(alive){const i=initialSelection&&ss[initialSelection.sheetIndex]?initialSelection.sheetIndex:0;setSheets(ss);setIdx(i);setRange(initialSelection&&i===initialSelection.sheetIndex?initialSelection.range:suggest(ss[i].rows));setPage(0)}}).catch(e=>{if(alive)setError(e instanceof Error?e.message:'Không đọc được tệp.')}).finally(()=>{if(alive)setLoading(false)});return()=>{alive=false}},[file,initialSelection,preloadedSheets]);
  useEffect(()=>{const esc=(event:KeyboardEvent)=>{if(event.key==='Escape')onCancel()};window.addEventListener('keydown',esc);return()=>window.removeEventListener('keydown',esc)},[onCancel]);
  useEffect(()=>{if(range)setRangeText(address(range))},[range]);
  const sheet=sheets[idx],total=sheet?.rows.length??0,cols=useMemo(()=>sheet?width(sheet.rows):0,[sheet]);
