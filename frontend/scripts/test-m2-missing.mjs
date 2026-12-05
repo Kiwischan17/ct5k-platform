@@ -95,3 +95,16 @@ assert.equal(isSharedTable(scopedDraft,scopedArchive),false);
 assert.equal(canUseWorkspaceTable(scopedDraft,'viz',new Set(['draft-new'])),true);
 assert.equal(canUseWorkspaceTable({...scopedDraft,versionId:'saved-new'},'profile',scopedArchive),true);
 console.log('M2 scoped temporary tables tests passed');
+
+const reportTemplateCode=ts.transpileModule(fs.readFileSync(new URL('../src/features/analytics/reportTemplates.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+const {reportTemplates,applyReportTemplate,templateSize}=await import(urlOf(reportTemplateCode));
+assert.equal(reportTemplates.length,5);
+for(const t of reportTemplates){let total=0;for(const s of t.slots){assert.ok(s.width>=3&&s.width<=12);total+=s.width;if(total===12)total=0;else assert.ok(total<12)}assert.equal(total,0)}
+const reportItems=[{id:'one',frame,config:{type:'line',x:'c0',y:'c2'},width:6,height:330},{id:'two',frame,config:{type:'table'},width:12,height:330}];
+const arranged=applyReportTemplate('trend',reportItems);
+assert.equal(arranged[0].width,12);assert.equal(arranged[1].width,6);assert.equal(arranged[0].frame,reportItems[0].frame);assert.equal(arranged[0].config,reportItems[0].config);
+assert.deepEqual(arranged.map(v=>v.id),['one','two']);assert.equal(reportItems[0].width,6);
+assert.equal(templateSize('overview',1,reportItems[0]).width,4);
+assert.equal(templateSize('overview',100,reportItems[0]),reportItems[0]);
+assert.deepEqual(applyReportTemplate('',reportItems),reportItems);
+console.log('M2 dashboard template layout tests passed');

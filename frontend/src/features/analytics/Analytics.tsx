@@ -10,7 +10,7 @@ import {useSearchParams} from 'react-router-dom';
 import {Glyph,PageNav} from '../../shared/components/ui';
 import {provider,normalize,period} from '../datasets/dataSource';
 import type {Metadata,Observation} from '../datasets/dataSource';
-import {aggregate,canonicalCell,chooseWorkspaceTable,canUseWorkspaceTable,isSharedTable,distinct,duplicates,exportCSV,fmt,groups,histogram,infer,isMeasure,missing,numeric,periodIndex,parseCSV,profile,rowsToFrame,stats,transform,vals} from './engine';
+import {aggregate,canonicalCell,chooseWorkspaceTable,canUseWorkspaceTable,isSharedTable,distinct,duplicates,exportCSV,fmt,groups,histogram,infer,isMeasure,missing,numeric,parseCSV,profile,rowsToFrame,stats,transform,vals} from './engine';
 import type {Frame,Field,Step,Operation} from './engine';
 import {VisualStudio,Dashboard} from './VisualStudio';
 import {newVisual,visualTitle,type VisualObject} from './visuals';
