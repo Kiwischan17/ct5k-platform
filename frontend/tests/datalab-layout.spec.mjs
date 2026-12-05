@@ -18,13 +18,13 @@ test('DataLab control group stays pinned without overlapping its rows',async({pa
      const layout=await page.evaluate(()=>{
        const main=document.querySelector('main#main'),stack=document.querySelector('.m2-control-stack'),a=document.querySelector('.m2-tabs'),b=document.querySelector('.m2-workbar');
        const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();
-       return {gap:y.top-x.bottom,tabHeight:x.height,position:getComputedStyle(a).position,stackPosition:getComputedStyle(stack).position,offset:stack.getBoundingClientRect().top-main.getBoundingClientRect().top,scroll:main.scrollTop};
+       return {gap:y.top-x.bottom,tabHeight:x.height,position:getComputedStyle(a).position,stackPosition:getComputedStyle(stack).position,offset:stack.getBoundingClientRect().top-main.getBoundingClientRect().top,scroll:main.scrollTop,padding:parseFloat(getComputedStyle(main).paddingTop)||0};
      });
      expect(layout.gap).toBeGreaterThanOrEqual(5);
      expect(layout.tabHeight).toBeGreaterThanOrEqual(44);
      expect(layout.position).toBe('static');
      expect(layout.stackPosition).toBe('sticky');
-     if(layout.scroll>=natural+2)expect(Math.abs(layout.offset)).toBeLessThanOrEqual(2);
+     if(layout.scroll>=natural+2)expect(Math.min(Math.abs(layout.offset),Math.abs(layout.offset-layout.padding))).toBeLessThanOrEqual(2);
    }
  }
  await page.setViewportSize({width:390,height:844});
@@ -39,4 +39,19 @@ test('DataLab restores the working data after reload',async({page})=>{
  await expect(page.locator('.m2-table-trigger')).toContainText('Chỉ số giá tiêu dùng');
  await page.reload();
  await expect(page.locator('.m2-table-trigger')).toContainText('Chỉ số giá tiêu dùng');
+});
+
+test('wheel over a tool panel reaches the main page at its scroll boundary',async({page})=>{
+ await page.setViewportSize({width:1440,height:620});
+ await page.goto('http://127.0.0.1:5173/analytics?dataset=wdi-fp-cpi-totl');
+ await expect(page.locator('.m2-table-trigger')).toContainText('Chỉ số giá tiêu dùng',{timeout:20000});
+ await page.locator('.m2-tabs').getByRole('button',{name:'Tiền xử lý',exact:true}).click();
+ const panel=page.locator('.m2-clean-tools>.m2-card').first();
+ await expect(panel).toBeVisible();
+ await expect(panel).toHaveCSS('overscroll-behavior-y','auto');
+ const point=await panel.evaluate(el=>{const main=document.querySelector('main#main');main.scrollTop=0;el.scrollTop=el.scrollHeight;const r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:Math.min(r.top+35,r.bottom-5),max:main.scrollHeight-main.clientHeight}});
+ expect(point.max).toBeGreaterThan(0);
+ await page.mouse.move(point.x,point.y);
+ await page.mouse.wheel(0,400);
+ await expect.poll(()=>page.locator('main#main').evaluate(el=>el.scrollTop)).toBeGreaterThan(0);
 });

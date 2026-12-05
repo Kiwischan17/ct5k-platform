@@ -174,7 +174,7 @@
   .app-shell .m4-pane-body,
   .app-shell .m4-conversation,
   .app-shell .ct-import-table {
-    overscroll-behavior-y:contain;
+    overscroll-behavior-y:auto;
     scrollbar-gutter:stable;
   }
   .app-shell .m1-domain-card:hover,.app-shell .m1-topic-row:hover {transform:none;}
@@ -224,3 +224,9 @@
 
 /* Shared compact pagination controls */
 .ct-page-nav{display:inline-flex;align-items:center;gap:6px;flex:none;white-space:nowrap}.ct-page-number{min-width:44px;text-align:center;color:var(--ct-muted,#546b80);font:500 12px/1.4 var(--font-ui,Arial,sans-serif);font-variant-numeric:tabular-nums}.ct-page-nav .ct-page-arrow,.ds-pagination .ct-page-arrow{display:inline-grid;place-items:center;flex:none;width:32px;min-width:32px;height:32px;padding:0;border:1px solid #d4e2ed;border-radius:7px;color:var(--ct-text,#1b365d);background:var(--ct-panel,#fff)}.ct-page-arrow .glyph{font-size:20px;line-height:1}.ct-page-nav .ct-page-arrow:hover:not(:disabled),.ds-pagination .ct-page-arrow:hover:not(:disabled){background:var(--ct-active,#e7f0fa);color:var(--ct-accent-foreground,#005a9c);border-color:#b9d2e4}.ct-page-nav .ct-page-arrow:disabled,.ds-pagination .ct-page-arrow:disabled{opacity:.4;cursor:not-allowed}
+
+/* Scroll chains continue from ordinary panels to main at either vertical edge. */
+@media screen {
+ .ct5k-shell>main :is(.ds-table-scroll,.ev-table,.ev-ranking,.m1-explorer-options,.m2-table-scroll,.m2-profile-detail-body,.m2-source-panel,.m2-visual-inspector,.m2-visual-settings,.m2-report-sheet,.m2-dashboard-sheet,.m2-stats-controls,.m2-stats-output,.m2-clean-tools>.m2-card,.m2-clean-history>.m2-card,.m2-preview-grid>.m2-inspector,.m4-pane-body,.m4-conversation){overscroll-behavior-y:auto}
+ .ct5k-shell>main dialog[open],.ct5k-shell>main .ct-import-table,.ct5k-shell>main .m2-rec-body{overscroll-behavior-y:contain}
+}

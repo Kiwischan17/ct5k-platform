@@ -307,7 +307,7 @@
    max-height: calc(100dvh - 108px);
    overflow-y: auto;
    scrollbar-gutter: stable;
-   overscroll-behavior-y: contain;
+   overscroll-behavior-y: auto;
  }
 }
 
