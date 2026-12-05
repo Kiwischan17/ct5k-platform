@@ -17,6 +17,7 @@ export function cleanRich(html:string):string{
  if(safeColor(n.style.backgroundColor))e.style.backgroundColor=n.style.backgroundColor;
  const align=n.style.textAlign||n.getAttribute('align')||'';if(['left','right','center','justify'].includes(align))e.style.textAlign=align;
  if(/^(1|1\.15|1\.3|1\.5|1\.75|2)$/.test(n.style.lineHeight))e.style.lineHeight=n.style.lineHeight;
+ if(/^(P|H[1-4]|LI|BLOCKQUOTE|DIV)$/.test(n.tagName)){if(/^\d+(\.\d+)?px$/.test(n.style.marginLeft)&&parseFloat(n.style.marginLeft)<=192)e.style.marginLeft=n.style.marginLeft;for(const k of ['border','borderBottom'] as const){const v=n.style[k];if(/^(none|1px solid (#[0-9a-f]{6}|rgb\(\d+, \d+, \d+\)))$/i.test(v))e.style[k]=v}}
  n.childNodes.forEach(c=>copy(c,e));parent.append(e)
  }
  doc.body.childNodes.forEach(n=>copy(n,out));return out.innerHTML

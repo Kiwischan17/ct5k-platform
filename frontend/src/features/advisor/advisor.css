@@ -312,3 +312,20 @@
 .m4-report-dialog .m4-document.m4-report-format{margin:16px auto;width:min(calc(100% - 24px),var(--report-width));min-height:var(--report-height)}
 @media(max-width:700px){.m4-report-dialog .m4-format-only{position:relative}.m4-report-dialog .m4-document.m4-report-format{min-height:600px}}
 @media print{.m4-format-only{display:none!important}}
+
+/* Editable point-size dropdown: an input and explicit list, preserving the editor selection. */
+.m4-format-only .m4-size-combo{position:relative;display:flex;align-items:center;width:62px;height:25px;flex:none;border:1px solid var(--ct-border);background:var(--ct-panel);border-radius:3px}
+.m4-format-only .m4-size-combo input{width:39px;min-width:0;height:23px;border:0;background:transparent;color:inherit;padding:2px 4px;outline:none;font:12px var(--font-ui)}
+.m4-format-only .m4-size-combo>button{border:0;border-left:1px solid var(--ct-border);background:transparent;color:inherit;padding:0;display:grid;place-items:center;width:21px;height:23px}
+.m4-format-only .m4-size-combo:focus-within{border-color:var(--ct-accent-foreground)}
+.m4-format-only .m4-size-options,.m4-format-only .m4-ribbon-menu>div{position:absolute;top:100%;left:0;min-width:100%;max-height:230px;overflow:auto;background:var(--ct-panel,#fff);border:1px solid var(--ct-border);box-shadow:0 5px 14px #14273f25;z-index:12;padding:3px}
+.m4-format-only .m4-size-options button,.m4-format-only .m4-ribbon-menu>div button{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--ct-text);padding:4px 8px;white-space:nowrap;font:12px var(--font-ui)}
+.m4-format-only .m4-size-options button:hover,.m4-format-only .m4-size-options button[aria-selected=true],.m4-format-only .m4-ribbon-menu>div button:hover{background:var(--ct-active)}
+.m4-format-only .m4-ribbon-menu{position:relative}
+.m4-format-only .m4-ribbon-menu summary{display:flex;align-items:center;gap:0;height:25px;list-style:none;cursor:pointer;padding:2px;color:var(--ct-text)}
+.m4-format-only .m4-ribbon-menu summary::-webkit-details-marker{display:none}
+.m4-format-only .m4-ribbon-menu summary[aria-disabled=true]{opacity:.4;cursor:default}
+.m4-format-only .m4-ribbon-menu summary .glyph{font-size:17px}
+.m4-format-only .m4-ribbon-menu summary .glyph:last-child{font-size:13px}
+.m4-format-only .m4-ribbon-groups{overflow:visible;flex-wrap:wrap;gap:5px 0}
+.m4-format-only .m4-ribbon-group{min-height:91px}
