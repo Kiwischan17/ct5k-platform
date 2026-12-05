@@ -12,4 +12,5 @@ import './features/analytics/analytics.css';
 import 'material-symbols/rounded.css';
 import './shared/preferences/theme.css';
 import './shared/styles/visual-refresh.css';
+import './features/analytics/workspace-layout.css';
 createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter><PreferencesProvider><App/></PreferencesProvider></BrowserRouter></React.StrictMode>);

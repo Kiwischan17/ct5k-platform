@@ -174,10 +174,10 @@
  .m2-viewport-workspace>.m2-heading{min-height:0;padding:4px 10px;margin:0;border:0;background:transparent;gap:8px;flex:none}
  .m2-viewport-workspace>.m2-heading h1{font-size:19px;margin:0;line-height:1.2}
  .m2-viewport-workspace>.m2-heading .m2-heading-icon{width:26px;height:26px;border-radius:6px}.m2-viewport-workspace>.m2-heading .glyph{font-size:19px}
- .m2-viewport-workspace>.m2-tabs{grid-template-columns:repeat(6,minmax(0,1fr));margin:0;padding:3px;flex:none;border-radius:8px}
- .m2-viewport-workspace>.m2-tabs button{min-height:35px;padding:6px;justify-content:center;gap:5px}.m2-viewport-workspace>.m2-tabs .glyph{font-size:18px}
- .m2-viewport-workspace>.m2-workbar{margin:0;padding:6px 9px;gap:6px;flex:none;border-radius:8px}
- .m2-viewport-workspace>.m2-workbar .m2-current{min-width:200px}.m2-viewport-workspace>.m2-workbar .m2-current>span{display:grid;grid-template-columns:minmax(90px,.6fr) minmax(160px,1fr);gap:2px 8px;align-items:center}.m2-viewport-workspace>.m2-workbar .m2-current small{grid-column:1}.m2-viewport-workspace>.m2-workbar .m2-current strong{grid-column:1;grid-row:2;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:100%}.m2-viewport-workspace>.m2-workbar .m2-table-choice{grid-row:1/3;grid-column:2;margin:0}.m2-viewport-workspace>.m2-workbar .m2-table-rename-form,.m2-viewport-workspace>.m2-workbar .m2-current-snapshot{grid-column:1/-1}.m2-viewport-workspace>.m2-workbar .m2-btn{min-height:30px;padding:5px 7px;font-size:11px}
+ .m2-viewport-workspace>.m2-control-stack>.m2-tabs{grid-template-columns:repeat(6,minmax(0,1fr));margin:0;padding:3px;flex:none;border-radius:8px}
+ .m2-viewport-workspace>.m2-control-stack>.m2-tabs button{min-height:35px;padding:6px;justify-content:center;gap:5px}.m2-viewport-workspace>.m2-control-stack>.m2-tabs .glyph{font-size:18px}
+ .m2-viewport-workspace>.m2-control-stack>.m2-workbar{margin:0;padding:6px 9px;gap:6px;flex:none;border-radius:8px}
+ .m2-viewport-workspace>.m2-control-stack>.m2-workbar .m2-current{min-width:200px}.m2-viewport-workspace>.m2-control-stack>.m2-workbar .m2-current>span{display:grid;grid-template-columns:minmax(90px,.6fr) minmax(160px,1fr);gap:2px 8px;align-items:center}.m2-viewport-workspace>.m2-control-stack>.m2-workbar .m2-current small{grid-column:1}.m2-viewport-workspace>.m2-control-stack>.m2-workbar .m2-current strong{grid-column:1;grid-row:2;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:100%}.m2-viewport-workspace>.m2-control-stack>.m2-workbar .m2-table-choice{grid-row:1/3;grid-column:2;margin:0}.m2-viewport-workspace>.m2-control-stack>.m2-workbar .m2-table-rename-form,.m2-viewport-workspace>.m2-control-stack>.m2-workbar .m2-current-snapshot{grid-column:1/-1}.m2-viewport-workspace>.m2-control-stack>.m2-workbar .m2-btn{min-height:30px;padding:5px 7px;font-size:11px}
  .m2-viewport-workspace>.m2-result-bar{padding:4px 8px;flex:none}.m2-viewport-workspace>.m2-error{margin:0;flex:none;max-height:60px;overflow:auto}
  .m2-workspace-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
  .m2-workspace-body>.m2-start{height:100%;min-height:0;overflow:auto}
@@ -269,10 +269,10 @@
  .m2-shell.ct5k-shell>main{overflow:auto;padding:8px 12px;scrollbar-gutter:stable}
  .m2-viewport-workspace{height:100%;min-height:620px;gap:6px}
  .m2-viewport-workspace>.m2-heading{padding:2px 4px;min-height:28px}
- .m2-viewport-workspace>.m2-tabs{position:static;z-index:auto;background:var(--ct-panel,#fff)}
- .m2-viewport-workspace>.m2-tabs button{min-height:32px;padding:4px 6px;white-space:nowrap}
- .m2-viewport-workspace>.m2-workbar.m2-compact-workbar{padding:4px 8px;position:relative;gap:6px}
- .m2-viewport-workspace>.m2-workbar .m2-current{min-width:0}
+ .m2-viewport-workspace>.m2-control-stack>.m2-tabs{position:static;z-index:auto;background:var(--ct-panel,#fff)}
+ .m2-viewport-workspace>.m2-control-stack>.m2-tabs button{min-height:32px;padding:4px 6px;white-space:nowrap}
+ .m2-viewport-workspace>.m2-control-stack>.m2-workbar.m2-compact-workbar{padding:4px 8px;position:relative;gap:6px}
+ .m2-viewport-workspace>.m2-control-stack>.m2-workbar .m2-current{min-width:0}
  .m2-workspace-body{flex:1 0 420px;min-height:420px;overflow:auto;overscroll-behavior:auto}
  .m2-workspace-body>.m2-dashboard-workspace{height:100%;min-height:420px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:6px;align-content:stretch}
  .m2-dashboard-workspace>.m2-report-layout{grid-template-rows:minmax(0,1fr);height:100%;min-height:0;align-items:stretch}
@@ -489,8 +489,8 @@ dialog.m2-workspace-dialog.m2-dialog-form{width:540px;min-width:0}
 @media screen{
 .m2-shell.ct5k-shell>main{overflow:auto;overscroll-behavior:auto;scroll-behavior:auto;scroll-padding-top:12px}
 .m2-shell .m2-viewport-workspace{height:auto;min-height:0;overflow:visible}
-.m2-shell .m2-viewport-workspace>.m2-tabs{position:static;top:auto;z-index:auto;flex:none}
-.m2-shell .m2-viewport-workspace>.m2-workbar{position:relative;top:auto;z-index:10;flex:none;overflow:visible}
+.m2-shell .m2-viewport-workspace>.m2-control-stack>.m2-tabs{position:static;top:auto;z-index:auto;flex:none}
+.m2-shell .m2-viewport-workspace>.m2-control-stack>.m2-workbar{position:relative;top:auto;z-index:10;flex:none;overflow:visible}
 .m2-shell .m2-workspace-body{position:relative;z-index:0;flex:0 0 auto;height:auto;min-height:0;overflow:visible}
 .m2-shell .m2-visual-toolbar,.m2-shell .m2-dashboard-workspace .m2-visual-toolbar{position:relative;top:auto;z-index:3;flex:none}
 .m2-shell .m2-workspace-body :is(.m2-table-scroll,.m2-report-sheet,.m2-visual-settings,.m2-clean-tools>.m2-card,.m2-clean-history>.m2-card,.m2-profile-detail-body,.m2-source-panel,.m2-stats-controls>.m2-card){overscroll-behavior-y:auto}
