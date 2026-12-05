@@ -10,7 +10,7 @@ export const visualGroups=[
  ['Báo cáo', [['kpi','pin','Thẻ chỉ tiêu'],['table','table_view','Bảng'],['matrix','table_chart','Ma trận']]]
 ] as const;
 export const visualTypes:ReadonlyArray<readonly [string,string,string]>=visualGroups.flatMap<readonly [string,string,string]>(([,items])=>[...items]);
-export type VisualConfig=ChartConfig&{y2:string;size:string;close:string;low:string;high:string;order:string;filterKey:string;filterValue:string};
+export type VisualConfig=ChartConfig&{y2:string;size:string;close:string;low:string;high:string;order:string;filterKey:string;filterValue:string;selectedGroups?:string[]};
 export type VisualObject={id:string;frame:Frame;config:VisualConfig;width:number;height:number;versionId?:string;versionLabel?:string;origin?:'profile'|'clean'|'stats'|'viz';methodNote?:string};
 export type VisualResult={kind:'error';message:string}|{kind:'chart';option:EChartsOption}|{kind:'table';headers:string[];rows:unknown[][]}|{kind:'metric';value:number|null};
 export const visualMethods=[['none','Không tổng hợp'],['sum','Tổng'],['mean','Trung bình'],['median','Trung vị'],['count','Đếm giá trị số'],['min','Nhỏ nhất'],['max','Lớn nhất']] as const;
@@ -34,7 +34,7 @@ export const usesY=(t:string)=>t!=='table';
 export const usesMethod=(t:string)=>!['table','histogram','boxplot','scatter','bubble','candle'].includes(t);
 export const usesGroup=(t:string)=>!['pie','donut','funnel','histogram','kpi','table','candle','waterfall','combo'].includes(t);
 export function changeVisualType(f:Frame,c:VisualConfig,type:string):VisualConfig{
- const next={...c,type};
+ const next={...c,type,selectedGroups:usesGroup(type)?c.selectedGroups:undefined};
  if(!usesGroup(type))next.group='';
  if(['scatter','bubble'].includes(type)&&(!f.fields.some(x=>x.key===next.x&&isMeasure(x))||next.x===next.y))next.x=f.fields.find(x=>isMeasure(x)&&x.key!==next.y)?.key??'';
  if(!usesX(type))next.x='';
@@ -43,7 +43,7 @@ export function changeVisualType(f:Frame,c:VisualConfig,type:string):VisualConfi
  return next;
 }
 export function filteredFrame(f:Frame,c:VisualConfig):Frame{
- return c.filterKey&&c.filterValue!==''?{...f,rows:f.rows.filter(r=>String(r[c.filterKey]??'')===c.filterValue)}:f;
+ const filter=!!c.filterKey&&c.filterValue!=='',select=usesGroup(c.type)&&!!c.group&&c.selectedGroups!==undefined;if(!filter&&!select)return f;const groups=new Set(c.selectedGroups??[]);return {...f,rows:f.rows.filter(r=>(!filter||String(r[c.filterKey]??'')===c.filterValue)&&(!select||groups.has(groupLabel(r[c.group]))))};
 }
 export function visualTitle(f:Frame,c:VisualConfig){
  if(c.title.trim())return c.title.trim();
@@ -72,7 +72,7 @@ export function buildVisual(frame:Frame,c:VisualConfig):VisualResult{
  if(['line','area','stackarea','combo','candle'].includes(t)&&!ordered(fields.find(x=>x.key===c.x)))return fail('Chọn biến thời gian hoặc biến số có thứ tự.');
  const values=f.rows.map(r=>numeric(r[c.y])).filter((v):v is number=>v!==null);
  if(!values.length)return fail('Không có giá trị số hợp lệ.');
- const base={animationDuration:200,color:[c.color,...palette.filter(x=>x!==c.color)],tooltip:{trigger:'axis',confine:true},legend:{show:c.legend&&!!c.group,bottom:0,type:'scroll'},grid:{left:18,right:24,top:35,bottom:45,containLabel:true},textStyle:{fontFamily:'Roboto, sans-serif'}};
+ const base={animationDuration:200,color:[c.color,...palette.filter(x=>x!==c.color),...['#E07A35','#2D9CDB','#7A5195','#B54764','#397D54','#CC9B23','#5B6F8C','#C46C9A','#2B8F9E','#805B45','#7B9E2C','#C4514A','#5271C4','#3B7C85','#A56B9D','#9A873B'].filter(x=>x!==c.color)],tooltip:{trigger:'axis',confine:true},legend:{show:c.legend&&!!c.group,bottom:0,type:'scroll'},grid:{left:18,right:24,top:35,bottom:45,containLabel:true},textStyle:{fontFamily:'Roboto, sans-serif'}};
  if(t==='kpi'){if(c.method==='none'&&values.length!==1)return fail('Chọn phép tổng hợp cho thẻ chỉ tiêu.');const value=c.method==='none'?values[0]:aggregate(values,c.method);return finite(value)?{kind:'metric',value}:fail('Không tính được chỉ tiêu hữu hạn.')}
  if(['histogram','boxplot'].includes(t)){if(t==='boxplot'&&c.group&&new Set(f.rows.map(r=>r[c.group])).size>60)return fail('Tối đa 60 nhóm cho biểu đồ hộp.');return chart({...chartOption(f,{...c,title:''}),toolbox:{show:false}})}
  if(['scatter','bubble'].includes(t)){
@@ -94,12 +94,12 @@ export function buildVisual(frame:Frame,c:VisualConfig):VisualResult{
  const cats=sortedCats(f.rows.map(r=>groupLabel(r[c.x])),c);
  const gs=usesGroup(t)&&c.group?[...new Set(f.rows.map(r=>groupLabel(r[c.group])))]:['Toàn bộ'];
  if(cats.length> (t==='matrix'||t==='heatmap'?100:250))return fail('Quá nhiều danh mục. Hãy lọc dữ liệu.');
- if(gs.length>(t==='matrix'||t==='heatmap'?50:20))return fail('Quá nhiều nhóm. Hãy lọc dữ liệu.');
+ const groupLimit=['line','area','stackarea'].includes(t)?60:t==='matrix'||t==='heatmap'?50:20;if(gs.length>groupLimit)return fail('Có '+gs.length+' nhóm; tối đa '+groupLimit+'. Chọn nhóm cần hiển thị trong phần Chuỗi / phân nhóm.');
  if(t==='combo'&&(!num(c.y2)||c.y2===c.y))return fail('Chọn biến cho đường khác biến cho cột.');
  const index=new Map<string,number[]>(),second=new Map<string,number[]>();
  for(const r of f.rows){const k=JSON.stringify([groupLabel(r[c.x]),usesGroup(t)&&c.group?groupLabel(r[c.group]):'Toàn bộ']);const n=numeric(r[c.y]);if(!index.has(k))index.set(k,[]);if(n!==null)index.get(k)!.push(n);if(t==='combo'){const n2=numeric(r[c.y2]);if(!second.has(k))second.set(k,[]);if(n2!==null)second.get(k)!.push(n2)}}
  const reduce=(a:number[])=>c.method==='none'?(a.length===1?a[0]:null):a.length?aggregate(a,c.method):null;
- if(c.method==='none'&&[...index.values(),...second.values()].some(a=>a.length>1))return fail('Nhiều giá trị trên cùng một điểm. Chọn bộ lọc, phân nhóm hoặc phép tổng hợp.');
+ if(c.method==='none'&&[...index.values(),...second.values()].some(a=>a.length>1))return fail(c.group?'Có nhiều giá trị cho cùng một tổ hợp trục X và nhóm. Lọc thêm hoặc chọn phép tổng hợp phù hợp.':'Có nhiều giá trị trên mỗi điểm trục X. Chọn Chuỗi / phân nhóm (ví dụ Ngành kinh tế) hoặc phép tổng hợp phù hợp.');
  let series=gs.map(name=>({name,values:cats.map(x=>reduce(index.get(JSON.stringify([x,name]))??[]))}));
  const all=series.flatMap(s=>s.values).filter((v):v is number=>v!==null);
  if(!all.length||all.some(x=>!Number.isFinite(x)))return fail('Không có kết quả tổng hợp hữu hạn.');
@@ -128,7 +128,7 @@ export function buildVisual(frame:Frame,c:VisualConfig):VisualResult{
  const category={type:'category',data:cats,inverse:horizontal,axisLabel:{hideOverlap:true,width:horizontal?170:95,overflow:'truncate'},name:horizontal?c.yTitle:c.xTitle};
  const valueAxis={type:'value',name:horizontal?c.xTitle:c.yTitle,max:percent?100:undefined,axisLabel:{formatter:percent?(v:number)=>fmt(v)+'%':compact}};
  const zoom=cats.length>(horizontal?12:20);
- const entries=series.map(s=>({name:s.name,type:line?'line':'bar',stack:stack?'total':undefined,areaStyle:['area','stackarea'].includes(t)?{opacity:.45}:undefined,showSymbol:cats.length<40,barMaxWidth:40,data:s.values,label:{show:c.labels,position:horizontal?'right':'top'}}));
+ const entries=series.map((s,i)=>({name:s.name,type:line?'line':'bar',connectNulls:false,lineStyle:line?{type:(['solid','dashed','dotted'] as const)[Math.floor(i/23)%3]}:undefined,stack:stack?'total':undefined,areaStyle:['area','stackarea'].includes(t)?{opacity:.45}:undefined,showSymbol:cats.length<40,barMaxWidth:40,data:s.values,label:{show:c.labels,position:horizontal?'right':'top'}}));
  if(t==='combo'){
   const other=cats.map(x=>reduce(second.get(JSON.stringify([x,'Toàn bộ']))??[]));
   if(!other.some(finite)||other.some(v=>v!==null&&!Number.isFinite(v)))return fail('Không có giá trị hợp lệ cho đường.');
