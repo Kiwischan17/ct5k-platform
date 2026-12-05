@@ -3,7 +3,7 @@ import type {ReportTableSelection,ReportFilter} from './reportTableFilters';
 import type {ReportComposition} from './reportComposition';
 import type {ReportPosition} from './reportLayout';
 import {chartOption,initialChart,palette,type ChartConfig} from './charts';
-import {aggregate,groupLabel,fmt,isMeasure,missing,numeric,periodIndex,type Frame,type Field} from './engine';
+import {aggregate,groupLabel,fmt,isMeasure,isNumericPredictor,missing,numeric,periodIndex,type Frame,type Field} from './engine';
 
 export const visualGroups=[
  ['So sánh', [['bar','bar_chart','Cột đơn'],['groupbar','bar_chart_4_bars','Cột nhóm'],['stackbar','stacked_bar_chart','Cột chồng'],['percentbar','stacked_bar_chart','Cột 100%'],['horizontal','align_horizontal_left','Thanh ngang'],['grouph','align_horizontal_left','Thanh nhóm'],['stackh','stacked_bar_chart','Thanh chồng'],['percenth','stacked_bar_chart','Thanh 100%']]],
@@ -40,7 +40,7 @@ export const usesGroup=(t:string)=>!['pie','donut','funnel','histogram','kpi','t
 export function changeVisualType(f:Frame,c:VisualConfig,type:string):VisualConfig{
  const next={...c,type,selectedGroups:usesGroup(type)?c.selectedGroups:undefined};
  if(!usesGroup(type))next.group='';
- if(['scatter','bubble'].includes(type)&&(!f.fields.some(x=>x.key===next.x&&isMeasure(x))||next.x===next.y))next.x=f.fields.find(x=>isMeasure(x)&&x.key!==next.y)?.key??'';
+ if(['scatter','bubble'].includes(type)&&(!f.fields.some(x=>x.key===next.x&&isNumericPredictor(x,f))||next.x===next.y))next.x=f.fields.find(x=>isNumericPredictor(x,f)&&x.key!==next.y)?.key??'';
  if(!usesX(type))next.x='';
  else if(!next.x)next.x=defaultVisual(f).x;
  if(type==='candle')next.method='none';
@@ -80,7 +80,7 @@ export function buildVisual(frame:Frame,c:VisualConfig):VisualResult{
  if(t==='kpi'){if(c.method==='none'&&values.length!==1)return fail('Chọn phép tổng hợp cho thẻ chỉ tiêu.');const value=c.method==='none'?values[0]:aggregate(values,c.method);return finite(value)?{kind:'metric',value}:fail('Không tính được chỉ tiêu hữu hạn.')}
  if(['histogram','boxplot'].includes(t)){if(t==='boxplot'&&c.group&&new Set(f.rows.map(r=>r[c.group])).size>60)return fail('Tối đa 60 nhóm cho biểu đồ hộp.');return chart({...chartOption(f,{...c,title:''}),toolbox:{show:false}})}
  if(['scatter','bubble'].includes(t)){
-  if(!num(c.x)||c.x===c.y)return fail('Chọn hai biến số khác nhau.');
+  if(!fields.some(x=>x.key===c.x&&isNumericPredictor(x,f))||c.x===c.y)return fail('Chọn hai biến số khác nhau.');
   if(t==='bubble'&&(!num(c.size)||c.size===c.x||c.size===c.y))return fail('Chọn biến kích thước thứ ba.');
   if(t==='bubble'&&f.rows.some(r=>{const v=numeric(r[c.size]);return v!==null&&v<0}))return fail('Kích thước bong bóng phải không âm.');
   const sets=new Map<string,number[][]>();let max=0;

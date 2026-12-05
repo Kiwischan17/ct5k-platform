@@ -6,9 +6,10 @@ export type Field=Column & {kind:Kind;semanticType?:SemanticType;analysisRole?:A
 export const isMeasure=(c:Field)=>c.kind==='number'&&(c.analysisRole?c.analysisRole==='measure':!['time','unit','status','source'].includes(c.role)&&!['date','period'].includes(c.semanticType??'')&&!/^(nam|year|month|quarter|date|time|thang|quy|ngay|ky|period|stt|id|code|ma)$/.test(c.label.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase().trim()));
 export type Frame={name:string;source:string;fields:Field[];rows:Observation[];notes:string[];metadata?:Metadata};
 export function chooseWorkspaceTable<T extends string>(selection:Partial<Record<T,number>>,tool:T,index:number):Partial<Record<T,number>>{return {...selection,[tool]:index}}
-export type Step={label:string;frame:Frame;versionId?:string;parentIndex?:number;operation?:Operation;tableName?:string;workspaceOwner?:string;sharedInput?:boolean};
+export type Step={label:string;frame:Frame;versionId?:string;parentIndex?:number;operation?:Operation;tableName?:string;workspaceOwner?:string;sharedInput?:boolean;schemaRevision?:boolean};
 export function isSharedTable(step:Step|undefined,savedIds:ReadonlySet<string>):boolean{return !!step&&(step.sharedInput===true||!!step.versionId&&savedIds.has(step.versionId))}
 export function canUseWorkspaceTable(step:Step|undefined,tool:string,savedIds:ReadonlySet<string>):boolean{return !!step&&(isSharedTable(step,savedIds)||step.workspaceOwner===tool)}
+export function isSupersededSchema(history:Step[],index:number):boolean{return history.some(s=>s.schemaRevision===true&&s.parentIndex===index)}
 // Shared missing-value policy. Ambiguous codes (NA, -, ..., 999, 0) require an explicit conversion.
 const missingTokens=new Set(['n/a','#n/a','nan','null','<na>']);
 export const missing=(v:Cell|undefined)=>v==null||typeof v==='number'&&Number.isNaN(v)||typeof v==='string'&&(!v.trim()||missingTokens.has(v.trim().toLowerCase()));
@@ -17,6 +18,7 @@ export const spreadsheetError=(v:Cell|undefined)=>typeof v==='string'&&/^#(?:DIV
 export function canonicalCell(v:unknown):Cell{if(v==null)return null;if(typeof v==='number')return Number.isNaN(v)?null:Number.isFinite(v)?v:String(v);if(typeof v==='boolean')return v;return String(v)}
 
 export function numeric(v:Cell|undefined):number|null{if(missing(v)||typeof v==='boolean')return null;if(typeof v==='string'&&!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(v.trim()))return null;const n=typeof v==='number'?v:Number(String(v).trim());return Number.isFinite(n)?n:null}
+export function isNumericPredictor(c:Field,f:Frame):boolean{if(isMeasure(c))return true;const time=c.analysisRole?c.analysisRole==='time':c.role==='time'||/^(nam|year)$/.test(c.label.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim());return time&&f.rows.some(r=>numeric(r[c.key])!==null)}
 export const fmt=(v:unknown)=>typeof v==='number'?new Intl.NumberFormat('vi-VN',{maximumFractionDigits:4}).format(v):missing(typeof v==='string'||typeof v==='number'||typeof v==='boolean'||v==null?v as Cell|undefined:String(v))?'-':String(v);
 export const vals=(f:Frame,key:string)=>f.rows.map(r=>numeric(r[key])).filter((n):n is number=>n!==null);
 export function infer(rows:Observation[],key:string):Kind{const a=rows.map(r=>r[key]).filter(v=>!missing(v)&&!spreadsheetError(v));return a.length&&a.every(v=>typeof v==='boolean')?'boolean':a.length&&a.every(v=>numeric(v)!==null)?'number':'text'}

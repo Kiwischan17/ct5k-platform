@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import ts from 'typescript';
 const code=ts.transpileModule(fs.readFileSync(new URL('../src/features/analytics/engine.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
-const {missing,canonicalCell,rowsToFrame,profile,transform,stats,vals,numeric,periodIndex,growthRate,groups,chooseWorkspaceTable,isSharedTable,canUseWorkspaceTable}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+const {missing,canonicalCell,rowsToFrame,profile,transform,stats,vals,numeric,periodIndex,growthRate,groups,chooseWorkspaceTable,isSharedTable,canUseWorkspaceTable,isNumericPredictor,isSupersededSchema}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
 for(const x of [null,undefined,'','   ','N/A',' #N/A ','NaN',NaN,'NULL','<NA>'])assert.equal(missing(x),true,String(x));
 for(const x of [0,'0',false,'false','NA','-','...',999,-999,'#DIV/0!',Infinity])assert.equal(missing(x),false,String(x));
 assert.equal(canonicalCell('N/A'),'N/A');
@@ -214,3 +214,9 @@ const clamped=positionReportItem(freeItems[0],[],100,-100);assert.deepEqual(clam
 const added=appendReportItem(freeItems,{...reportItems[0],id:'new'});assert.ok(added.reportPosition.y>=freeItems[1].reportPosition.y+reportHeight(freeItems[1]));
 assert.equal(applyReportTemplate('overview',freeItems)[0].reportPosition,undefined);
 console.log('M2 free dashboard positioning tests passed');
+
+// Numeric years are valid predictors without changing their semantic role.
+const yearFrame=rowsToFrame('Doanh nghiệp','CSV',[['Năm','Số doanh nghiệp','Mã'],['2020',100,1],['2021',125,2],['2022',150,3]]);
+yearFrame.fields[0]={...yearFrame.fields[0],kind:'text',analysisRole:'time',semanticType:'period'};yearFrame.fields[2]={...yearFrame.fields[2],analysisRole:'identifier'};
+assert.equal(isNumericPredictor(yearFrame.fields[0],yearFrame),true);assert.equal(isNumericPredictor(yearFrame.fields[1],yearFrame),true);assert.equal(isNumericPredictor(yearFrame.fields[2],yearFrame),false);
+const schemaHistory=[{frame:yearFrame,sharedInput:true},{frame:yearFrame,parentIndex:0,schemaRevision:true,sharedInput:true}];assert.equal(isSupersededSchema(schemaHistory,0),true);assert.equal(isSupersededSchema(schemaHistory,1),false);assert.equal(canUseWorkspaceTable(schemaHistory[1],'stats',new Set()),true);
