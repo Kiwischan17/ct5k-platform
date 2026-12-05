@@ -160,12 +160,12 @@ export function downloadContext(article: Article) {
     `Bài gốc: ${article.url}`,
     `Chủ đề: ${article.topics.map(key => topics[key].label).join(', ')}`,
     article.summary && `Bối cảnh: ${article.summary}`,
-    'Tệp này ghi thông tin nguồn và bối cảnh ngắn. Dùng bài gốc để kiểm chứng chi tiết.',
+    'Phạm vi nguồn: thông tin bản tin và tóm tắt RSS (nếu có), không phải toàn văn. Kiểm chứng chi tiết tại bài gốc.',
   ].filter(Boolean).join('\n');
   const url = URL.createObjectURL(new Blob([body], {type: 'text/plain;charset=utf-8'}));
   const link = document.createElement('a');
   link.href = url;
-  link.download = `CT5K-thi-truong-${localDay(article.published)}.txt`;
+  link.download = `CT5K-ngu-canh-AI-${localDay(article.published)}.txt`;
   link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

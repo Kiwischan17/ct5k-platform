@@ -112,9 +112,10 @@
 .mk-tags a { padding: .15rem .45rem; border-radius: 1rem; background: #eaf4fb; color: var(--color-ocean); font-size: .8rem; }
 .mk-tags a:hover { text-decoration: underline; }
 .mk-article-actions { display: flex; align-items: center; gap: .2rem .75rem; flex-wrap: wrap; padding-top: .55rem; border-top: 1px solid var(--line); }
-.mk-article-actions a { display: inline-flex; align-items: center; gap: .25rem; color: var(--color-ocean); font-size: .83rem; font-weight: 600; }
+.mk-article-actions a, .mk-article-actions .mk-context-download { display: inline-flex; align-items: center; gap: .25rem; min-height: 2rem; padding: .2rem 0; border: 0; background: transparent; color: var(--color-ocean); font: 600 .83rem/1.35 var(--font-ui); text-decoration: none; text-align: start; cursor: pointer; }
 .mk-article-actions .glyph { font-size: .95rem; }
-.mk-article-actions a:hover { text-decoration: underline; text-underline-offset: .15em; }
+.mk-article-actions a:hover, .mk-article-actions .mk-context-download:hover { text-decoration: none; color: var(--color-ocean); background: var(--color-hover-bg); border-radius: .25rem; }
+.mk-article-actions a:focus-visible, .mk-article-actions .mk-context-download:focus-visible { outline: 2px solid var(--color-ocean); outline-offset: 3px; }
 .mk-article-actions .mk-inline { font-size: .82rem; padding-left: 0; }
 .mk-feature { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; gap: 1rem; margin-bottom: 1.1rem; }
 .mk-headlines { padding-block: .8rem .35rem; }
