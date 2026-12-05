@@ -11,6 +11,22 @@ export const reportTemplates:ReportTemplate[]=[
 ];
 export function reportTemplate(id:string){return reportTemplates.find(t=>t.id===id)}
 export function templateSize(id:string,index:number,v:VisualObject):VisualObject{
- const s=reportTemplate(id)?.slots[index];return s?{...v,width:s.width,height:s.height}:v;
+ const s=reportTemplate(id)?.slots[index];return s?{...v,width:s.width,height:s.height,reportSlot:index}:v;
 }
-export function applyReportTemplate(id:string,items:VisualObject[]):VisualObject[]{return items.map((v,i)=>templateSize(id,i,v))}
+export function applyReportTemplate(id:string,items:VisualObject[]):VisualObject[]{return items.map((v,i)=>templateSize(id,i,v.reportSlot===undefined?v:{...v,reportSlot:undefined}))}
+export function placeReportItem(id:string,items:VisualObject[],item:VisualObject):VisualObject{
+ const slots=reportTemplate(id)?.slots??[],occupied=new Set(items.map(v=>v.reportSlot));
+ const requested=item.reportSlot;
+ const i=requested!==undefined&&requested>=0&&requested<slots.length&&!occupied.has(requested)?requested:slots.findIndex((_,j)=>!occupied.has(j));
+ return i>=0?templateSize(id,i,item):{...item,reportSlot:undefined};
+}
+export function reportOrder(items:VisualObject[]):VisualObject[]{return [...items].sort((a,b)=>(a.reportSlot??Infinity)-(b.reportSlot??Infinity))}
+export function moveReportItem(items:VisualObject[],id:string,targetId?:string,targetSlot?:number):VisualObject[]{
+ const source=items.find(v=>v.id===id);if(!source)return items;
+ const target=targetId?items.find(v=>v.id===targetId):items.find(v=>v.reportSlot===targetSlot);
+ if(source.id===target?.id)return items;
+ if(source.reportSlot!==undefined||target?.reportSlot!==undefined||targetSlot!==undefined){
+  return items.map(v=>v.id===source.id?{...v,reportSlot:target?.reportSlot??targetSlot}:v.id===target?.id?{...v,reportSlot:source.reportSlot}:v);
+ }
+ if(!target)return items;const next=items.slice(),from=next.findIndex(v=>v.id===id),to=next.findIndex(v=>v.id===target.id);const [v]=next.splice(from,1);next.splice(to,0,v);return next;
+}
