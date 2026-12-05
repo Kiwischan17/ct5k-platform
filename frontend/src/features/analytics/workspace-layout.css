@@ -92,3 +92,5 @@
 @media print {
   body:has(.m2-dashboard-workspace) .m2-control-stack {display:none!important}
 }
+
+.m2-session-status{margin-left:auto;max-width:42%;font:400 11px/1.35 var(--font-ui);color:var(--ct-muted,#546b80);text-align:right}.m2-session-status:empty{display:none}.m2-session-status+.ct-datalab-art{margin-left:8px}

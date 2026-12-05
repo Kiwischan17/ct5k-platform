@@ -30,3 +30,13 @@ test('DataLab control group stays pinned without overlapping its rows',async({pa
  await page.setViewportSize({width:390,height:844});
  await expect(page.locator('.m2-control-stack')).toHaveCSS('position','relative');
 });
+
+test('DataLab restores the working data after reload',async({page})=>{
+ await page.goto('http://127.0.0.1:5173/analytics?dataset=wdi-fp-cpi-totl');
+ await expect(page.locator('.m2-table-trigger')).toContainText('Chỉ số giá tiêu dùng',{timeout:20000});
+ await expect(page.locator('.m2-session-status')).toContainText('Đã lưu trên thiết bị');
+ await page.goto('http://127.0.0.1:5173/analytics');
+ await expect(page.locator('.m2-table-trigger')).toContainText('Chỉ số giá tiêu dùng');
+ await page.reload();
+ await expect(page.locator('.m2-table-trigger')).toContainText('Chỉ số giá tiêu dùng');
+});
