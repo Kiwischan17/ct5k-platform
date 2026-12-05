@@ -4,5 +4,10 @@
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "functions": {
+    "api/spi.py": {
+      "excludeFiles": "{node_modules/**,dist/**,public/**,src/**,scripts/**,server/**,**/tests/**,**/test/**,**/testing/data/**,**/testdata/**,**/test_data/**,**/benchmarks/**,**/__pycache__/**,**/*.pyc}"
+    }
+  }
 }
