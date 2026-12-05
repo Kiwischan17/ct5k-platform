@@ -110,3 +110,6 @@
 @media(max-width:650px){.ct-metric-art>svg{display:none}.ct-metric-art .ct-tami{max-width:75px}.ct-metric-hero{min-height:100px;gap:.6rem}.ct-datalab-art{display:none}.ct-news-art{display:none}.ct-datahub-mascot{max-width:42%}}
 }
 @media(prefers-reduced-motion:reduce){.ct5k-shell>.site-header .header-nav a,.ct5k-shell .m2-tabs button,.ct5k-shell .mk-nav a{transition:none}}
+
+/* Keep the longer brand slogan on a single readable line. */
+@media screen{.ct5k-shell>.site-header .brand-lockup small{font-size:.56rem;letter-spacing:.025em}@media(max-width:450px){.ct5k-shell>.site-header .brand-lockup small{display:none}}}
