@@ -73,7 +73,7 @@ assert.equal(buildVisual(invalidTime,cfg).kind,'error');
 console.log('M2 independent workspace selection tests passed');
 
 const archiveCode=ts.transpileModule(fs.readFileSync(new URL('../src/features/analytics/tableArchive.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
-const {captureSteps,restoreSteps}=await import(urlOf(archiveCode));
+const {captureSteps,restoreSteps,renameSavedTable,revokeArchiveAccess}=await import(urlOf(archiveCode));
 const versions=[{label:'Nhập',frame,versionId:'root'},{label:'A',frame,versionId:'a',parentIndex:0},{label:'B',frame,versionId:'b',parentIndex:0},{label:'C',frame,versionId:'c',parentIndex:1}];
 const captured=captureSteps(versions,3,'Bảng C');
 assert.deepEqual(captured.map(s=>s.versionId),['root','a','c']);
@@ -142,3 +142,14 @@ assert.deepEqual(vals(reportSourcesTest[0].frame,'c1'),[10,20]);
 assert.equal(collectReportSources([baseStep,savedStep],[archiveItem],{},false).length,2);
 assert.deepEqual(vals(collectReportSources([baseStep],[archiveItem],{},false)[1].frame,'c1'),[100,300]);
 console.log('M2 independent dashboard data sources tests passed');
+
+const renamedArchive=renameSavedTable(archiveItem,'Tên mới','Mô tả','Nhãn','2026-12-05');
+assert.equal(renamedArchive.name,'Tên mới');assert.equal(renamedArchive.steps.at(-1).tableName,'Tên mới');assert.equal(renamedArchive.steps.at(-1).frame,savedFrame);assert.equal(renamedArchive.rules,archiveItem.rules);assert.equal(archiveItem.name,'Trung bình ngành');
+const deletionHistory=[baseStep,{...savedStep,workspaceOwner:'clean'},{...tempStep,parentIndex:1}];
+const revoked=revokeArchiveAccess(deletionHistory,'saved-report',[]);
+assert.equal(canUseWorkspaceTable(revoked[1],'clean',new Set()),false);
+assert.equal(revoked[2].parentIndex,1);assert.equal(revoked[1].frame,savedFrame);assert.equal(revoked[0].sharedInput,true);
+assert.equal(revokeArchiveAccess(deletionHistory,'root-report',[])[0].sharedInput,true);
+assert.equal(revokeArchiveAccess(deletionHistory,'saved-report',[archiveItem]),deletionHistory);
+assert.deepEqual(collectReportSources(revoked,[],{},false).map(x=>x.id),['root-report']);
+console.log('M2 saved table metadata and deletion tests passed');

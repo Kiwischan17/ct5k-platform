@@ -14,3 +14,13 @@ export function restoreSteps(history:Step[],steps:Step[]):{history:Step[];index:
 function database():Promise<IDBDatabase>{return new Promise((resolve,reject)=>{const r=indexedDB.open('ct5k-m2-tables',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('tables'))r.result.createObjectStore('tables',{keyPath:'id'})};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error??new Error('Không mở được kho lưu trên trình duyệt.'))})}
 export async function readSavedTables():Promise<SavedTable[]>{const db=await database();try{return await new Promise((resolve,reject)=>{const tx=db.transaction('tables','readonly'),r=tx.objectStore('tables').getAll();r.onsuccess=()=>resolve((r.result as SavedTable[]).filter(v=>v.steps?.length).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)));r.onerror=()=>reject(r.error);tx.onabort=()=>reject(tx.error)})}finally{db.close()}}
 export async function writeSavedTable(item:SavedTable):Promise<void>{const db=await database();try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction('tables','readwrite');tx.objectStore('tables').put(item);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error??new Error('Không lưu được bảng.'));tx.onabort=()=>reject(tx.error??new Error('Không lưu được bảng.'))})}finally{db.close()}}
+
+export async function deleteSavedTable(id:string):Promise<void>{const db=await database();try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction('tables','readwrite');tx.objectStore('tables').delete(id);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error??new Error('Không xóa được bảng.'));tx.onabort=()=>reject(tx.error??new Error('Không xóa được bảng.'))})}finally{db.close()}}
+export function renameSavedTable(item:SavedTable,name:string,description:string,tags:string,updatedAt:string):SavedTable{
+ return {...item,name,description,tags,updatedAt,steps:item.steps.map((s,i)=>i===item.steps.length-1?{...s,tableName:name}:s)};
+}
+// Keep ancestors and stable indices for other saved tables, but remove the deleted leaf from selectable temporary tables.
+export function revokeArchiveAccess(history:Step[],versionId:string|undefined,remaining:SavedTable[]):Step[]{
+ if(!versionId||remaining.some(a=>archiveLeaf(a).versionId===versionId))return history;
+ return history.map(s=>s.versionId===versionId&&!s.sharedInput?{...s,workspaceOwner:undefined}:s);
+}
