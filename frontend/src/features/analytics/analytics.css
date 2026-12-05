@@ -269,7 +269,7 @@
  .m2-shell.ct5k-shell>main{overflow:auto;padding:8px 12px;scrollbar-gutter:stable}
  .m2-viewport-workspace{height:100%;min-height:620px;gap:6px}
  .m2-viewport-workspace>.m2-heading{padding:2px 4px;min-height:28px}
- .m2-viewport-workspace>.m2-tabs{position:sticky;top:0;z-index:8;background:var(--ct-panel,#fff)}
+ .m2-viewport-workspace>.m2-tabs{position:static;z-index:auto;background:var(--ct-panel,#fff)}
  .m2-viewport-workspace>.m2-tabs button{min-height:32px;padding:4px 6px;white-space:nowrap}
  .m2-viewport-workspace>.m2-workbar.m2-compact-workbar{padding:4px 8px;position:relative;gap:6px}
  .m2-viewport-workspace>.m2-workbar .m2-current{min-width:0}
@@ -482,3 +482,17 @@ dialog.m2-workspace-dialog.m2-dialog-form{width:540px;min-width:0}
 .m2-report-format{display:grid;gap:8px;border-top:1px solid var(--ct-border,#dce7ef);padding-top:12px;margin-top:10px}.m2-report-format>strong{font-size:13px;color:var(--ct-text,#1b365d)}.m2-format-color{display:flex!important;align-items:center;justify-content:space-between}.m2-format-color input[type=color]{width:34px;height:28px;padding:2px;cursor:pointer}.m2-free-coordinates{display:grid;grid-template-columns:1fr 1fr;gap:6px}.m2-report-no-stripes tbody tr{background:var(--ct-panel,#fff)!important}.m2-free-object .m2-report-text{overflow:auto;min-height:0!important;flex:1}
 @media(max-width:760px){.m2-free-canvas{display:grid;grid-template-columns:1fr;gap:8px;min-height:0!important;background:none}.m2-free-object{position:relative;left:auto!important;top:auto!important;width:100%!important;height:auto!important;padding:0}.m2-free-object>.m2-dashboard-card{height:auto}}
 @media print{.m2-free-canvas{background:none}.m2-free-object{break-inside:avoid}.m2-free-object>.m2-dashboard-card{box-shadow:none}}
+
+/* DataLab document-scroll mode. The module header stays outside the scrollport.
+   Tabs, data bar and chart toolbar occupy their own normal-flow rows.
+   Only table headers stick inside their own bounded table scrollport. */
+@media screen{
+.m2-shell.ct5k-shell>main{overflow:auto;overscroll-behavior:auto;scroll-behavior:auto;scroll-padding-top:12px}
+.m2-shell .m2-viewport-workspace{height:auto;min-height:0;overflow:visible}
+.m2-shell .m2-viewport-workspace>.m2-tabs{position:static;top:auto;z-index:auto;flex:none}
+.m2-shell .m2-viewport-workspace>.m2-workbar{position:relative;top:auto;z-index:10;flex:none;overflow:visible}
+.m2-shell .m2-workspace-body{position:relative;z-index:0;flex:0 0 auto;height:auto;min-height:0;overflow:visible}
+.m2-shell .m2-visual-toolbar,.m2-shell .m2-dashboard-workspace .m2-visual-toolbar{position:relative;top:auto;z-index:3;flex:none}
+.m2-shell .m2-workspace-body :is(.m2-table-scroll,.m2-report-sheet,.m2-visual-settings,.m2-clean-tools>.m2-card,.m2-clean-history>.m2-card,.m2-profile-detail-body,.m2-source-panel,.m2-stats-controls>.m2-card){overscroll-behavior-y:auto}
+.m2-shell .m2-table-scroll{scroll-behavior:auto}
+}
