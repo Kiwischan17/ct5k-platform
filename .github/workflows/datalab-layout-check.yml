@@ -1,7 +1,7 @@
 name: DataLab layout check
 on:
   push:
-    branches: [fix/datalab-toolbar-layout, fix/production-build, main]
+    branches: [fix/datalab-toolbar-layout, fix/production-build, fix/datalab-sticky-controls, main]
   workflow_dispatch:
 permissions:
   contents: read
