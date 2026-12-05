@@ -1,0 +1,44 @@
+[
+  {
+    "country": "Việt Nam",
+    "year": 2010,
+    "value": 5.2,
+    "sourceCell": "SI.POV.DDAY / VNM / 2010"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2012,
+    "value": 3.7,
+    "sourceCell": "SI.POV.DDAY / VNM / 2012"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2014,
+    "value": 3.4,
+    "sourceCell": "SI.POV.DDAY / VNM / 2014"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2016,
+    "value": 2.5,
+    "sourceCell": "SI.POV.DDAY / VNM / 2016"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2018,
+    "value": 2.2,
+    "sourceCell": "SI.POV.DDAY / VNM / 2018"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2020,
+    "value": 1.3,
+    "sourceCell": "SI.POV.DDAY / VNM / 2020"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2022,
+    "value": 1.6,
+    "sourceCell": "SI.POV.DDAY / VNM / 2022"
+  }
+]

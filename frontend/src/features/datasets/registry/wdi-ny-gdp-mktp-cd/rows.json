@@ -1,0 +1,98 @@
+[
+  {
+    "country": "Việt Nam",
+    "year": 2010,
+    "value": 147201173196.979,
+    "sourceCell": "NY.GDP.MKTP.CD / VNM / 2010"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2011,
+    "value": 172595049183.925,
+    "sourceCell": "NY.GDP.MKTP.CD / VNM / 2011"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2012,
+    "value": 195590661129.249,
+    "sourceCell": "NY.GDP.MKTP.CD / VNM / 2012"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2013,
+    "value": 213708811665.34,
+    "sourceCell": "NY.GDP.MKTP.CD / VNM / 2013"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2014,
+    "value": 233451469642.519,
+    "sourceCell": "NY.GDP.MKTP.CD / VNM / 2014"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2015,
+    "value": 239258328381.741,
+    "sourceCell": "NY.GDP.MKTP.CD / VNM / 2015"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2016,
+    "value": 257096001177.982,
+    "sourceCell": "NY.GDP.MKTP.CD / VNM / 2016"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2017,
+    "value": 281353605986.903,
+    "sourceCell": "NY.GDP.MKTP.CD / VNM / 2017"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2018,
+    "value": 310106478394.659,
+    "sourceCell": "NY.GDP.MKTP.CD / VNM / 2018"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2019,
+    "value": 334365270496.667,
+    "sourceCell": "NY.GDP.MKTP.CD / VNM / 2019"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2020,
+    "value": 346615738537.796,
+    "sourceCell": "NY.GDP.MKTP.CD / VNM / 2020"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2021,
+    "value": 366474752771.009,
+    "sourceCell": "NY.GDP.MKTP.CD / VNM / 2021"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2022,
+    "value": 413445230668.578,
+    "sourceCell": "NY.GDP.MKTP.CD / VNM / 2022"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2023,
+    "value": 433805036898.465,
+    "sourceCell": "NY.GDP.MKTP.CD / VNM / 2023"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2024,
+    "value": 476324572783.807,
+    "sourceCell": "NY.GDP.MKTP.CD / VNM / 2024"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2025,
+    "value": 514697215165.065,
+    "sourceCell": "NY.GDP.MKTP.CD / VNM / 2025"
+  }
+]

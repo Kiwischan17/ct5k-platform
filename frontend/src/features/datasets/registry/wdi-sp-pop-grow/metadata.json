@@ -1,0 +1,75 @@
+{
+  "id": "wdi-sp-pop-grow",
+  "title": "Tăng trưởng dân số",
+  "description": "Tăng trưởng dân số tại Việt Nam, dữ liệu WDI.",
+  "csaCodes": [
+    "101"
+  ],
+  "csaVersion": "2.1",
+  "topicPath": [],
+  "indicators": [
+    "Tăng trưởng dân số"
+  ],
+  "geography": [
+    "Việt Nam"
+  ],
+  "frequency": "Hàng năm",
+  "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "source": "World Bank – World Development Indicators",
+  "sourceFile": "SP.POP.GROW",
+  "sheet": "SP.POP.GROW",
+  "unit": "%",
+  "sourceUrl": "https://api.worldbank.org/v2/country/VNM/indicator/SP.POP.GROW?format=json&source=2&date=2010%3A2026&per_page=100",
+  "sourcePage": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=VN",
+  "tableCode": "SP.POP.GROW",
+  "notes": [
+    "Chỉ lấy các quan sát có giá trị do API công bố. Năm thiếu không được nội suy.",
+    "Phân loại CSA 2.1 do CT5K gán. WDI có thể hiệu chỉnh chuỗi lịch sử.",
+    "Định nghĩa gốc: Annual population growth rate for year t is the exponential rate of growth of midyear population from year t-1 to t, expressed as a percentage. Population is based on the de facto definition of population, which counts all residents regardless of legal status or citizenship.",
+    "Nguồn gốc của chỉ tiêu: World Population Prospects, United Nations (UN), note: Derived from total population, publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs), note: Derived from total population;\nDemographic Statistics, Eurostat (ESTAT), note: Derived from total population;\nPopulation and Vital Statistics Report (various years), United Nations (UN), note: Derived from total population, publisher: UN Statistical Division"
+  ],
+  "publicNotes": [
+    "Dữ liệu công bố qua WDI; có thể được hiệu chỉnh. Năm không có số liệu được bỏ trống, không thay bằng 0."
+  ],
+  "columns": [
+    {
+      "key": "country",
+      "label": "Quốc gia",
+      "role": "dimension"
+    },
+    {
+      "key": "year",
+      "label": "Năm",
+      "role": "time"
+    },
+    {
+      "key": "value",
+      "label": "Tăng trưởng dân số",
+      "role": "value"
+    },
+    {
+      "key": "sourceCell",
+      "label": "Mã quan sát nguồn",
+      "role": "source"
+    }
+  ],
+  "rowCount": 16,
+  "updated": "2026-11-11"
+}

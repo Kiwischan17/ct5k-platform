@@ -1,0 +1,75 @@
+{
+  "id": "wdi-sl-agr-empl-zs",
+  "title": "Việc làm trong nông nghiệp (ước tính ILO)",
+  "description": "Việc làm trong nông nghiệp (ước tính ILO) tại Việt Nam, dữ liệu WDI.",
+  "csaCodes": [
+    "103"
+  ],
+  "csaVersion": "2.1",
+  "topicPath": [],
+  "indicators": [
+    "Việc làm trong nông nghiệp (ước tính ILO)"
+  ],
+  "geography": [
+    "Việt Nam"
+  ],
+  "frequency": "Hàng năm",
+  "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "source": "World Bank – World Development Indicators",
+  "sourceFile": "SL.AGR.EMPL.ZS",
+  "sheet": "SL.AGR.EMPL.ZS",
+  "unit": "% tổng việc làm",
+  "sourceUrl": "https://api.worldbank.org/v2/country/VNM/indicator/SL.AGR.EMPL.ZS?format=json&source=2&date=2010%3A2026&per_page=100",
+  "sourcePage": "https://data.worldbank.org/indicator/SL.AGR.EMPL.ZS?locations=VN",
+  "tableCode": "SL.AGR.EMPL.ZS",
+  "notes": [
+    "Chỉ lấy các quan sát có giá trị do API công bố. Năm thiếu không được nội suy.",
+    "Phân loại CSA 2.1 do CT5K gán. WDI có thể hiệu chỉnh chuỗi lịch sử.",
+    "Định nghĩa gốc: Employment is defined as persons of working age who were engaged in any activity to produce goods or provide services for pay or profit, whether at work during the reference period or not at work due to temporary absence from a job, or to working-time arrangement. The agriculture sector consists of activities in agriculture, hunting, forestry and fishing, in accordance with division 1 (ISIC 2) or categories A-B (ISIC 3) or category A (ISIC 4).",
+    "Nguồn gốc của chỉ tiêu: ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026"
+  ],
+  "publicNotes": [
+    "Dữ liệu công bố qua WDI; có thể được hiệu chỉnh. Năm không có số liệu được bỏ trống, không thay bằng 0."
+  ],
+  "columns": [
+    {
+      "key": "country",
+      "label": "Quốc gia",
+      "role": "dimension"
+    },
+    {
+      "key": "year",
+      "label": "Năm",
+      "role": "time"
+    },
+    {
+      "key": "value",
+      "label": "Việc làm trong nông nghiệp (ước tính ILO)",
+      "role": "value"
+    },
+    {
+      "key": "sourceCell",
+      "label": "Mã quan sát nguồn",
+      "role": "source"
+    }
+  ],
+  "rowCount": 16,
+  "updated": "2026-11-11"
+}

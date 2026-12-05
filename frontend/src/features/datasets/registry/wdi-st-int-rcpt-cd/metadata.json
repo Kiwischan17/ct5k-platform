@@ -1,0 +1,70 @@
+{
+  "id": "wdi-st-int-rcpt-cd",
+  "title": "Thu từ du lịch quốc tế",
+  "description": "Thu từ du lịch quốc tế tại Việt Nam, dữ liệu WDI.",
+  "csaCodes": [
+    "20305"
+  ],
+  "csaVersion": "2.1",
+  "topicPath": [],
+  "indicators": [
+    "Thu từ du lịch quốc tế"
+  ],
+  "geography": [
+    "Việt Nam"
+  ],
+  "frequency": "Hàng năm",
+  "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020
+  ],
+  "source": "World Bank – World Development Indicators",
+  "sourceFile": "ST.INT.RCPT.CD",
+  "sheet": "ST.INT.RCPT.CD",
+  "unit": "USD",
+  "sourceUrl": "https://api.worldbank.org/v2/country/VNM/indicator/ST.INT.RCPT.CD?format=json&source=2&date=2010%3A2026&per_page=100",
+  "sourcePage": "https://data.worldbank.org/indicator/ST.INT.RCPT.CD?locations=VN",
+  "tableCode": "ST.INT.RCPT.CD",
+  "notes": [
+    "Chỉ lấy các quan sát có giá trị do API công bố. Năm thiếu không được nội suy.",
+    "Phân loại CSA 2.1 do CT5K gán. WDI có thể hiệu chỉnh chuỗi lịch sử.",
+    "Định nghĩa gốc: International tourism receipts are expenditures by international inbound visitors, including payments to national carriers for international transport. These receipts include any other prepayment made for goods or services received in the destination country. They also may include receipts from same-day visitors, except when these are important enough to justify separate classification. For some countries they do not include receipts for passenger transport items. Data are in current U.S. dollars.",
+    "Nguồn gốc của chỉ tiêu: Yearbook of Tourism Statistics, Compendium of Tourism Statistics and data files, UN Tourism"
+  ],
+  "publicNotes": [
+    "Dữ liệu công bố qua WDI; có thể được hiệu chỉnh. Năm không có số liệu được bỏ trống, không thay bằng 0."
+  ],
+  "columns": [
+    {
+      "key": "country",
+      "label": "Quốc gia",
+      "role": "dimension"
+    },
+    {
+      "key": "year",
+      "label": "Năm",
+      "role": "time"
+    },
+    {
+      "key": "value",
+      "label": "Thu từ du lịch quốc tế",
+      "role": "value"
+    },
+    {
+      "key": "sourceCell",
+      "label": "Mã quan sát nguồn",
+      "role": "source"
+    }
+  ],
+  "rowCount": 11,
+  "updated": "2026-11-11"
+}

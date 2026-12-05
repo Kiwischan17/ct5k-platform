@@ -1,0 +1,73 @@
+{
+  "id": "wdi-ic-bus-nreg",
+  "title": "Số doanh nghiệp đăng ký mới (định nghĩa World Bank)",
+  "description": "Số doanh nghiệp đăng ký mới (định nghĩa World Bank) tại Việt Nam, dữ liệu WDI.",
+  "csaCodes": [
+    "20203"
+  ],
+  "csaVersion": "2.1",
+  "topicPath": [],
+  "indicators": [
+    "Số doanh nghiệp đăng ký mới (định nghĩa World Bank)"
+  ],
+  "geography": [
+    "Việt Nam"
+  ],
+  "frequency": "Hàng năm",
+  "years": [
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "source": "World Bank – World Development Indicators",
+  "sourceFile": "IC.BUS.NREG",
+  "sheet": "IC.BUS.NREG",
+  "unit": "Doanh nghiệp",
+  "sourceUrl": "https://api.worldbank.org/v2/country/VNM/indicator/IC.BUS.NREG?format=json&source=2&date=2010%3A2026&per_page=100",
+  "sourcePage": "https://data.worldbank.org/indicator/IC.BUS.NREG?locations=VN",
+  "tableCode": "IC.BUS.NREG",
+  "notes": [
+    "Chỉ lấy các quan sát có giá trị do API công bố. Năm thiếu không được nội suy.",
+    "Phân loại CSA 2.1 do CT5K gán. WDI có thể hiệu chỉnh chuỗi lịch sử.",
+    "Định nghĩa gốc: New businesses registered are the number of new limited liability corporations (or its equivalent) registered in the calendar year.",
+    "Nguồn gốc của chỉ tiêu: Entrepreneurship Database, World Bank (WB), uri: https://www.worldbank.org/en/programs/entrepreneurship"
+  ],
+  "publicNotes": [
+    "Dữ liệu công bố qua WDI; có thể được hiệu chỉnh. Năm không có số liệu được bỏ trống, không thay bằng 0."
+  ],
+  "columns": [
+    {
+      "key": "country",
+      "label": "Quốc gia",
+      "role": "dimension"
+    },
+    {
+      "key": "year",
+      "label": "Năm",
+      "role": "time"
+    },
+    {
+      "key": "value",
+      "label": "Số doanh nghiệp đăng ký mới (định nghĩa World Bank)",
+      "role": "value"
+    },
+    {
+      "key": "sourceCell",
+      "label": "Mã quan sát nguồn",
+      "role": "source"
+    }
+  ],
+  "rowCount": 14,
+  "updated": "2026-11-11"
+}

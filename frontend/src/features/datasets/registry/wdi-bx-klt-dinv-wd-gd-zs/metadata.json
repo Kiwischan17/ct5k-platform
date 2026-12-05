@@ -1,0 +1,75 @@
+{
+  "id": "wdi-bx-klt-dinv-wd-gd-zs",
+  "title": "Đầu tư trực tiếp nước ngoài ròng vào Việt Nam",
+  "description": "Đầu tư trực tiếp nước ngoài ròng vào Việt Nam tại Việt Nam, dữ liệu WDI.",
+  "csaCodes": [
+    "20102"
+  ],
+  "csaVersion": "2.1",
+  "topicPath": [],
+  "indicators": [
+    "Đầu tư trực tiếp nước ngoài ròng vào Việt Nam"
+  ],
+  "geography": [
+    "Việt Nam"
+  ],
+  "frequency": "Hàng năm",
+  "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "source": "World Bank – World Development Indicators",
+  "sourceFile": "BX.KLT.DINV.WD.GD.ZS",
+  "sheet": "BX.KLT.DINV.WD.GD.ZS",
+  "unit": "% GDP",
+  "sourceUrl": "https://api.worldbank.org/v2/country/VNM/indicator/BX.KLT.DINV.WD.GD.ZS?format=json&source=2&date=2010%3A2026&per_page=100",
+  "sourcePage": "https://data.worldbank.org/indicator/BX.KLT.DINV.WD.GD.ZS?locations=VN",
+  "tableCode": "BX.KLT.DINV.WD.GD.ZS",
+  "notes": [
+    "Chỉ lấy các quan sát có giá trị do API công bố. Năm thiếu không được nội suy.",
+    "Phân loại CSA 2.1 do CT5K gán. WDI có thể hiệu chỉnh chuỗi lịch sử.",
+    "Định nghĩa gốc: Foreign direct investment is the net inflows of investment to acquire a lasting management interest (10 percent or more of voting stock) in an enterprise operating in an economy other than that of the investor. It is the sum of equity capital, reinvestment of earnings, other long-term capital, and short-term capital as shown in the balance of payments. This series shows net inflows (new investment inflows less disinvestment) in the reporting economy from foreign investors, and is divided by GDP.",
+    "Nguồn gốc của chỉ tiêu: International Financial Statistics and Balance of Payments databases, International Monetary Fund (IMF);\nInternational Debt Statistics, World Bank (WB);\nWorld Bank GDP estimates, World Bank (WB);\nOECD GDP estimates, Organisation for Economic Co-operation and Development (OECD)"
+  ],
+  "publicNotes": [
+    "Dữ liệu công bố qua WDI; có thể được hiệu chỉnh. Năm không có số liệu được bỏ trống, không thay bằng 0."
+  ],
+  "columns": [
+    {
+      "key": "country",
+      "label": "Quốc gia",
+      "role": "dimension"
+    },
+    {
+      "key": "year",
+      "label": "Năm",
+      "role": "time"
+    },
+    {
+      "key": "value",
+      "label": "Đầu tư trực tiếp nước ngoài ròng vào Việt Nam",
+      "role": "value"
+    },
+    {
+      "key": "sourceCell",
+      "label": "Mã quan sát nguồn",
+      "role": "source"
+    }
+  ],
+  "rowCount": 16,
+  "updated": "2026-11-11"
+}

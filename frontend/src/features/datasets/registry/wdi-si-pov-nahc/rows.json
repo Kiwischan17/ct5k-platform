@@ -1,0 +1,62 @@
+[
+  {
+    "country": "Việt Nam",
+    "year": 2010,
+    "value": 20.7,
+    "sourceCell": "SI.POV.NAHC / VNM / 2010"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2012,
+    "value": 17.2,
+    "sourceCell": "SI.POV.NAHC / VNM / 2012"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2014,
+    "value": 13.5,
+    "sourceCell": "SI.POV.NAHC / VNM / 2014"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2016,
+    "value": 9.2,
+    "sourceCell": "SI.POV.NAHC / VNM / 2016"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2017,
+    "value": 7.9,
+    "sourceCell": "SI.POV.NAHC / VNM / 2017"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2018,
+    "value": 6.8,
+    "sourceCell": "SI.POV.NAHC / VNM / 2018"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2019,
+    "value": 5.7,
+    "sourceCell": "SI.POV.NAHC / VNM / 2019"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2020,
+    "value": 4.8,
+    "sourceCell": "SI.POV.NAHC / VNM / 2020"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2021,
+    "value": 4.4,
+    "sourceCell": "SI.POV.NAHC / VNM / 2021"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2022,
+    "value": 4.2,
+    "sourceCell": "SI.POV.NAHC / VNM / 2022"
+  }
+]

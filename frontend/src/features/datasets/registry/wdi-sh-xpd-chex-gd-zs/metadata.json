@@ -1,0 +1,73 @@
+{
+  "id": "wdi-sh-xpd-chex-gd-zs",
+  "title": "Chi tiêu y tế hiện hành",
+  "description": "Chi tiêu y tế hiện hành tại Việt Nam, dữ liệu WDI.",
+  "csaCodes": [
+    "105"
+  ],
+  "csaVersion": "2.1",
+  "topicPath": [],
+  "indicators": [
+    "Chi tiêu y tế hiện hành"
+  ],
+  "geography": [
+    "Việt Nam"
+  ],
+  "frequency": "Hàng năm",
+  "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "source": "World Bank – World Development Indicators",
+  "sourceFile": "SH.XPD.CHEX.GD.ZS",
+  "sheet": "SH.XPD.CHEX.GD.ZS",
+  "unit": "% GDP",
+  "sourceUrl": "https://api.worldbank.org/v2/country/VNM/indicator/SH.XPD.CHEX.GD.ZS?format=json&source=2&date=2010%3A2026&per_page=100",
+  "sourcePage": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=VN",
+  "tableCode": "SH.XPD.CHEX.GD.ZS",
+  "notes": [
+    "Chỉ lấy các quan sát có giá trị do API công bố. Năm thiếu không được nội suy.",
+    "Phân loại CSA 2.1 do CT5K gán. WDI có thể hiệu chỉnh chuỗi lịch sử.",
+    "Định nghĩa gốc: Level of current health expenditure expressed as a percentage of GDP.  Estimates of current health expenditures include healthcare goods and services consumed during each year. This indicator does not include capital health expenditures such as buildings, machinery, IT and stocks of vaccines for emergency or outbreaks.",
+    "Nguồn gốc của chỉ tiêu: Global Health Expenditure Database, updated December 12th, 2025, World Health Organization (WHO), uri: https://apps.who.int/nha/database"
+  ],
+  "publicNotes": [
+    "Dữ liệu công bố qua WDI; có thể được hiệu chỉnh. Năm không có số liệu được bỏ trống, không thay bằng 0."
+  ],
+  "columns": [
+    {
+      "key": "country",
+      "label": "Quốc gia",
+      "role": "dimension"
+    },
+    {
+      "key": "year",
+      "label": "Năm",
+      "role": "time"
+    },
+    {
+      "key": "value",
+      "label": "Chi tiêu y tế hiện hành",
+      "role": "value"
+    },
+    {
+      "key": "sourceCell",
+      "label": "Mã quan sát nguồn",
+      "role": "source"
+    }
+  ],
+  "rowCount": 14,
+  "updated": "2026-11-11"
+}

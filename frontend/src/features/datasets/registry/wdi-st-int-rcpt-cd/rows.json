@@ -1,0 +1,68 @@
+[
+  {
+    "country": "Việt Nam",
+    "year": 2010,
+    "value": 4450000000,
+    "sourceCell": "ST.INT.RCPT.CD / VNM / 2010"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2011,
+    "value": 5710000000,
+    "sourceCell": "ST.INT.RCPT.CD / VNM / 2011"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2012,
+    "value": 6850000000,
+    "sourceCell": "ST.INT.RCPT.CD / VNM / 2012"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2013,
+    "value": 7250000000,
+    "sourceCell": "ST.INT.RCPT.CD / VNM / 2013"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2014,
+    "value": 7410000000,
+    "sourceCell": "ST.INT.RCPT.CD / VNM / 2014"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2015,
+    "value": 7350000000,
+    "sourceCell": "ST.INT.RCPT.CD / VNM / 2015"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2016,
+    "value": 8500000000,
+    "sourceCell": "ST.INT.RCPT.CD / VNM / 2016"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2017,
+    "value": 8890000000,
+    "sourceCell": "ST.INT.RCPT.CD / VNM / 2017"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2018,
+    "value": 10080000000,
+    "sourceCell": "ST.INT.RCPT.CD / VNM / 2018"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2019,
+    "value": 11830000000,
+    "sourceCell": "ST.INT.RCPT.CD / VNM / 2019"
+  },
+  {
+    "country": "Việt Nam",
+    "year": 2020,
+    "value": 3232000000,
+    "sourceCell": "ST.INT.RCPT.CD / VNM / 2020"
+  }
+]
