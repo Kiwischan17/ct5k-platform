@@ -6,9 +6,9 @@ import ModuleArt from '../../shared/components/ModuleArt';
 import Tami from '../../shared/components/Tami';
 import './about.css';
 
-type Member={id:string;name:string;role:string;photo?:string};
+type Member={id:string;name:string;role:string;studentId?:string;photo?:string};
 const members:Member[]=[
- {id:'ky-quyen',name:'Lê Trương Kỳ Quyên',role:'Phát triển nội dung và nền tảng web'},
+ {id:'ky-quyen',name:'Lê Trương Kỳ Quyên',studentId:'K244131531',role:'Phát triển nội dung và nền tảng web'},
  {id:'hoai-thi',name:'Nguyễn Thị Hoài Thi',role:'Phát triển nội dung và thiết kế bài trình bày'},
  {id:'thanh-tam',name:'Trương Thị Thanh Tâm',role:'Phát triển nội dung và thiết kế bài trình bày'},
  {id:'phuong-linh',name:'Phạm Lê Phương Linh',role:'Phát triển nội dung, cơ sở phương pháp và thuật toán SPI, chuẩn hóa trình bày'},
@@ -16,7 +16,7 @@ const members:Member[]=[
 ];
 function MemberCard({member}:{member:Member}){
  const [failed,setFailed]=useState(false);
- return <article className="ct-about-member"><div className="ct-about-member-photo">{member.photo&&!failed?<img src={member.photo} alt={member.name} width={480} height={600} loading="lazy" decoding="async" onError={()=>setFailed(true)}/>:<div className="ct-about-member-placeholder" aria-hidden="true"><Glyph name="person"/></div>}</div><h3 translate="no">{member.name}</h3><p>{member.role}</p></article>
+ return <article className="ct-about-member"><div className="ct-about-member-photo">{member.photo&&!failed?<img src={member.photo} alt={member.name} width={480} height={600} loading="lazy" decoding="async" onError={()=>setFailed(true)}/>:<div className="ct-about-member-placeholder" aria-hidden="true"><Glyph name="person"/></div>}</div><h3 translate="no">{member.name}</h3><div className="ct-about-member-id"><span>MSSV</span><span translate="no">{member.studentId??"—"}</span></div><p>{member.role}</p></article>
 }
 
 const values=[
