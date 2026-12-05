@@ -80,3 +80,56 @@
 @keyframes ct-capy-chart{0%,30%,50%,100%{transform:rotate(0)}35%{transform:rotate(-3deg)}42%{transform:rotate(2deg)}}
 @media(max-width:1050px){:root[data-ct-theme="capypara"] .header-nav .capy-glyph{font-size:24px}}
 @media print{:root[data-ct-theme="capypara"] body,:root[data-ct-theme="capypara"] .ct5k-shell>main{background-image:none!important}}
+
+/* Larger brand mascots: normal flow, reserved space, no overlapping absolute layers. */
+@media screen{
+:root[data-ct-theme="capypara"] .ct-home-refresh .ct-discovery-classic .discovery-grid{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.3vw,22px);
+}
+:root[data-ct-theme="capypara"] .ct-home-refresh .ct-discovery-classic .discovery-item{
+  display:flex;flex-direction:column;align-items:stretch;gap:12px;min-width:0;overflow:hidden;
+  padding:clamp(10px,1.2vw,20px);border:1px solid var(--ct-border);border-radius:20px;background:var(--ct-panel);
+}
+:root[data-ct-theme="capypara"] .ct-home-refresh .ct-discovery-classic .discovery-item:hover{
+  background:var(--ct-panel);border-color:var(--ct-light-accent);box-shadow:var(--ct-shadow-soft);
+}
+:root[data-ct-theme="capypara"] .ct-home-refresh .capy-home-icon{
+ display:grid;place-items:center;width:100%;height:auto;aspect-ratio:1.13;min-width:0;
+ border-radius:14px;overflow:hidden;background:var(--ct-hover);
+}
+:root[data-ct-theme="capypara"] .capy-home-icon>.capy-sticker{width:94%;height:94%;max-width:230px;overflow:hidden}
+:root[data-ct-theme="capypara"] .ct-discovery-classic .discovery-item>div{min-width:0;flex:1;overflow-wrap:anywhere}
+:root[data-ct-theme="capypara"] .ct-discovery-classic .discovery-item h3{font-size:clamp(1rem,1.3vw,1.45rem)}
+:root[data-ct-theme="capypara"] .ct-datahub-art{height:clamp(140px,18vw,245px);min-width:0;overflow:hidden}
+:root[data-ct-theme="capypara"] .ct-metric-hero .ct-metric-art{flex:0 1 230px;min-width:0;height:clamp(115px,17vw,220px);overflow:hidden}
+:root[data-ct-theme="capypara"] .ct-news-art{width:clamp(105px,17vw,220px);height:clamp(100px,16vw,200px);max-height:none;overflow:hidden}
+:root[data-ct-theme="capypara"] .ct-datalab-art{width:108px;height:64px;max-height:64px;overflow:hidden}
+:root[data-ct-theme="capypara"] .ct-tami-heading{min-width:0}
+:root[data-ct-theme="capypara"] .m4-notebook-header .ct-tami-heading>.ct-tami{width:clamp(70px,10vw,140px)!important;max-width:35%}
+:root[data-ct-theme="capypara"] .capy-module-art{overflow:hidden;max-width:100%;max-height:100%}
+:root[data-ct-theme="capypara"] .capy-animated .capy-sticker-motion{transform-box:fill-box;transform-origin:center bottom;animation:ct-capy-brand-bounce 3.6s ease-in-out 2}
+:root[data-ct-theme="capypara"] .capy-animated .capy-reading,
+:root[data-ct-theme="capypara"] .capy-animated .capy-magnifier,
+:root[data-ct-theme="capypara"] .capy-animated .capy-sip,
+:root[data-ct-theme="capypara"] .capy-animated .capy-laptop,
+:root[data-ct-theme="capypara"] .capy-animated .capy-dream{transform-box:fill-box;transform-origin:center bottom}
+:root[data-ct-theme="capypara"] .capy-animated .capy-reading{animation:ct-capy-read 3.2s ease-in-out 2}
+:root[data-ct-theme="capypara"] .capy-animated .capy-magnifier{animation:ct-capy-inspect 3.8s ease-in-out 2}
+:root[data-ct-theme="capypara"] .capy-animated .capy-sip{animation:ct-capy-drink 3.2s ease-in-out 2}
+:root[data-ct-theme="capypara"] .capy-animated .capy-laptop{animation:ct-capy-type 1.2s ease-in-out 5}
+:root[data-ct-theme="capypara"] .capy-animated .capy-dream{animation:ct-capy-dream 3.5s ease-in-out 2}
+:root[data-ct-theme="capypara"] .capy-sticker.capy-animated .capy-shock-chart,
+:root[data-ct-theme="capypara"] .capy-sticker.capy-animated .capy-surprise-mark{animation-iteration-count:2}
+:root[data-ct-theme="capypara"] .capy-animated .capy-pose-shock{animation:ct-capy-reaction 6s ease-in-out 2}
+:root[data-ct-theme="capypara"] .discovery-item:hover .capy-sticker-motion{animation:ct-capy-brand-bounce 1.8s ease-in-out 2}
+}
+@keyframes ct-capy-brand-bounce{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-1.5deg)}}
+@keyframes ct-capy-read{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg) translateY(-2px)}}
+@keyframes ct-capy-inspect{0%,100%{transform:rotate(0)}40%,60%{transform:translate(-4px,-6px) rotate(-8deg)}}
+@keyframes ct-capy-drink{0%,100%{transform:rotate(0)}45%,60%{transform:translateY(-4px) rotate(-5deg)}}
+@keyframes ct-capy-type{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+@keyframes ct-capy-dream{0%,100%{opacity:.5;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}
+@media(max-width:1200px){:root[data-ct-theme="capypara"] .ct-home-refresh .ct-discovery-classic .discovery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){:root[data-ct-theme="capypara"] .ct-home-refresh .ct-discovery-classic .discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}:root[data-ct-theme="capypara"] .ct-news-art{display:grid;justify-self:center;width:125px;height:115px}:root[data-ct-theme="capypara"] .ct-metric-hero .ct-metric-art{flex-basis:110px;height:110px}}
+@media(max-width:420px){:root[data-ct-theme="capypara"] .ct-home-refresh .ct-discovery-classic .discovery-grid{grid-template-columns:1fr}:root[data-ct-theme="capypara"] .ct-home-refresh .capy-home-icon{aspect-ratio:1.5}:root[data-ct-theme="capypara"] .ct-home-refresh .capy-home-icon>.capy-sticker{max-width:180px}}
+@media(prefers-reduced-motion:reduce){:root[data-ct-theme="capypara"] .capy-animated *{animation:none!important}}

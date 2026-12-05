@@ -27,7 +27,7 @@ export default function Tami({variant='icon',size=40,className='',decorative=tru
  const [failed,setFailed]=useState<string[]>([]);
  const {prefs}=usePreferences();
  const poses:Record<TamiVariant,CapyPose>={default:'tea',icon:'grass',focused:'laptop',thinking:'book',surprised:'carrot',success:'carrot',wink:'grass',analytics:'laptop',search:'search',report:'book'};
- if(prefs.theme==='capypara'&&decorative)return <span className={'ct-tami '+className} style={{width:size}} aria-hidden="true"><CapySticker pose={poses[variant]} animated={animated}/></span>;
+ if(prefs.theme==='capypara'&&decorative)return <span className={'ct-tami '+className} style={{width:size}} aria-hidden="true"><CapySticker pose={poses[variant]} animated={animated||size>=100}/></span>;
  const isMissing=failed.includes(variant);
  if(isMissing&&hideIfMissing)return null;
  return <span className={'ct-tami '+(animated?'ct-tami-motion ':'')+className} style={{width:size}} role={decorative?undefined:'img'} aria-hidden={decorative?true:undefined} aria-label={decorative?undefined:'Tami, trợ lý dữ liệu CT5K'}>
