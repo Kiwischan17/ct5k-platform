@@ -44,3 +44,20 @@ assert.equal(dupe.rows.length,5);
 console.log('M2 numeric, period, growth and key tests passed');
 
 const grouping=rowsToFrame('test','CSV',[['Nhóm','Giá trị'],['N/A',1],['NULL',2],['',3],['A',4]]);assert.equal(groups(grouping,'c0').get('(Thiếu)').length,3);
+
+// Exercise the actual visual builder (the non-histogram branch does not use ECharts rendering).
+const urlOf=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
+const engineUrl=urlOf(code);
+const chartStub=urlOf("export const initialChart={type:'line',x:'',y:'',group:'',method:'none',title:'',color:'#005A9C',legend:true,labels:false,xTitle:'',yTitle:''};export const palette=['#005A9C','#60C1E5'];export function chartOption(){throw Error('Unexpected chart branch')}");
+const visualSource=fs.readFileSync(new URL('../src/features/analytics/visuals.ts',import.meta.url),'utf8').replace(/from '\.\/engine'/g,"from '"+engineUrl+"'").replace(/from '\.\/charts'/g,"from '"+chartStub+"'");
+const visualCode=ts.transpileModule(visualSource,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+const {defaultVisual,buildVisual}=await import(urlOf(visualCode));
+const industries=Array.from({length:21},(_,i)=>'Ngành '+(i+1));
+const frame=rowsToFrame('test','CSV',[['Năm','Ngành','Giá trị'],...industries.flatMap((g,i)=>[[2024,g,i+10],[2025,g,i+20]])]);
+const cfg={...defaultVisual(frame),type:'line',x:'c0',y:'c2',group:'c1',method:'none'};
+const allLines=buildVisual(frame,cfg);assert.equal(allLines.kind,'chart');assert.equal(allLines.option.series.length,21);assert.deepEqual(allLines.option.series[0].data,[10,20]);
+const someLines=buildVisual(frame,{...cfg,selectedGroups:[industries[0],industries[20]]});assert.equal(someLines.kind,'chart');assert.equal(someLines.option.series.length,2);assert.deepEqual(someLines.option.series[1].data,[30,40]);
+assert.equal(buildVisual(frame,{...cfg,selectedGroups:[]}).kind,'error');
+assert.equal(buildVisual(frame,{...cfg,group:''}).kind,'error');
+assert.equal(frame.rows.length,42);
+console.log('M2 multi-series tests passed');
