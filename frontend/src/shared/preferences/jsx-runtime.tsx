@@ -5,14 +5,14 @@ import {usePreferences} from './preferences';
 import {eligible,useAutoText} from './autoTranslate';
 import type {ElementType,ReactNode} from 'react';
 export {Fragment};
-const attrs=['title','placeholder','aria-label','alt'] as const;
+const attrs=['title','placeholder','aria-label','aria-description','alt'] as const;
 type Props=Record<string,any>;
-function strings(type:string,p:Props){const result:string[]=[];if(!['td','script','style','code','pre','textarea'].includes(type)&&!p.contentEditable&&p.translate!=='no'){const children=Array.isArray(p.children)?p.children:[p.children];for(const c of children)if(eligible(c))result.push(c);for(const k of attrs)if(eligible(p[k]))result.push(p[k])}return result}
+function walkText(v:ReactNode,fn:(s:string)=>string):ReactNode{if(Array.isArray(v))return v.map(x=>walkText(x,fn));return eligible(v)?fn(v):v}
+function strings(type:string,p:Props){const result:string[]=[];if(!['td','script','style','code','pre','textarea'].includes(type)&&!p.contentEditable&&p.translate!=='no'){walkText(p.children,v=>{result.push(v);return v});for(const k of attrs)if(eligible(p[k]))result.push(p[k])}return result}
 function Localized({tag,original,values}:{tag:ElementType;original:Props;values:string[]}){
  const {prefs}=usePreferences(),t=useAutoText(prefs.lang,values);
  if(prefs.lang==='vi')return rawJsx(tag as ElementType,original);
- const p={...original};const text=(v:ReactNode):ReactNode=>eligible(v)?t(v):v;
- if(Array.isArray(p.children))p.children=p.children.map(text);else p.children=text(p.children);
+ const p={...original};p.children=walkText(p.children,t);
  if(tag==='option'&&original.value===undefined&&typeof original.children==='string')p.value=original.children;
  for(const k of attrs)if(eligible(p[k]))p[k]=t(p[k]);
  return rawJsx(tag as ElementType,p);
