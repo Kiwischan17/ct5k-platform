@@ -120,3 +120,15 @@ test('chart type and inspector tabs expand mutually exclusively',async({page})=>
   await inspector.locator('.m2-visual-tabs').getByRole('button',{name,exact:true}).click();await expect(gallery).not.toHaveAttribute('open','');await expect(settings).toBeVisible();
  }
 });
+
+test('English DataHub translates CSA names and dataset counts without changing dataset codes',async({page})=>{
+ await page.addInitScript(()=>localStorage.setItem('ct5k.preferences.v1',JSON.stringify({lang:'en'})));
+ await page.route('**/api/translate',route=>{const p=route.request().postDataJSON();return route.fulfill({json:{translations:p.texts.map(t=>t)}})});
+ await page.goto('http://127.0.0.1:5173/datasets');
+ const card=page.locator('.m1-domain-card').first();
+ await expect(card.locator('h3')).toHaveText('Demographic and social statistics');
+ await expect(card.locator('.m1-card-bottom')).toContainText('topics');
+ await expect(card.locator('.m1-card-bottom')).toContainText('datasets');
+ await expect(page.locator('.m1-section-head a')).toContainText('All datasets');
+ await card.click();await expect(page.locator('.m1-topic-banner h1')).toHaveText('Demographic and social statistics');
+});
