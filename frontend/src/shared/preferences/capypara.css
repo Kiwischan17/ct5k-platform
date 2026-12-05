@@ -1,0 +1,27 @@
+/* Capypara is opt-in. Existing Sắc Việt palettes and display modes remain untouched. */
+.st-pet-collection{margin-top:24px}
+.st-pet-art{display:block;width:100%;aspect-ratio:180/76;object-fit:contain;background:#fff0dc;border-radius:5px}
+:root[data-ct-theme="capypara"]{
+  --ct-panel:#FFFCF6;--ct-soft:#FFF5E8;--ct-accent-solid:#8B482B;--ct-accent-foreground:#834228;
+  --ct-light-accent:#E4AD79;--ct-active:#F6DFC5;--ct-hover:#FFF0DE;--ct-border:#E5CCB5;
+  --ct-text:#422C22;--ct-muted:#775848;--color-cyan:#F4C8A4;--color-disabled-bg:#F2E7DC;--color-disabled-icon:#937E70;
+  --radius:16px;--ct-shadow-soft:0 4px 16px #8b482b0d;
+}
+:root[data-ct-theme="capypara"][data-ct-mode="dark"]{
+  --ct-panel:#30251F;--ct-soft:#251C18;--ct-accent-solid:#945335;--ct-accent-foreground:#F2BC8D;
+  --ct-light-accent:#E4AD79;--ct-active:#533728;--ct-hover:#3E2D24;--ct-border:#604838;
+  --ct-text:#FFF0DF;--ct-muted:#D8BCA8;--color-cyan:#B77C53;--color-disabled-bg:#45372D;--color-disabled-icon:#BBA694;
+}
+@media screen{
+  :root[data-ct-theme="capypara"] .ct5k-shell>.site-header{border-bottom-color:var(--ct-border)}
+  :root[data-ct-theme="capypara"] .ct5k-shell>.site-header .header-nav a{border-radius:12px}
+  :root[data-ct-theme="capypara"] .ct-home-refresh .intro-hero{background:var(--ct-hover)}
+  :root[data-ct-theme="capypara"] .ct-capy-hero{border-radius:24px;overflow:hidden;background:#FFF0DC;border:1px solid var(--ct-border)}
+  :root[data-ct-theme="capypara"] .ct-capy-hero img{display:block;width:100%;height:100%;object-fit:contain}
+  :root[data-ct-theme="capypara"] .ct-home-refresh .intro-primary,
+  :root[data-ct-theme="capypara"] .ct-home-refresh .intro-secondary{border-radius:14px}
+  :root[data-ct-theme="capypara"] :where(.st-page,.m1-domain-card,.ev-model,.m4-notebook-card,.ct-metric-hero,.module-card,.panel){border-radius:16px}
+  :root[data-ct-theme="capypara"] .ct-home-refresh .ct-discovery-classic .discovery-item{border-radius:14px}
+  :root[data-ct-theme="capypara"] .ct-home-refresh .ct-discovery-classic .discovery-item:hover{background:var(--ct-hover)}
+  :root[data-ct-theme="capypara"] .site-footer{background:var(--ct-hover)}
+}
