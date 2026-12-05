@@ -77,3 +77,36 @@
 }
 @keyframes ct-dialog-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.ct5k-shell :where(button,a,summary,dialog,.ct-hero-message,.search-overlay,.m4-artifact){transition:none!important;animation:none!important}}
+
+/* Selected controls use solid brand colour, without stacked borders or underline. */
+@media screen{
+.ct5k-shell>.site-header .header-nav{align-items:center;gap:clamp(4px,.75vw,16px)}
+.ct5k-shell>.site-header .header-nav a{height:40px;border:0;border-radius:7px;padding:0 clamp(8px,1vw,16px);background:transparent;color:var(--ct-text);transition:background-color 150ms ease,color 150ms ease}
+.ct5k-shell>.site-header .header-nav a:hover:not(.active){background:var(--ct-hover);color:var(--ct-accent-foreground)}
+.ct5k-shell>.site-header .header-nav a.active{background:var(--ct-accent-solid);color:#fff;border:0;box-shadow:none}
+.ct5k-shell>.site-header .header-nav a.active:hover{background:var(--ct-accent-solid);color:#fff;filter:brightness(.95)}
+.ct5k-shell .m2-tabs button.active,.ct5k-shell .m2-tabs button.active:hover,.ct5k-shell .mk-nav a.active,.ct5k-shell .mk-nav a.active:hover,.ct5k-shell .ev-switch a.active{background:var(--ct-accent-solid);color:#fff;border-color:transparent;box-shadow:none}
+.ct5k-shell .m2-tabs button.active .glyph,.ct5k-shell .mk-nav a.active .glyph,.ct5k-shell .ev-switch a.active .glyph{color:#fff}
+.ct5k-shell .m2-tabs button.active strong,.ct5k-shell .m2-tabs button.active small{color:#fff}
+.ct5k-shell .m2-tabs button,.ct5k-shell .mk-nav a{border-radius:7px;transition:background-color 150ms ease,color 150ms ease}
+.ct5k-shell .m4-mobile-nav button[aria-pressed=true],.ct5k-shell .m4-notebook-toolbar button[aria-pressed=true]{background:var(--ct-accent-solid);color:white;box-shadow:none}
+.ct5k-shell .m4-mobile-nav button[aria-pressed=true] .glyph,.ct5k-shell .m4-notebook-toolbar button[aria-pressed=true] .glyph{color:white}
+.ct-datahub-art{isolation:isolate}
+.ct-datahub-mascot{position:absolute;z-index:5;bottom:0;right:4%;max-width:48%;display:flex;align-items:flex-end;pointer-events:none}
+.ct-datahub-mascot .ct-tami{max-width:100%;flex-shrink:1}
+.ct-datahub-art .m1-glass{left:16%}
+.ct-datahub-art .m1-lens{right:35%}
+.ct-metric-hero{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;background:var(--ct-hover);border:1px solid var(--ct-border);border-radius:.8rem;padding:clamp(1rem,2vw,1.8rem);min-height:150px;margin-bottom:1rem}
+.ct-metric-art{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex:0 0 auto}
+.ct-metric-art>svg{width:110px;max-width:100%;color:var(--ct-accent-foreground)}
+.ct-metric-art .ct-tami{flex-shrink:1}
+.ct-datalab-art{margin-left:auto;display:flex;align-items:center;max-height:58px;flex:none;overflow:hidden}
+.ct-datalab-art .ct-tami img{max-height:58px;object-fit:contain}
+.ct-news-art{justify-self:end;align-self:center;max-height:90px;overflow:hidden}
+.ct-news-art .ct-tami img{max-height:88px;object-fit:contain}
+.ct-notebook-empty .ct-tami{flex:none;opacity:1}
+.ct-notebook-empty .ct-tami svg{width:100%;height:auto}
+@media(max-width:1050px){.ct5k-shell>.site-header .header-nav{align-items:stretch;gap:4px}.ct5k-shell>.site-header .header-nav a{height:auto;min-height:42px}}
+@media(max-width:650px){.ct-metric-art>svg{display:none}.ct-metric-art .ct-tami{max-width:75px}.ct-metric-hero{min-height:100px;gap:.6rem}.ct-datalab-art{display:none}.ct-news-art{display:none}.ct-datahub-mascot{max-width:42%}}
+}
+@media(prefers-reduced-motion:reduce){.ct5k-shell>.site-header .header-nav a,.ct5k-shell .m2-tabs button,.ct5k-shell .mk-nav a{transition:none}}
