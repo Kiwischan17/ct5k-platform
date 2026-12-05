@@ -55,3 +55,20 @@ test('wheel over a tool panel reaches the main page at its scroll boundary',asyn
  await page.mouse.wheel(0,400);
  await expect.poll(()=>page.locator('main#main').evaluate(el=>el.scrollTop)).toBeGreaterThan(0);
 });
+
+test('dragging cells at a scroll edge advances the scrollport',async({page})=>{
+ await page.setViewportSize({width:1280,height:620});
+ await page.goto('http://127.0.0.1:5173/analytics?dataset=wdi-fp-cpi-totl');
+ await expect(page.locator('.m2-table-trigger')).toContainText('Chỉ số giá tiêu dùng',{timeout:20000});
+ const table=page.locator('.ct-selectable-table').first();
+ await expect(table).toBeVisible();
+ // Narrow only the test scrollport to guarantee a scrollable fixture.
+ await table.evaluate(el=>{el.style.maxHeight='160px';el.style.overflowY='auto';el.scrollTop=0});
+ const cell=table.locator('tbody td').first();await cell.scrollIntoViewIfNeeded();
+ const start=await cell.boundingBox(),box=await table.boundingBox();
+ await page.mouse.move(start.x+start.width/2,start.y+start.height/2);await page.mouse.down();
+ await page.mouse.move(start.x+start.width/2,box.y+box.height-6,{steps:10});
+ await expect.poll(()=>table.evaluate(el=>el.scrollTop)).toBeGreaterThan(0);
+ await page.mouse.up();const after=await table.evaluate(el=>el.scrollTop);await page.waitForTimeout(180);
+ expect(await table.evaluate(el=>el.scrollTop)).toBe(after);
+});

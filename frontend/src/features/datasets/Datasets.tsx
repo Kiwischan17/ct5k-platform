@@ -1,3 +1,4 @@
+import {useDragAutoScroll} from '../../shared/components/useDragAutoScroll';
 import SelectableTable from '../../shared/components/SelectableTable';
 import ModuleArt from '../../shared/components/ModuleArt';
 import {useEffect,useMemo,useRef,useState,type KeyboardEvent as ReactKeyboardEvent} from 'react';
@@ -52,6 +53,7 @@ function ExplorerFacet({label,values,selected,onChange,initial}:{label:string;va
  function choose(v:string,shift=false){if(shift&&anchor.current&&matches.includes(anchor.current)){onChange(changeRange(selected,span(anchor.current,v),!selected.includes(v)));return}anchor.current=v;onChange(selected.includes(v)?selected.filter(x=>x!==v):[...selected,v])}
  function only(v:string){anchor.current=v;onChange([v]);setMenu(null)}
  function clear(){anchor.current=null;onChange([]);setMenu(null)}
+ useDragAutoScroll({active:()=>!!drag.current,root:()=>optionsRef.current,onScroll:target=>{const button=target?.closest<HTMLButtonElement>('button[data-value]'),v=button?.dataset.value,active=drag.current;if(!active||!v||v===active.last||!optionsRef.current?.contains(button!))return;active.last=v;active.moved=true;setDragging(true);onChange(changeRange(active.base,span(active.start,v),active.add))}});
  function finishDrag(){if(drag.current?.moved){suppressClick.current=true;anchor.current=drag.current.start}drag.current=null;setDragging(false)}
  useEffect(()=>{const end=()=>finishDrag();window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);window.addEventListener('blur',end);return()=>{window.removeEventListener('pointerup',end);window.removeEventListener('pointercancel',end);window.removeEventListener('blur',end)}},[]);
  useEffect(()=>{anchor.current=null;drag.current=null;suppressClick.current=false;setDragging(false);setMenu(null)},[query,open]);
