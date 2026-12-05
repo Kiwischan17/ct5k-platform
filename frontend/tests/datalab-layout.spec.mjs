@@ -108,3 +108,15 @@ test('Dashboard exports PNG and an independently interactive offline HTML file',
  await exported.getByRole('searchbox',{name:'Tìm trong bảng'}).fill('');
  await expect(exported.locator('tbody tr').first()).toBeVisible();
 });
+
+test('chart type and inspector tabs expand mutually exclusively',async({page})=>{
+ await page.goto('http://127.0.0.1:5173/analytics?dataset=wdi-fp-cpi-totl');
+ await expect(page.locator('.m2-table-trigger')).toContainText('Chỉ số giá tiêu dùng',{timeout:20000});
+ await page.locator('.m2-tabs').getByRole('button',{name:'Biểu đồ',exact:true}).click();
+ await page.locator('.m2-gallery').getByRole('button',{name:'Đường',exact:true}).click();
+ const inspector=page.locator('.m2-visual-inspector'),gallery=inspector.locator('.m2-gallery-collapse'),settings=inspector.locator('.m2-visual-settings');
+ for(const name of ['Dữ liệu','Định dạng','Bộ lọc']){
+  await gallery.locator('summary').click();await expect(gallery).toHaveAttribute('open','');await expect(settings).toBeHidden();
+  await inspector.locator('.m2-visual-tabs').getByRole('button',{name,exact:true}).click();await expect(gallery).not.toHaveAttribute('open','');await expect(settings).toBeVisible();
+ }
+});
