@@ -1,11 +1,13 @@
 import {Fragment,type ReactNode} from 'react';
+import {MathFormula,mathPattern,isMath} from './reportMath';
 // No HTML injection: all model text is escaped by React.
-function inline(s:string){return s.split(/(\*\*[^*\n]+\*\*|\*[^*\n]+\*|\x60[^\x60\n]+\x60)/g).map((p,i)=>p.startsWith('**')&&p.endsWith('**')?<strong key={i}>{p.slice(2,-2)}</strong>:p.startsWith('*')&&p.endsWith('*')&&p.length>2?<em key={i}>{p.slice(1,-1)}</em>:p.startsWith('\x60')&&p.endsWith('\x60')?<code key={i}>{p.slice(1,-1)}</code>:<Fragment key={i}>{p}</Fragment>)}
+function inline(s:string){return s.split(mathPattern).map((part,j)=>isMath(part)&&part.length>1?<MathFormula source={part} key={j}/>:<Fragment key={j}>{basic(part)}</Fragment>)}
+function basic(s:string){return s.split(/(\*\*[^*\n]+\*\*|\*[^*\n]+\*|\x60[^\x60\n]+\x60)/g).map((p,i)=>p.startsWith('**')&&p.endsWith('**')?<strong key={i}>{p.slice(2,-2)}</strong>:p.startsWith('*')&&p.endsWith('*')&&p.length>2?<em key={i}>{p.slice(1,-1)}</em>:p.startsWith('\x60')&&p.endsWith('\x60')?<code key={i}>{p.slice(1,-1)}</code>:<Fragment key={i}>{p}</Fragment>)}
 const cells=(s:string)=>s.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(x=>x.trim());
 const tableRule=(s:string)=>cells(s).length>1&&cells(s).every(c=>/^:?-{3,}:?$/.test(c));
 const listRule=/^(?:[-*+]\s+|\d+[.)]\s+)/;
 export default function RichText({text}:{text:string}){
- const lines=text.replace(/&#x20;/g,' ').replace(/\\([*|])/g,'$1').replace(/\\n(?=\s*(?:#|[-*]|\d+\.|\|))/g,'\n').split(/\r?\n/);
+ const lines=text.replace(mathPattern,m=>m.replace(/\r?\n/g,' ')).replace(/&#x20;/g,' ').replace(/\\([*|])/g,'$1').replace(/\\n(?=\s*(?:#|[-*]|\d+\.|\|))/g,'\n').split(/\r?\n/);
  const blocks:ReactNode[]=[];
  for(let i=0;i<lines.length;){
   const s=lines[i].trim(),start=i;
