@@ -1,0 +1,29 @@
+.ct-tami{display:inline-flex;flex:none;align-items:center;justify-content:center;max-width:100%;vertical-align:middle;line-height:0;pointer-events:none}
+.ct-tami>img,.ct-tami>svg{display:block;max-width:100%;height:auto;object-fit:contain}
+/* Tami motion: fixed artwork, subtle transform-only movement. */
+.ct-tami-hero,.ct-tami-welcome,.ct-tami-motion{transform-origin:50% 85%}
+.ct-tami-hero{animation:ct-tami-hero-float 4.6s ease-in-out 1}
+.ct-tami-welcome{animation:ct-tami-welcome-float 3.8s ease-in-out 1}
+.ct-tami-motion{animation:ct-tami-breathe 2.2s ease-in-out infinite}
+@keyframes ct-tami-hero-float{
+  0%,100%{transform:translateY(0) rotate(0)}
+  25%{transform:translateY(-5px) rotate(-1.2deg)}
+  50%{transform:translateY(-10px) rotate(.8deg)}
+  75%{transform:translateY(-4px) rotate(-.5deg)}
+}
+@keyframes ct-tami-welcome-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes ct-tami-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(hover:hover) and (pointer:fine){
+  .ct-tami-about:hover>.ct-tami-hero{animation:ct-tami-hero-hover 4s ease-in-out 1}
+  @keyframes ct-tami-hero-hover{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-9px) rotate(-1deg)}70%{transform:translateY(-4px) rotate(.7deg)}}
+}
+@media(prefers-reduced-motion:reduce){
+  .ct-tami-hero,.ct-tami-welcome,.ct-tami-motion,.ct-tami-about:hover>.ct-tami-hero{animation:none}
+}
+.home-about .ct-tami-about{display:flex;align-items:center;justify-content:space-between;gap:clamp(20px,5vw,75px);max-width:100%}
+.ct-tami-about>div{max-width:780px;min-width:0}
+.ct-tami-about>.ct-tami{align-self:center}
+.ct-tami-welcome{margin:0 auto 12px}
+.ct-tami-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ct-tami-heading{display:flex;align-items:center;gap:12px}
+@media(max-width:640px){.home-about .ct-tami-about{flex-direction:column;align-items:flex-start}.ct-tami-about>.ct-tami{width:140px!important;align-self:center}}
