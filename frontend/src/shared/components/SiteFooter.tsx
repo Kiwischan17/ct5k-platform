@@ -3,7 +3,7 @@ import {Brand,Glyph} from './ui';
 import {modules} from '../../app/modules';
 
 export default function SiteFooter() {
-  const links=modules.map(m=>({path:m.path,title:m.title}));
+  const links=modules.map(m=>({path:m.path,title:m.name}));
   return (
     <footer className="site-footer">
       <div className="footer-inner">
@@ -25,7 +25,7 @@ export default function SiteFooter() {
         <div className="footer-bottom">
           <small className="footer-credit">
             <span>© 2026 CT5K Platform</span>
-            <span>Phát triển bởi Cơm Tấm 5 Kí.</span>
+            <span>Phát triển bởi Cơm Tấm 5 Kí</span>
           </small>
           <button className="footer-top" type="button" onClick={()=>{const main=document.getElementById('main');if(main)main.scrollTo({top:0,behavior:'auto'});else window.scrollTo({top:0,behavior:'auto'});}}>Về đầu trang <Glyph name="arrow_upward"/></button>
         </div>

@@ -1,3 +1,4 @@
+import ModuleArt from '../../shared/components/ModuleArt';
 import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
 import {Link, NavLink, useLocation, useSearchParams} from 'react-router-dom';
 import {Glyph} from '../../shared/components/ui';
@@ -246,10 +247,10 @@ export default function News() {
   return <div className="mk-page">
     <div className="mk-hero">
       <div>
-        <h1>Tin tức và cập nhật thị trường</h1>
-        <p>Tin kinh tế, tiêu dùng và doanh nghiệp Việt Nam.</p>
+        <div className="ct-module-kicker">NEWS</div><h1>Tin tức thị trường</h1>
+        
       </div>
-      {section === 'analytics' && <Pulse items={items}/>}
+      {section === 'analytics' ? <Pulse items={items}/> : <div className="ct-news-art" aria-hidden="true"><ModuleArt kind="news"/></div>}
     </div>
     <nav className="mk-nav" aria-label="Điều hướng thị trường">
       {tabs.map(tab => <NavLink key={tab.path} to={tab.path} end><Glyph name={tab.icon}/>{tab.label}</NavLink>)}
@@ -265,7 +266,7 @@ export default function News() {
     </div>
     {alerts && <section className="mk-alerts" id="mk-alerts" aria-label="Cập nhật theo chủ đề">
       <div className="mk-section-title"><h2>Tin theo chủ đề đang theo dõi</h2>
-        {newFollowed.length > 0 && <button className="mk-inline" type="button" onClick={clearAlerts}>Đánh dấu đã xem</button>}
+        <div className="ct-inline-actions">{newFollowed.length > 0 && <button className="mk-inline" type="button" onClick={clearAlerts}>Đánh dấu đã xem</button>}<button className="mk-inline" type="button" aria-label="Đóng thông báo" onClick={()=>setAlerts(false)}><Glyph name="close"/></button></div>
       </div>
       {follows.size === 0 ? <p>Chưa theo dõi chủ đề nào. <Link to="/news/trends">Chọn chủ đề</Link></p>
         : newFollowed.length > 0 ? <ul>{newFollowed.map(article => <li key={article.id}>
