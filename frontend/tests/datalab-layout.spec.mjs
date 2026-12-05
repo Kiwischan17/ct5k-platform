@@ -1,3 +1,5 @@
+import {readFile} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
 import {test,expect} from '@playwright/test';
 test('DataLab control group stays pinned without overlapping its rows',async({page})=>{
  await page.setViewportSize({width:1440,height:900});
@@ -71,4 +73,38 @@ test('dragging cells at a scroll edge advances the scrollport',async({page})=>{
  await expect.poll(()=>table.evaluate(el=>el.scrollTop)).toBeGreaterThan(0);
  await page.mouse.up();const after=await table.evaluate(el=>el.scrollTop);await page.waitForTimeout(180);
  expect(await table.evaluate(el=>el.scrollTop)).toBe(after);
+});
+
+test('Dashboard exports PNG and an independently interactive offline HTML file',async({page,context},info)=>{
+ await page.setViewportSize({width:1440,height:900});
+ await page.goto('http://127.0.0.1:5173/analytics?dataset=wdi-fp-cpi-totl');
+ await expect(page.locator('.m2-table-trigger')).toContainText('Chỉ số giá tiêu dùng',{timeout:20000});
+ await page.getByRole('button',{name:'Thêm vào Dashboard',exact:true}).first().click();
+ await page.locator('.m2-tabs').getByRole('button',{name:'Biểu đồ',exact:true}).click();
+ await page.locator('.m2-gallery').getByRole('button',{name:'Đường',exact:true}).click();
+ await page.getByRole('button',{name:'Thêm vào Dashboard',exact:true}).click();
+ await page.locator('.m2-tabs').getByRole('button',{name:'Kết quả',exact:true}).click();
+ await expect(page.locator('[data-dashboard-id]')).toHaveCount(2);
+ await page.locator('.m2-dashboard-report-title').fill('Kiểm thử Dashboard');
+ await page.locator('.m2-dashboard-export>summary').click();
+ const pngPromise=page.waitForEvent('download');
+ await page.getByRole('button',{name:'Hình ảnh PNG',exact:true}).click();
+ const png=await pngPromise;
+ const bytes=await readFile(await png.path());
+ expect(bytes.subarray(0,8).toString('hex')).toBe('89504e470d0a1a0a');
+ expect(bytes.readUInt32BE(16)).toBeGreaterThan(320);
+ await page.locator('.m2-dashboard-export>summary').click();
+ const htmlPromise=page.waitForEvent('download');
+ await page.getByRole('button',{name:'HTML tương tác',exact:true}).click();
+ const html=await htmlPromise,path=info.outputPath('dashboard.html');await html.saveAs(path);
+ await context.setOffline(true);
+ const exported=await context.newPage();await exported.goto(pathToFileURL(path).href);
+ await expect(exported.locator('h1')).toHaveText('Kiểm thử Dashboard');
+ await expect(exported.locator('.card')).toHaveCount(2);
+ await expect(exported.locator('.card canvas').first()).toBeVisible();
+ await expect(exported.locator('tbody tr').first()).toBeVisible();
+ await exported.getByRole('searchbox',{name:'Tìm trong bảng'}).fill('zzzz-khong-co');
+ await expect(exported.locator('tbody tr')).toHaveCount(0);
+ await exported.getByRole('searchbox',{name:'Tìm trong bảng'}).fill('');
+ await expect(exported.locator('tbody tr').first()).toBeVisible();
 });
