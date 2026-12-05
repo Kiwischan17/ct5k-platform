@@ -26,6 +26,6 @@ export default function Tami({variant='icon',size=40,className='',decorative=tru
  const isMissing=failed.includes(variant);
  if(isMissing&&hideIfMissing)return null;
  return <span className={'ct-tami '+(animated?'ct-tami-motion ':'')+className} style={{width:size}} role={decorative?undefined:'img'} aria-hidden={decorative?true:undefined} aria-label={decorative?undefined:'Tami, trợ lý dữ liệu CT5K'}>
-  {isMissing?<FallbackIcon size={size}/>:<img src={import.meta.env.BASE_URL+'brand/tami/tami-'+variant+'.webp'} alt="" width={size} decoding="async" draggable={false} onError={()=>setFailed(old=>old.includes(variant)?old:[...old,variant])}/>}
+  {isMissing?<FallbackIcon size={size}/>:<img src={'/brand/tami/tami-'+variant+'.webp'} alt="" width={size} decoding="async" draggable={false} onError={()=>setFailed(old=>old.includes(variant)?old:[...old,variant])}/>}
  </span>;
 }
