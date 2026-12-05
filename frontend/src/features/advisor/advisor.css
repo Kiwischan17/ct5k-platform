@@ -270,3 +270,5 @@
 .m4-rich-title p,.m4-rich-heading p{margin:0}
 @media(max-width:700px){.m4-word-ribbon{position:relative;top:auto}.m4-ribbon-tabs{gap:8px}.m4-document.m4-report-format{min-height:600px;padding:18px}}
 @media print{.m4-word-ribbon{display:none!important}.m4-print .m4-rich-preview{overflow:visible}}
+
+.m4-rich-field table,.m4-rich-preview table{border-collapse:collapse;width:100%;font-size:calc(var(--report-size) - 2pt)}.m4-rich-field :is(td,th),.m4-rich-preview :is(td,th){border:1px solid #c8d1da;padding:5px 8px;white-space:normal;vertical-align:top}
