@@ -1,0 +1,12 @@
+.ct-tami{display:inline-flex;flex:none;align-items:center;justify-content:center;max-width:100%;vertical-align:middle;line-height:0;pointer-events:none}
+.ct-tami>img,.ct-tami>svg{display:block;max-width:100%;height:auto;object-fit:contain}
+.ct-tami-motion{animation:ct-tami-breathe 2.8s ease-in-out infinite}
+@keyframes ct-tami-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.ct-tami-motion{animation:none}}
+.home-about .ct-tami-about{display:flex;align-items:center;justify-content:space-between;gap:clamp(20px,5vw,75px);max-width:100%}
+.ct-tami-about>div{max-width:780px;min-width:0}
+.ct-tami-about>.ct-tami{align-self:center}
+.ct-tami-welcome{margin:0 auto 12px}
+.ct-tami-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ct-tami-heading{display:flex;align-items:center;gap:12px}
+@media(max-width:640px){.home-about .ct-tami-about{flex-direction:column;align-items:flex-start}.ct-tami-about>.ct-tami{width:140px!important;align-self:center}}
