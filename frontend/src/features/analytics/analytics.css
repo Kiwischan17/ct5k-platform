@@ -504,3 +504,6 @@ dialog.m2-workspace-dialog.m2-dialog-form{width:540px;min-width:0}
 
 /* Compact categorical profiles: only expose controls when needed. */
 .m2-prof-category-summary{display:flex;flex-wrap:wrap;align-items:center;column-gap:24px;row-gap:8px;margin:10px 0 8px;color:var(--ct-muted,#546b80);font-size:13px}.m2-prof-category-summary>span{display:inline-flex;align-items:baseline;gap:8px}.m2-prof-category-summary strong{font-size:15px;color:var(--ct-text,var(--ink,#1b365d));font-weight:600;font-variant-numeric:tabular-nums}.m2-prof-single-value{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--ct-border,#e3edf4);padding:10px 0 2px;font-size:13px}.m2-prof-single-value>span{min-width:0;overflow-wrap:anywhere}.m2-prof-single-value>strong{flex-shrink:0;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* The variable quality overview is a navigation table, not a cell-selection grid. */
+.m2-prof-table tbody tr{cursor:pointer}.m2-prof-table tbody tr:hover>td{background:var(--ct-active,#e7f0fa)}.m2-prof-table tbody tr.selected>td{background:var(--ct-active,#e7f0fa)}.m2-prof-table tbody tr:focus-within>td{background:var(--ct-active,#e7f0fa)}.m2-prof-table .m2-prof-field{width:100%;cursor:pointer}

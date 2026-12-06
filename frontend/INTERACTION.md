@@ -6,3 +6,5 @@
 - Phản hồi lỗi dùng role=alert, trạng thái đang tải dùng role=status khi phù hợp. Giữ nguyên giao diện và bộ biểu tượng Material Symbols Rounded.
 - Không triển khai dán/sửa ô trực tiếp, đổi chiều rộng cột hoặc menu chuột phải chung trong đợt này. Không can thiệp thuật toán phân tích. M5 dùng thẻ tin, không áp quy chuẩn bảng lên thẻ.
 - Các thao tác bàn phím và khả năng tiếp cận nâng cao là phần mở rộng trải nghiệm, chưa phải cam kết chi tiết trong báo cáo 05/12/2026.
+
+- Bảng Chất lượng theo biến là bảng điều hướng: bấm cả dòng để mở hồ sơ biến; tên biến là nút truy cập bằng bàn phím. Thanh chất lượng và số ngoại lai giữ hành động riêng; không dùng chọn vùng ô trên bảng điều hướng này.
