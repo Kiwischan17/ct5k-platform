@@ -3,7 +3,7 @@ import {filterRows, normalize, provider, type Metadata, type Observation, type S
 
 export type TableSource = {
   kind: 'table'; id: string; title: string; publisher: string;
-  metadata?: Metadata; fields: Field[]; rows: Observation[];
+  metadata?: Metadata; fields: Field[]; rows: Observation[]; filters?: Selection;
 };
 export type Passage = {text: string; location: string};
 export type DocumentSource = {
@@ -14,7 +14,7 @@ export type Source = TableSource | DocumentSource;
 export async function systemSource(meta: Metadata, filters: Selection = {}): Promise<TableSource> {
   const rows = filterRows(await provider.read(meta.id), filters);
   return {
-    kind: 'table', id: meta.id, title: meta.title, publisher: meta.source, metadata: meta, rows,
+    kind: 'table', id: meta.id, title: meta.title, publisher: meta.source, metadata: meta, rows, filters,
     fields: meta.columns.map(column => ({...column, kind: infer(rows, column.key)})),
   };
 }
@@ -116,3 +116,14 @@ export function tableFields(source: TableSource) {
 }
 
 export function frameSource(frame:Frame):TableSource {return {kind:'table',id:crypto.randomUUID(),title:frame.name,publisher:frame.source,rows:frame.rows,fields:frame.fields.map(field=>({...field,role:/^(nam|year)$/.test(normalize(field.label))?'time':field.kind==='number'?'value':'dimension'}))};}
+
+export async function sourceForYears(source:TableSource,years:number[]):Promise<TableSource>{
+ const m=source.metadata;if(!m||!years.length)return source;
+ const time=m.columns.find(c=>c.role==='time');if(!time)return source;
+ const available=new Set(source.rows.map(r=>Number(r[time.key])));
+ if(years.every(y=>available.has(y)))return source;
+ const filters:Selection={...source.filters};
+ if(!source.filters){for(const c of m.columns.filter(c=>c.role!=='time'&&(c.filter??c.role==='dimension'))){const values=[...new Set(source.rows.map(r=>String(r[c.key]??'')))];if(values.length)filters[c.key]=values}}
+ delete filters[time.key];
+ return systemSource(m,filters);
+}

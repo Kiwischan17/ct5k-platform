@@ -150,3 +150,22 @@ test('About page provides a responsive CT5K introduction and working module link
  for(const width of [1440,390]){await page.setViewportSize({width,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy()}
  await page.locator('.ct-about-hero .ct-about-primary').click();await expect(page).toHaveURL(/\/datasets$/);
 });
+
+test('Tami retrieves requested historical years from a year-filtered DataHub source',async({page})=>{
+ await page.goto('http://127.0.0.1:5173/');
+ const result=await page.evaluate(async()=>{
+  const {provider}=await import('/src/features/datasets/dataSource.ts');
+  const {systemSource,sourceForYears}=await import('/src/features/advisor/sources.ts');
+  const {tableContext,makeContext}=await import('/src/features/advisor/copilot.ts');
+  const {analyze}=await import('/src/features/advisor/analyze.ts');
+  const m=(await provider.list()).find(x=>x.id==='wdi-ny-gdp-mktp-cd');
+  const filtered=await systemSource(m,{year:['2025']});
+  const reopened=await sourceForYears(filtered,[2023,2024]);
+  const q='GDP năm 2023 và 2024 là bao nhiêu?';
+  const answer=analyze([reopened],m.id,q);
+  const payload=tableContext(q,reopened);
+  const context=makeContext(q,[reopened],[],'selected',answer);
+  return {original:filtered.rows.length,expanded:reopened.rows.length,years:payload.includedYears,evidence:answer.evidence.map(e=>[e.label,e.value]),sent:context.some(c=>c.id==='verified-calculation'&&c.text.includes('433805036898.465'))};
+ });
+ expect(result.original).toBe(1);expect(result.expanded).toBe(16);expect(result.years).toContain(2023);expect(result.years).toContain(2024);expect(result.evidence).toEqual([['2023',433805036898.465],['2024',476324572783.807]]);expect(result.sent).toBeTruthy();
+});

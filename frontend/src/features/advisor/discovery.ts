@@ -5,6 +5,7 @@ export function discoveryScore(q:string,m:Metadata){
  const query=normalize(q),title=normalize(m.title),words=tokens(q),primary=new Set(tokens(m.title+' '+m.indicators.join(' '))),secondary=new Set(tokens(m.description));
  if(query.includes(m.id)||m.tableCode&&query.includes(m.tableCode.toLowerCase()))return 100;
  if(title.length>10&&query.includes(title))return 90;
+ if(m.id==='wdi-ny-gdp-mktp-cd'&&/\bgdp\b/.test(query)&&!/(binh quan|dau nguoi|tang truong|toc do|thuc|gia co dinh|ppp|suc mua|ty trong|phan tram)/.test(query))return 75;
  // The V05.01 table measures registrations, not firm revenue, profit or exits.
  if(m.id==='nso-v05-01'&&/doanh nghiep/.test(query)&&/(thanh lap|dang ky)/.test(query)&&!/(doanh thu|loi nhuan|rut lui|giai the)/.test(query))return 80;
  const hits=words.filter(w=>primary.has(w)).length;
