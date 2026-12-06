@@ -8,11 +8,11 @@ import './about.css';
 
 type Member={id:string;name:string;role:string;studentId?:string;photo?:string};
 const members:Member[]=[
- {id:'ky-quyen',photo:'/brand/team/ky-quyen.webp',name:'Lê Trương Kỳ Quyên',studentId:'K244131531',role:'Định hướng dự án, thiết kế và phát triển hệ thống web, cấu hình và tinh chỉnh AI, thiết kế đầu ra các module'},
- {id:'hoai-thi',photo:'/brand/team/hoai-thi.webp',name:'Nguyễn Thị Hoài Thi',role:'Tami (M4): Nghiên cứu và xây dựng nội dung chuyên môn cho trợ lý AI; thiết kế bài trình bày'},
+ {id:'ky-quyen',photo:'/brand/team/ky-quyen.webp?v=019f9b78',name:'Lê Trương Kỳ Quyên',studentId:'K244131531',role:'Định hướng dự án, thiết kế và phát triển hệ thống web, cấu hình và tinh chỉnh AI, thiết kế đầu ra các module'},
+ {id:'hoai-thi',photo:'/brand/team/hoai-thi.webp?v=03d259a0',name:'Nguyễn Thị Hoài Thi',role:'Tami (M4): Nghiên cứu và xây dựng nội dung chuyên môn cho trợ lý AI; thiết kế bài trình bày'},
  {id:'thanh-tam',photo:'/brand/team/thanh-tam.webp',name:'Trương Thị Thanh Tâm',role:'DataHub (M1): Nghiên cứu và xây dựng nội dung chuyên môn cho thư viện dữ liệu; thiết kế bài trình bày'},
- {id:'phuong-linh',photo:'/brand/team/phuong-linh.webp',name:'Phạm Lê Phương Linh',role:'MetricLab (SPI): Xây dựng cơ sở phương pháp, triển khai thuật toán SPI và chuẩn hóa trình bày'},
- {id:'trung-kien',photo:'/brand/team/trung-kien.webp',name:'Nguyễn Trung Kiên',role:'MetricLab (ESG): Xây dựng nội dung và cơ sở nghiên cứu đánh giá ESG'}
+ {id:'phuong-linh',photo:'/brand/team/phuong-linh.webp?v=aa1273cd',name:'Phạm Lê Phương Linh',role:'MetricLab (SPI): Xây dựng cơ sở phương pháp, triển khai thuật toán SPI và chuẩn hóa trình bày'},
+ {id:'trung-kien',photo:'/brand/team/trung-kien.webp?v=81e4f4ea',name:'Nguyễn Trung Kiên',role:'MetricLab (ESG): Xây dựng nội dung và cơ sở nghiên cứu đánh giá ESG'}
 ];
 function MemberCard({member}:{member:Member}){
  const [failed,setFailed]=useState(false);
