@@ -10,7 +10,8 @@ export const palette=['#005A9C','#60C1E5','#148B86','#8DB8D6','#8366B5','#D3A34C
 type BoxResult=ReturnType<typeof outlierRows>;
 type BoxGroup={name:string;result:BoxResult;box:number[]};
 const chartNumber=(v:number|null|undefined)=>v==null||!Number.isFinite(v)?'—':new Intl.NumberFormat('vi-VN',{maximumSignificantDigits:7}).format(v);
-const safeText=(v:unknown)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]??c));
+const escapeEntities:Record<string,string>={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+const safeText=(v:unknown)=>String(v??'').replace(/[&<>"']/g,c=>escapeEntities[c]??c);
 const tooltipBase={trigger:'item' as const,confine:true,backgroundColor:'#fff',borderColor:'#dce7ef',borderWidth:1,padding:12,textStyle:{color:'#1b365d',fontSize:12,fontFamily:'Be Vietnam Pro, Roboto, sans-serif'},extraCssText:'border-radius:8px;box-shadow:0 5px 18px rgba(27,54,93,.12);'};
 function tooltipRows(title:string,rows:[string,string][],foot?:string){
  return '<div style="min-width:190px;font-size:12px;line-height:1.55"><div style="font-weight:650;margin-bottom:7px;padding-bottom:6px;border-bottom:1px solid #e3edf4">'+safeText(title)+'</div>'+rows.map(([label,value])=>'<div style="display:flex;justify-content:space-between;gap:20px;margin:3px 0"><span style="color:#546b80">'+safeText(label)+'</span><strong style="font-weight:600;font-variant-numeric:tabular-nums">'+safeText(value)+'</strong></div>').join('')+(foot?'<div style="border-top:1px solid #e3edf4;margin-top:7px;padding-top:6px;color:#546b80">'+safeText(foot)+'</div>':'')+'</div>';
