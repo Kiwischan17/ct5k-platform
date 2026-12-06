@@ -28,7 +28,8 @@ function Plot({title,labels,series,percent=false,horizontal=false}:Props){
  return <figure className="m4-plot"><figcaption>{title}</figcaption>{failed&&<p className="m4-muted">Không hiển thị được ECharts; xem bảng số liệu bên trên.</p>}<div ref={ref} className="m4-chart" style={{height:horizontal?Math.max(260,labels.length*29+55):280,width:'100%',minWidth:0}} role="img" aria-label={title}/></figure>;
 }
 export function chartSpecs(a:Answer):Props[]{
- const p=a.seriesProfile,s=a.sectorProfile;
+ const p=a.seriesProfile,s=a.sectorProfile,r=a.researchProfile;
+ if(r){const labels=r.rows.map(x=>String(x.year));const groups=new Map<string,number[]>();r.columns.forEach((c,i)=>groups.set(c.unit,[...(groups.get(c.unit)??[]),i]));return [...groups].map(([unit,indices])=>({title:'Đối chiếu chỉ tiêu ('+(unit||'không ghi đơn vị')+')',labels,percent:unit==='%',series:indices.map(i=>({name:r.columns[i].label,type:'line' as const,data:r.rows.map(row=>row.values[i])}))}))}
  if(p){const labels=p.series.map(r=>String(r.year));const charts:Props[]=[{title:'Xu hướng '+p.metric,labels,series:[{name:p.unit||p.metric,type:'line',data:p.series.map(r=>r.value)}]}];if(p.series.some(r=>r.yoy!==null))charts.push({title:'Tăng trưởng so với năm liền trước (YoY)',labels,percent:true,series:[{name:'YoY',type:'bar',data:p.series.map(r=>r.yoy)}]});return charts}
  if(!a.chart)return [];
  const items=a.evidence.filter(e=>typeof e.value==='number'&&Number.isFinite(e.value));if(!items.length)return [];

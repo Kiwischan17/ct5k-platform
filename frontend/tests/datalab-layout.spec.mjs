@@ -169,3 +169,9 @@ test('Tami retrieves requested historical years from a year-filtered DataHub sou
  });
  expect(result.original).toBe(1);expect(result.expanded).toBe(16);expect(result.years).toContain(2023);expect(result.years).toContain(2024);expect(result.evidence).toEqual([['2023',433805036898.465],['2024',476324572783.807]]);expect(result.sent).toBeTruthy();
 });
+
+test('Tami joins GDP, imports and exports by year and derives verified trade measures',async({page})=>{
+ await page.goto('http://127.0.0.1:5173/');
+ const result=await page.evaluate(async()=>{const {provider}=await import('/src/features/datasets/dataSource.ts');const {systemSource}=await import('/src/features/advisor/sources.ts');const {researchIds,runResearch}=await import('/src/features/advisor/researchTools.ts');const q='Đánh giá phụ thuộc nhập khẩu giai đoạn 2010–2025';const catalog=await provider.list(),ids=researchIds(q,catalog),inputs=await Promise.all(ids.map(id=>systemSource(catalog.find(m=>m.id===id))));const result=runResearch(q,inputs,ids);return {ids,profile:result.researchProfile}});
+ expect(result.ids).toHaveLength(3);expect(result.profile.rows).toHaveLength(16);const last=result.profile.rows.at(-1);expect(last.year).toBe(2025);expect(last.values[1]).toBe(473997023086.435);expect(last.values[3]).toBeCloseTo(100*last.values[1]/last.values[0],8);expect(last.values[4]).toBeCloseTo(100*(last.values[1]+last.values[2])/last.values[0],8);expect(last.values[5]).toBeCloseTo(last.values[2]-last.values[1],3);
+});
