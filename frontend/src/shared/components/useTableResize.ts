@@ -21,7 +21,7 @@ export function useTableResize(root:RefObject<HTMLDivElement|null>){
  function fit(index:number){const h=current();if(!h||!h.headers[index])return;const cells=[h.headers[index],...Array.from(h.table.tBodies).flatMap(b=>Array.from(b.rows,r=>r.cells[index]).filter(Boolean))];
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');if(!ctx)return;let width=56;for(const cell of cells){const cs=getComputedStyle(cell);ctx.font=cs.font||[cs.fontWeight,cs.fontSize,cs.fontFamily].join(' ');const text=cell.textContent??'';width=Math.max(width,ctx.measureText(text.trim()).width+parseFloat(cs.paddingLeft||'0')+parseFloat(cs.paddingRight||'0')+22)}apply(index,Math.ceil(Math.min(700,width)))}
  useEffect(()=>{
-  const el=root.current;if(!el)return;let drag:{index:number;x:number;width:number;pointer:number}|null=null,suppressUntil=0,hover:HTMLTableCellElement|null=null;
+  const element=root.current;if(!element)return;const el:HTMLDivElement=element;let drag:{index:number;x:number;width:number;pointer:number}|null=null,suppressUntil=0,hover:HTMLTableCellElement|null=null;
   function edge(e:MouseEvent){const h=current();if(!h||!(e.target instanceof Element))return null;const cell=e.target.closest<HTMLTableCellElement>('thead th');const index=h.headers.indexOf(cell!);if(index<0||!cell)return null;const rect=cell.getBoundingClientRect();return rect.right-e.clientX>=-1&&rect.right-e.clientX<=9?{cell,index}:null}
   function hoverMove(e:PointerEvent){if(drag)return;const hit=edge(e);if(hover!==hit?.cell){hover?.classList.remove('ct-column-edge');hover=hit?.cell??null;hover?.classList.add('ct-column-edge')}}
   function leave(){hover?.classList.remove('ct-column-edge');hover=null}
