@@ -496,3 +496,6 @@ dialog.m2-workspace-dialog.m2-dialog-form{width:540px;min-width:0}
 .m2-shell .m2-workspace-body :is(.m2-table-scroll,.m2-report-sheet,.m2-visual-settings,.m2-clean-tools>.m2-card,.m2-clean-history>.m2-card,.m2-profile-detail-body,.m2-source-panel,.m2-stats-controls>.m2-card){overscroll-behavior-y:auto}
 .m2-shell .m2-table-scroll{scroll-behavior:auto}
 }
+
+/* DataLab outlier tools */
+.m2-outlier-controls{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.m2-outlier-controls .m2-label{flex:1;min-width:110px}.m2-outlier-summary{margin:12px 0}.m2-outlier-summary .m2-prof-mini{grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}.m2-outlier-summary .m2-muted{display:flex;align-items:center;gap:5px;margin:8px 0}.m2-outlier-count{border:0;background:transparent;color:var(--ct-accent-foreground,#005a9c);font:inherit;font-weight:600;cursor:pointer;padding:4px 8px}.m2-outlier-count:hover{text-decoration:underline}

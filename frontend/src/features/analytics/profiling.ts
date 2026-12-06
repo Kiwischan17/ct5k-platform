@@ -38,13 +38,19 @@ export function duplicateRows(f:Frame,keys:string[],skipMissing:boolean){
  return out;
 }
 export function outlierRows(a:{row:number;value:number}[],method:string,threshold:number){
- if(a.length<4)return {rows:[],lower:null,upper:null};
- const s=stats(a.map(x=>x.value));
- let lower:number,upper:number;
- if(method==='z'){if(!s.sd||!s.mean&&s.mean!==0)return {rows:[],lower:null,upper:null};lower=s.mean!-threshold*s.sd;upper=s.mean!+threshold*s.sd;}
- else{const iqr=s.q3!-s.q1!;lower=s.q1!-threshold*iqr;upper=s.q3!+threshold*iqr;}
- if(!Number.isFinite(lower)||!Number.isFinite(upper))return {rows:[],lower:null,upper:null};
- return {rows:a.filter(x=>x.value<lower||x.value>upper),lower,upper};
+ const valid=a.filter(x=>Number.isFinite(x.value)),n=valid.length,s=stats(valid.map(x=>x.value)),iqr=s.q1===null||s.q3===null?null:s.q3-s.q1;
+ const base={n,q1:s.q1,median:s.median,q3:s.q3,iqr,mean:s.mean,sd:s.sd};
+ const empty=(reason:string)=>({...base,rows:[] as (typeof a[number]&{z:number|null;side:string})[],lower:null,upper:null,rate:null,whiskers:null as number[]|null,reason});
+ if(!Number.isFinite(threshold)||threshold<=0)return empty('Ngưỡng phải là số dương.');
+ if(n<4)return empty('Cần ít nhất 4 quan sát hợp lệ.');
+ if(method==='z'&&(!s.sd||s.mean===null))return empty('Z-score cần độ lệch chuẩn mẫu dương.');
+ const lower=method==='z'?s.mean!-threshold*s.sd!:s.q1!-threshold*iqr!,upper=method==='z'?s.mean!+threshold*s.sd!:s.q3!+threshold*iqr!;
+ if(!Number.isFinite(lower)||!Number.isFinite(upper))return empty('Không tính được ngưỡng hữu hạn.');
+ const rows=valid.filter(x=>x.value<lower||x.value>upper).map(x=>({...x,z:s.sd&&s.mean!==null?(x.value-s.mean)/s.sd:null,side:x.value<lower?'Dưới ngưỡng':'Trên ngưỡng'}));
+ const inner=valid.filter(x=>x.value>=lower&&x.value<=upper).map(x=>x.value);
+ // Conventional Tukey whiskers use the most extreme observed non-outlier, not the fence itself.
+ const whiskers=method==='iqr'&&inner.length?[inner.reduce((a,b)=>Math.min(a,b)),s.q1!,s.median!,s.q3!,inner.reduce((a,b)=>Math.max(a,b))]:null;
+ return {...base,rows,lower,upper,rate:100*rows.length/n,whiskers,reason:''};
 }
 export function pearson(f:Frame,a:Field,b:Field,rules:Record<string,Rule>){
  let n=0,mx=0,my=0,sx=0,sy=0,c=0;
