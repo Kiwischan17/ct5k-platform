@@ -1,3 +1,4 @@
+import {useModalInteraction} from './useModalInteraction';
 import {useDragAutoScroll} from './useDragAutoScroll';
 import {useEffect,useMemo,useRef,useState,type KeyboardEvent as ReactKeyboardEvent,type ClipboardEvent} from 'react';
 import {loadSheets,suggest,prepare,toFrame,width,columnName,dataStartRow,type Sheet,type ImportRange} from './importTable';
@@ -16,7 +17,8 @@ export default function ImportWizard({file,sourceLabel,initialSelection,preloade
  const dragRef=useRef<{start:CellPoint;end:CellPoint}|null>(null);
  const tableRef=useRef<HTMLDivElement>(null),keyboardAnchor=useRef<CellPoint|null>(null),keyboardActive=useRef<CellPoint|null>(null);
  useEffect(()=>{let alive=true;setLoading(true);setError('');(preloadedSheets?Promise.resolve(preloadedSheets):loadSheets(file)).then(ss=>{if(alive){const i=initialSelection&&ss[initialSelection.sheetIndex]?initialSelection.sheetIndex:0;setSheets(ss);setIdx(i);setRange(initialSelection&&i===initialSelection.sheetIndex?initialSelection.range:suggest(ss[i].rows));setPage(0)}}).catch(e=>{if(alive)setError(e instanceof Error?e.message:'Không đọc được tệp.')}).finally(()=>{if(alive)setLoading(false)});return()=>{alive=false}},[file,initialSelection,preloadedSheets]);
- useEffect(()=>{const esc=(event:KeyboardEvent)=>{if(event.key==='Escape')onCancel()};window.addEventListener('keydown',esc);return()=>window.removeEventListener('keydown',esc)},[onCancel]);
+ const modalRef=useRef<HTMLElement>(null);
+ useModalInteraction(modalRef,true,onCancel);
  useEffect(()=>{if(range)setRangeText(address(range))},[range]);
  const sheet=sheets[idx],total=sheet?.rows.length??0,cols=useMemo(()=>sheet?width(sheet.rows):0,[sheet]);
  const preview=useMemo(()=>{if(!sheet||!range)return null;try{return {value:prepare(sheet.rows,range),error:''}}catch(e){return {value:null,error:e instanceof Error?e.message:'Phạm vi không hợp lệ.'}}},[sheet,range]);
@@ -35,9 +37,9 @@ export default function ImportWizard({file,sourceLabel,initialSelection,preloade
  const visibleCols=Array.from({length:raw?cols:preview?.value?.headers.length??0},(_,i)=>i);
  const selection=drag?rect(drag.start,drag.end):range;
  const currentPage=Math.min(page,Math.max(0,Math.ceil(rowset.length/20)-1));
- return <div className="ct-import-backdrop"><section className="ct-import" role="dialog" aria-modal="true" aria-labelledby="ct-import-title">
+ return <div className="ct-import-backdrop"><section ref={modalRef} tabIndex={-1} className="ct-import" role="dialog" aria-modal="true" aria-labelledby="ct-import-title">
  <header><div><h2 id="ct-import-title">Xem trước và chọn dữ liệu</h2><p>{file.name}</p></div><button type="button" className="ct-import-btn" onClick={onCancel}>Đóng</button></header>
- {loading?<p className="ct-import-status">Đang đọc nguồn dữ liệu…</p>:sheet&&range?<><div className="ct-import-main">
+ {loading?<p className="ct-import-status" role="status">Đang đọc nguồn dữ liệu…</p>:sheet&&range?<><div className="ct-import-main">
  <aside><h3>Trang tính</h3>{sheets.map((s,i)=><button type="button" className={'ct-import-sheet '+(i===idx?'selected':'')} key={i} onClick={()=>choose(i)}>{s.name}<small>{s.rows.length} hàng, {width(s.rows)} cột</small></button>)}
  <h3>Phạm vi dữ liệu</h3><label>Vùng ô (A1:B10)<div className="ct-import-range"><input aria-label="Tọa độ vùng dữ liệu" value={rangeText} onChange={e=>setRangeText(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();applyAddress()}}}/><button type="button" className="ct-import-btn" onClick={applyAddress}>Áp dụng</button></div></label>
  <label className="ct-import-check"><input type="checkbox" checked={range.hasHeader} onChange={e=>change('hasHeader',e.target.checked)}/> Có hàng tiêu đề</label>
@@ -51,7 +53,7 @@ export default function ImportWizard({file,sourceLabel,initialSelection,preloade
  {raw&&<p className="ct-import-note">Kéo để chọn ô. Bấm số hàng hoặc tên cột để chọn cả hàng hoặc cột.</p>}
  <div className={'ct-import-table '+(raw?'ct-selectable':'')} ref={tableRef} tabIndex={0} aria-label="Xem trước bảng dữ liệu" onKeyDown={tableKeys} onCopy={copyRange}><table><thead><tr><th>{raw?<button type="button" title="Chọn toàn bộ bảng" onClick={()=>selectRect({row:1,col:1},{row:total,col:cols})}>↖</button>:'Hàng'}</th>{visibleCols.map(c=><th key={c}>{raw?<button type="button" title={'Chọn toàn bộ cột '+columnName(c+1)} onClick={()=>selectRect({row:1,col:c+1},{row:total,col:c+1})}>{columnName(c+1)}</button>:preview?.value?.headers[c]}</th>)}</tr></thead>
  <tbody>{rowset.slice(currentPage*20,currentPage*20+20).map((row,i)=>{const n=currentPage*20+i+1;return <tr key={n}><th>{raw?<button type="button" title={'Chọn toàn bộ hàng '+n} onClick={()=>selectRect({row:n,col:1},{row:n,col:cols})}>{n}</button>:n}</th>{visibleCols.map(c=>{const selected=!!(raw&&selection&&n>=selection.header&&n<=selection.lastRow&&c+1>=selection.firstCol&&c+1<=selection.lastCol);const header=selected&&range.hasHeader&&selection&&n<selection.header+range.headerRows;return <td key={c} data-row={n} data-col={c+1} className={raw?(selected?(header?'ct-selected-cell ct-header-cell':'ct-selected-cell'):'outside-row'):undefined} title={String(row[c]??'')} onPointerDown={e=>{if(raw&&e.button===0&&e.pointerType==='mouse'){e.preventDefault();tableRef.current?.focus({preventScroll:true});if(e.shiftKey){const p=keyboardAnchor.current??{row:range.header,col:range.firstCol};keyboardAnchor.current=p;keyboardActive.current={row:n,col:c+1};selectRect(p,keyboardActive.current)}else begin(n,c+1)}}} onPointerEnter={()=>extend(n,c+1)}>{row[c]===null||row[c]===undefined?'':String(row[c])}</td>})}</tr>})}</tbody></table></div>
- <div className="ct-import-pagination"><span>{rowset.length?`${currentPage*20+1}–${Math.min((currentPage+1)*20,rowset.length)} / ${rowset.length} hàng`:"0 hàng"}</span><PageNav page={currentPage+1} pages={Math.ceil(rowset.length/20)} onChange={v=>setPage(v-1)}/></div>{preview?.error&&<p className="ct-import-error">{preview.error}</p>}
+ <div className="ct-import-pagination"><span>{rowset.length?`${currentPage*20+1}–${Math.min((currentPage+1)*20,rowset.length)} / ${rowset.length} hàng`:"0 hàng"}</span><PageNav page={currentPage+1} pages={Math.ceil(rowset.length/20)} onChange={v=>setPage(v-1)}/></div>{preview?.error&&<p className="ct-import-error" role="alert">{preview.error}</p>}
  </main></div>
  <footer><span>{address(range)}{preview?.value&&` (${preview.value.data.length} dòng, ${preview.value.headers.length} biến)`}</span><div><button type="button" className="ct-import-btn" onClick={onCancel}>Hủy</button><button type="button" className="ct-import-btn primary" disabled={!preview?.value||rangeText.trim().toUpperCase()!==address(range).toUpperCase()} onClick={()=>{try{const f=toFrame(file.name,sheet,range);onImport(sourceLabel?{...f,source:sourceLabel}:f,{sheetIndex:idx,range})}catch(e){setError(e instanceof Error?e.message:'Không nhập được dữ liệu.')}}}>Nạp dữ liệu</button></div></footer></>:null}
  {error&&<p role="alert" className="ct-import-error">{error}</p>}</section></div>

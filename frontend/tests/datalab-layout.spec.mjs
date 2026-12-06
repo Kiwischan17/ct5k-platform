@@ -181,3 +181,17 @@ test('outlier tools use consistent sample Z-score and Tukey IQR fences',async({p
  const result=await page.evaluate(async()=>{const {outlierRows}=await import('/src/features/analytics/profiling.ts');const rows=[1,2,3,4,100].map((value,i)=>({row:i+1,value}));return {iqr:outlierRows(rows,'iqr',1.5),wide:outlierRows(rows,'iqr',100),z:outlierRows(rows,'z',1.5),constant:outlierRows([1,1,1,1].map((value,i)=>({row:i+1,value})),'z',3),short:outlierRows(rows.slice(0,2),'iqr',1.5)}});
  expect(result.iqr.q1).toBe(2);expect(result.iqr.q3).toBe(4);expect(result.iqr.lower).toBe(-1);expect(result.iqr.upper).toBe(7);expect(result.iqr.rows.map(r=>r.row)).toEqual([5]);expect(result.iqr.rate).toBe(20);expect(result.iqr.whiskers).toEqual([1,2,3,4,4]);expect(result.wide.rows).toHaveLength(0);expect(result.z.rows.map(r=>r.row)).toEqual([5]);expect(result.constant.lower).toBeNull();expect(result.short.lower).toBeNull();
 });
+
+test('shared read-only grids support row and column selection without editing data',async({page})=>{
+ await page.goto('http://127.0.0.1:5173/analytics?dataset=wdi-fp-cpi-totl');
+ const grid=page.locator('.ct-selectable-table').filter({has:page.locator('tbody td')}).first();
+ await expect(grid).toBeVisible({timeout:20000});
+ const first=grid.locator('tbody td').first();await first.click();
+ await expect(first).toHaveClass(/ct-cell-active/);
+ await page.keyboard.press('Shift+Space');
+ const row=first.locator('..');await expect(row.locator('td.ct-cell-selected')).toHaveCount(await row.locator('td').count());
+ await page.keyboard.press('Escape');await expect(grid.locator('.ct-cell-selected')).toHaveCount(0);
+ await first.click();await page.keyboard.press('Control+Space');
+ await expect(grid.locator('td.ct-cell-selected')).toHaveCount(await grid.locator('tbody tr').count());
+ await page.keyboard.press('Escape');await expect(grid.locator('.ct-cell-selected')).toHaveCount(0);
+});

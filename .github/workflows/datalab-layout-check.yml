@@ -22,6 +22,14 @@ jobs:
       - run: npm install --no-save --package-lock=false @playwright/test
       - run: npx playwright install --with-deps chromium
       - run: |
-          npm run dev -- --host 127.0.0.1 > /tmp/ct5k-vite.log 2>&1 &
-          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:5173 >/dev/null && break; sleep 1; done
+          node ./node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5173 --strictPort > /tmp/ct5k-vite.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; cat /tmp/ct5k-vite.log' EXIT
+          ready=0
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:5173 >/dev/null 2>&1; then ready=1; break; fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if [ "$ready" != 1 ]; then echo 'Vite did not start'; exit 1; fi
           npx playwright test tests/datalab-layout.spec.mjs --reporter=line

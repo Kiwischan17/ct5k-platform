@@ -1,0 +1,8 @@
+# Quy chuẩn tương tác CT5K
+
+- Bảng đọc dữ liệu dùng `SelectableTable`: chọn ô, kéo vùng, Shift+click, Ctrl/Cmd+click, Ctrl/Cmd+A, Ctrl/Cmd+C, phím mũi tên, Shift+mũi tên, Ctrl/Cmd+mũi tên, Home/End, Escape; Shift+Space chọn hàng, Ctrl/Cmd+Space chọn cột. Chỉ áp dụng cho bảng đang được lấy tiêu điểm. Chọn tất cả áp dụng cho trang đang hiển thị. Sao chép TSV; ưu tiên data-copy-value khi có giá trị gốc. Không chỉnh sửa dữ liệu nguồn.
+- Nút, liên kết, ô nhập, menu và nội dung soạn thảo giữ thao tác riêng. Bảng nhập liệu giữ cơ chế chọn vùng nguồn xuyên trang. Chức năng lọc, sắp xếp và xuất dữ liệu vẫn theo ngữ nghĩa từng module.
+- Cửa sổ dùng dialog HTML có sẵn hoặc useModalInteraction cho lớp phủ hiện hữu; Tab tuần hoàn trong lớp phủ, Escape đóng khi được phép, trả tiêu điểm về nơi mở. Escape trong vùng chọn bảng được xử lý tại bảng trước.
+- Phản hồi lỗi dùng role=alert, trạng thái đang tải dùng role=status khi phù hợp. Giữ nguyên giao diện và bộ biểu tượng Material Symbols Rounded.
+- Không triển khai dán/sửa ô trực tiếp, đổi chiều rộng cột hoặc menu chuột phải chung trong đợt này. Không can thiệp thuật toán phân tích. M5 dùng thẻ tin, không áp quy chuẩn bảng lên thẻ.
+- Các thao tác bàn phím và khả năng tiếp cận nâng cao là phần mở rộng trải nghiệm, chưa phải cam kết chi tiết trong báo cáo 05/12/2026.

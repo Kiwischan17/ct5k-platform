@@ -163,3 +163,9 @@ html:has(.public-shell),body:has(.public-shell),html:has(.m1-shell .m1-discovery
 .ct-selectable-table tbody td.ct-cell-selected{background:var(--ct-active,#e7f0fa)!important}
 .ct-selectable-table tbody td.ct-cell-active{box-shadow:inset 0 0 0 2px var(--ct-accent-solid,#005a9c)}
 }
+
+/* Shared, read-only data grid interaction. Row headers are copyable; generated row indices are not. */
+.ct-selectable-table tbody th[scope="row"]:not(.m2-row-index){cursor:cell;user-select:none}
+.ct-selectable-table tbody th.ct-cell-selected{background:var(--ct-active,#e7f0fa)!important}
+.ct-selectable-table tbody th.ct-cell-active{box-shadow:inset 0 0 0 2px var(--ct-accent-solid,#005a9c)}
+.ct-selectable-table :is(button,a,input,select,textarea,[contenteditable]):focus-visible{outline:2px solid var(--ct-light-accent,#60c1e5);outline-offset:-2px}
