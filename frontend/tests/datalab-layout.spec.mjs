@@ -195,3 +195,9 @@ test('shared read-only grids support row and column selection without editing da
  await expect(grid.locator('td.ct-cell-selected')).toHaveCount(await grid.locator('tbody tr').count());
  await page.keyboard.press('Escape');await expect(grid.locator('.ct-cell-selected')).toHaveCount(0);
 });
+
+test('boxplot renders IQR outliers and Vietnamese tooltips from the same result',async({page})=>{
+ await page.goto('http://127.0.0.1:5173/');
+ const result=await page.evaluate(async()=>{const {boxGroup,boxplotOption}=await import('/src/features/analytics/charts.tsx');const g=boxGroup('Toàn bộ',[1,2,3,4,100].map((value,i)=>({row:i+1,value}))),opt=boxplotOption([g]),clean=boxplotOption([boxGroup('Không ngoại lai',[1,2,3,4,5].map((value,i)=>({row:i+1,value})))]);return {box:opt.series[0].data[0],points:opt.series[1].data,subtitle:opt.title.subtext,hover:opt.tooltip.formatter({seriesIndex:0,dataIndex:0}),pointHover:opt.tooltip.formatter({seriesIndex:1,value:opt.series[1].data[0]}),clean:clean.title.subtext}});
+ expect(result.box).toEqual([1,2,3,4,4]);expect(result.points[0].slice(0,3)).toEqual([0,100,5]);expect(result.subtitle).toContain('1 / 5');expect(result.hover).toContain('Trung vị (Q2)');expect(result.hover).toContain('Ngưỡng trên');expect(result.pointHover).toContain('Giá trị ngoại lai');expect(result.clean).toContain('0 / 5');
+});

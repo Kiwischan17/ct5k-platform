@@ -5,7 +5,7 @@ import type {ReactNode} from 'react';
 import {Glyph,PageNav} from '../../shared/components/ui';
 import {fmt,missing,isMeasure,stats,exportCSV,type Frame,type Field} from './engine';
 import {roleLabels,typeLabels,periodKind} from './recognition';
-import {ChartView,chartOption,initialChart} from './charts';
+import {ChartView,chartOption,initialChart,boxGroup,boxplotOption} from './charts';
 import {classify,decimal,quality,duplicateRows,outlierRows,pearson,expected,statusNames,statuses,type Rule,type Status} from './profiling';
 const colors:Record<Status,string>={pass:'#168C81',missing:'#A3AFBA',invalid:'#CB6262',review:'#D3A34C'};
 const pct=(n:number,d:number)=>d?new Intl.NumberFormat('vi-VN',{maximumFractionDigits:1}).format(100*n/d)+'%':'—';
@@ -65,7 +65,7 @@ export default function DataProfiling({f,onClean,rules,setRules,initialKey='',on
  const isNum=!!field&&isMeasure(field)&&['number','integer'].includes(expected(field,rules[field.key]));
  const isIdentifier=field?.analysisRole==='identifier';
  const freq=useMemo(()=>{const m=new Map<string,number>();if(field)for(const {r} of passed){const v=String(r[field.key]);m.set(v,(m.get(v)??0)+1)}return [...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'vi',{numeric:true}))},[passed,field]);
- const chart=useMemo(()=>isNum&&view!=='stats'?chartOption({...f,rows:passed.map(x=>x.r)},{...initialChart,type:view==='box'?'boxplot':'histogram',y:field?.key??'',xTitle:field?.label??'',yTitle:view==='box'?'':'Số quan sát',labels:view!=='box',legend:false}):null,[f,passed,field,view,isNum]);
+ const chart=useMemo(()=>{if(!isNum||view==='stats')return null;if(view==='box'){const g=boxGroup('Toàn bộ',measures);return g?boxplotOption([g],{toolbox:{right:15,feature:{saveAsImage:{name:'CT5K-chart'}}}}):null}return chartOption({...f,rows:passed.map(x=>x.r)},{...initialChart,type:'histogram',y:field?.key??'',xTitle:field?.label??'',yTitle:'Số quan sát',labels:true,legend:false})},[f,passed,field,view,isNum,measures]);
  const issueRows=useMemo(()=>{
   if(issue==='duplicate'||issue==='key')return (issue==='duplicate'?duplicates:keyDuplicates).map(v=>({row:v.row,value:'Dòng '+v.first,reason:'Trùng với dòng trước'}));
   if(issue==='outlier')return out.rows.map(v=>({row:v.row,value:String(v.value),reason:'Ngoài ngưỡng '+(method==='z'?'Z-score':'IQR')}));

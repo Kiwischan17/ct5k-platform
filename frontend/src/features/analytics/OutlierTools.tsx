@@ -2,7 +2,7 @@ import {useState} from 'react';
 import SelectableTable from '../../shared/components/SelectableTable';
 import {Glyph,PageNav} from '../../shared/components/ui';
 import {fmt,exportCSV} from './engine';
-import {ChartView} from './charts';
+import {ChartView,boxplotOption,outlierPointTooltip} from './charts';
 import type {outlierRows} from './profiling';
 export type OutlierResult=ReturnType<typeof outlierRows>;
 export const outlierThresholdFor=(method:string)=>method==='z'?3:1.5;
@@ -14,8 +14,8 @@ export function outlierSummary(a:OutlierResult,method:string,threshold:number):[
 }
 export function outlierChart(a:OutlierResult,label:string,method:string):Parameters<typeof ChartView>[0]['option']|undefined{
  if(a.lower===null||a.upper===null)return;
- if(method==='iqr'&&a.whiskers)return {tooltip:{trigger:'item'},grid:{left:60,right:30,top:20,bottom:40,containLabel:true},xAxis:{type:'category',data:[label]},yAxis:{type:'value',scale:true},series:[{name:'Biểu đồ hộp',type:'boxplot',boxWidth:['20%','65%'],data:[a.whiskers],itemStyle:{color:'#e7f0fa',borderColor:'#005a9c',borderWidth:2}},{name:'Ngoại lai',type:'scatter',data:a.rows.map(x=>[0,x.value]),symbolSize:8,itemStyle:{color:'#b86a32'}}]};
- return {tooltip:{trigger:'item'},grid:{containLabel:true},xAxis:{type:'value',name:'Dòng'},yAxis:{type:'value',name:'Giá trị',scale:true},series:[{name:'Ngoại lai',type:'scatter',data:a.rows.map(x=>[x.row,x.value]),itemStyle:{color:'#b86a32'},markLine:{silent:true,symbol:'none',data:[{name:'Ngưỡng dưới',yAxis:a.lower},{name:'Ngưỡng trên',yAxis:a.upper}]}}]};
+ if(method==='iqr'&&a.whiskers)return boxplotOption([{name:label,result:a,box:a.whiskers}]);
+ return {tooltip:{trigger:'item',confine:true,formatter:outlierPointTooltip},grid:{containLabel:true},xAxis:{type:'value',name:'Dòng'},yAxis:{type:'value',name:'Giá trị',scale:true},series:[{name:'Ngoại lai',type:'scatter',data:a.rows.map(x=>[x.row,x.value,x.row,x.z,x.side]),encode:{x:0,y:1},itemStyle:{color:'#b86a32'},markLine:{silent:true,symbol:'none',data:[{name:'Ngưỡng dưới',yAxis:a.lower},{name:'Ngưỡng trên',yAxis:a.upper}]}}]};
 }
 export function OutlierSummary({result,method,threshold}:{result:OutlierResult;method:string;threshold:number}){
  return <div className="m2-outlier-summary">{result.reason?<p className="m2-muted">{result.reason}</p>:<><div className="m2-prof-mini">{outlierSummary(result,method,threshold).slice(2).map(([label,v])=><div key={label}><small>{label}</small><strong>{v===null?'—':typeof v==='number'?fmt(v):v}</strong></div>)}</div><p className="m2-muted"><Glyph name="info"/> Ngoại lai là dấu hiệu cần xem xét, không mặc nhiên là lỗi dữ liệu.</p></>}</div>;
