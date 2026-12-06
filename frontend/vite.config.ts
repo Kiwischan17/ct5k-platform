@@ -66,5 +66,6 @@ function advisorDev(env: Record<string, string>): Plugin {
 export default defineConfig(({mode}) => ({
   resolve:{alias:{'ct5k-ui':fileURLToPath(new URL('./src/shared/preferences',import.meta.url))}},
   plugins: [uiStringsPlugin(),react({jsxImportSource:'ct5k-ui'}), newsDev(), sheetsDev(), advisorDev(loadEnv(mode, process.cwd(), ['GEMINI_', 'GROQ_', 'OPENROUTER_', 'CLOUDFLARE_']))],
+  optimizeDeps: {exclude: ['virtual:ct5k-ui-strings']},
   server: {proxy: {'/api/spi': 'http://127.0.0.1:8783'}},
 }));

@@ -201,3 +201,19 @@ test('boxplot renders IQR outliers and Vietnamese tooltips from the same result'
  const result=await page.evaluate(async()=>{const {boxGroup,boxplotOption}=await import('/src/features/analytics/charts.tsx');const g=boxGroup('Toàn bộ',[1,2,3,4,100].map((value,i)=>({row:i+1,value}))),opt=boxplotOption([g]),clean=boxplotOption([boxGroup('Không ngoại lai',[1,2,3,4,5].map((value,i)=>({row:i+1,value})))]);return {box:opt.series[0].data[0],points:opt.series[1].data,subtitle:opt.title.subtext,hover:opt.tooltip.formatter({seriesIndex:0,dataIndex:0}),pointHover:opt.tooltip.formatter({seriesIndex:1,value:opt.series[1].data[0]}),clean:clean.title.subtext}});
  expect(result.box).toEqual([1,2,3,4,4]);expect(result.points[0].slice(0,3)).toEqual([0,100,5]);expect(result.subtitle).toContain('1 / 5');expect(result.hover).toContain('Trung vị (Q2)');expect(result.hover).toContain('Ngưỡng trên');expect(result.pointHover).toContain('Giá trị ngoại lai');expect(result.clean).toContain('0 / 5');
 });
+
+test('read-only grid context menu selects a row and resizes columns locally',async({page})=>{
+ await page.goto('http://127.0.0.1:5173/analytics?dataset=wdi-fp-cpi-totl');
+ const grid=page.locator('.ct-selectable-table').filter({has:page.locator('tbody td')}).first();
+ await expect(grid).toBeVisible({timeout:20000});
+ const first=grid.locator('tbody td').first(),original=await first.textContent();
+ await first.click({button:'right'});
+ const menu=page.getByRole('menu',{name:'Thao tác bảng dữ liệu'});await expect(menu).toBeVisible();
+ await menu.getByRole('menuitem',{name:/Chọn hàng/}).click();
+ const row=first.locator('..');await expect(row.locator('td.ct-cell-selected')).toHaveCount(await row.locator('td').count());
+ const head=grid.locator('thead th').last(),b=await head.boundingBox();expect(b).toBeTruthy();
+ await page.mouse.move(b.x+b.width-3,b.y+b.height/2);await page.mouse.down();await page.mouse.move(b.x+b.width+47,b.y+b.height/2,{steps:5});await page.mouse.up();
+ await expect(grid.locator('table')).toHaveClass(/ct-table-resized/);
+ await expect(first).toHaveText(original);
+ await first.click({button:'right'});await menu.getByRole('menuitem',{name:'Đặt lại độ rộng cột'}).click();await expect(grid.locator('table')).not.toHaveClass(/ct-table-resized/);
+});
