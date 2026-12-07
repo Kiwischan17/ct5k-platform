@@ -1,3 +1,4 @@
+import {projectColumns} from '../../shared/components/ColumnPicker';
 import {infer, numeric, parseCSV, rowsToFrame, type Field, type Frame} from '../analytics/engine';
 import {filterRows, normalize, provider, type Metadata, type Observation, type Selection} from '../datasets/dataSource';
 
@@ -125,5 +126,5 @@ export async function sourceForYears(source:TableSource,years:number[]):Promise<
  const filters:Selection={...source.filters};
  if(!source.filters){for(const c of m.columns.filter(c=>c.role!=='time'&&(c.filter??c.role==='dimension'))){const values=[...new Set(source.rows.map(r=>String(r[c.key]??'')))];if(values.length)filters[c.key]=values}}
  delete filters[time.key];
- return systemSource(m,filters);
+ const full=await systemSource(m,filters);return projectColumns(full,source.fields.map(c=>c.key));
 }

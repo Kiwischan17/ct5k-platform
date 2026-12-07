@@ -217,3 +217,9 @@ test('read-only grid context menu selects a row and resizes columns locally',asy
  await expect(first).toHaveText(original);
  await first.click({button:'right'});await menu.getByRole('menuitem',{name:'Đặt lại độ rộng cột'}).click();await expect(grid.locator('table')).not.toHaveClass(/ct-table-resized/);
 });
+
+test('non-contiguous import columns preserve the selected row interval',async({page})=>{
+ await page.goto('http://127.0.0.1:5173/');
+ const r=await page.evaluate(async()=>{const {prepare,toFrame}=await import('/src/shared/components/importTable.ts');const rows=[['Ngày','Tên món','Topping','Giá bán'],['2026-10-19','Trà sữa','',20],['2026-10-20','Cà phê',null,25],['2026-10-21','Trà',null,30]],range={header:1,headerRows:1,lastRow:4,firstCol:1,lastCol:4,hasHeader:true,selectedCols:[1,4]};const p=prepare(rows,range),frame=toFrame('test',{name:'CSV',rows},range),blank=toFrame('test',{name:'CSV',rows},{...range,firstCol:3,lastCol:3,selectedCols:[3]});return {headers:p.headers,data:p.data,fields:frame.fields.map(c=>c.label),count:frame.rows.length,blank:blank.rows.length}});
+ expect(r.headers).toEqual(['Ngày','Giá bán']);expect(r.data).toEqual([['2026-10-19',20],['2026-10-20',25],['2026-10-21',30]]);expect(r.fields).toEqual(r.headers);expect(r.count).toBe(3);expect(r.blank).toBe(3);
+});

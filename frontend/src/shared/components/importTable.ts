@@ -1,6 +1,6 @@
-import {parseCSV,rowsToFrame,type Frame} from '../../features/analytics/engine';
+import {parseCSV,type Frame,canonicalCell,infer,type Field} from '../../features/analytics/engine';
 export type Sheet={name:string;rows:unknown[][]};
-export type ImportRange={header:number;headerRows:number;lastRow:number;firstCol:number;lastCol:number;hasHeader:boolean;dataStart?:number};
+export type ImportRange={header:number;headerRows:number;lastRow:number;firstCol:number;lastCol:number;hasHeader:boolean;dataStart?:number;selectedCols?:number[]};
 export const populated=(v:unknown)=>v!==null&&v!==undefined&&!(typeof v==='string'&&!v.trim());
 export const columnName=(n:number)=>{let s='';for(;n>0;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s};
 export function width(rows:unknown[][]){return rows.reduce((max,row)=>Math.max(max,row.length),0)}
@@ -22,9 +22,10 @@ export function validate(rows:unknown[][],r:ImportRange){
  const w=width(rows),n=rows.length,start=dataStartRow(r);
  if(![r.header,r.headerRows,r.lastRow,r.firstCol,r.lastCol].every(Number.isInteger)||r.header<1||r.header>n||r.lastRow>n||!Number.isInteger(start)||start<r.header+(r.hasHeader?r.headerRows:0)||r.lastRow<start||r.headerRows<1||r.headerRows>3||r.firstCol<1||r.lastCol> w||r.lastCol<r.firstCol)throw Error('Chọn phạm vi hợp lệ và ít nhất một dòng dữ liệu.');
 }
+export function importColumns(r:ImportRange){return r.selectedCols===undefined?Array.from({length:Math.max(0,r.lastCol-r.firstCol+1)},(_,i)=>r.firstCol+i):[...new Set(r.selectedCols)].filter(c=>Number.isInteger(c)&&c>=r.firstCol&&c<=r.lastCol).sort((a,b)=>a-b)}
 export function prepare(rows:unknown[][],r:ImportRange){
  validate(rows,r);
- const cols=Array.from({length:r.lastCol-r.firstCol+1},(_,i)=>r.firstCol-1+i);
+ const cols=importColumns(r).map(c=>c-1);if(!cols.length)throw Error('Chọn ít nhất một cột để nạp dữ liệu.');
  const h=r.hasHeader?rows.slice(r.header-1,r.header-1+r.headerRows):[];
  const used=new Set<string>();const headers=cols.map(c=>{
  const base=h.map(row=>row[c]).filter(populated).map(v=>String(v).trim()).filter((v,i,all)=>i===0||v!==all[i-1]).join(' / ')||'Cột '+columnName(c+1);
@@ -36,8 +37,13 @@ export function prepare(rows:unknown[][],r:ImportRange){
 }
 export function toFrame(name:string,sheet:Sheet,r:ImportRange):Frame{
  const p=prepare(sheet.rows,r);
- const f=rowsToFrame(name+' ('+sheet.name+')',name,[p.headers,...p.data]);
- return {...f,notes:[...f.notes,'Phạm vi nhập: '+columnName(r.firstCol)+r.header+':'+columnName(r.lastCol)+r.lastRow+'. '+(r.hasHeader?'Tiêu đề '+r.headerRows+' hàng.':'Tên cột tự tạo.')+' Dữ liệu bắt đầu ở hàng '+dataStartRow(r)+'. Không tự điền ô gộp hay bỏ dòng chú thích.']};
+ // Keep the explicit row interval even when all selected columns are blank in a row.
+ const fields:Field[]=p.headers.map((label,i)=>({key:'c'+i,label,role:'dimension',kind:'text'}));
+ if(p.data.length>50000||fields.length>150)throw Error('Giới hạn 50.000 dòng và 150 cột.');
+ const rows=p.data.map(row=>Object.fromEntries(fields.map((c,i)=>[c.key,canonicalCell(row[i])])));
+ for(const c of fields)c.kind=infer(rows,c.key);
+ const f:Frame={name:name+' ('+sheet.name+')',source:name,fields,rows,notes:['Giữ tất cả hàng trong phạm vi đã xác nhận, kể cả hàng trống ở các cột được chọn.']};
+ return {...f,notes:[...f.notes,'Phạm vi nhập: '+columnName(r.firstCol)+r.header+':'+columnName(r.lastCol)+r.lastRow+'. Cột nhập: '+importColumns(r).map(columnName).join(', ')+'. '+(r.hasHeader?'Tiêu đề '+r.headerRows+' hàng.':'Tên cột tự tạo.')+' Dữ liệu bắt đầu ở hàng '+dataStartRow(r)+'. Không tự điền ô gộp hay bỏ dòng chú thích.']};
 }
 export async function loadSheets(file:File):Promise<Sheet[]>{
  if(!file.size||file.size>20*1024*1024)throw Error('Tệp phải có dữ liệu và tối đa 20 MB.');

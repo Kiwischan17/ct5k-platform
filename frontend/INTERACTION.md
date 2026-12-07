@@ -8,3 +8,5 @@
 - Các thao tác bàn phím và khả năng tiếp cận nâng cao là phần mở rộng trải nghiệm, chưa phải cam kết chi tiết trong báo cáo 05/12/2026.
 
 - Bảng Chất lượng theo biến là bảng điều hướng: bấm cả dòng để mở hồ sơ biến; tên biến là nút truy cập bằng bàn phím. Thanh chất lượng và số ngoại lai giữ hành động riêng; không dùng chọn vùng ô trên bảng điều hướng này.
+
+- Nhập CSV/XLSX/Google Sheets: chọn cột độc lập với phạm vi hàng; danh sách checkbox, Ctrl+click tiêu đề, xem trước sau nhập. Popup nhập sử dụng dialog HTML top layer. Nguồn CT5K được chọn cột trước khi nạp thủ công vào DataLab/Tami và khi chuyển từ DataHub. Các luồng tự động truy xuất của AI không mở popup. Dữ liệu nguồn giữ nguyên.
