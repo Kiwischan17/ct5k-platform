@@ -507,3 +507,5 @@ dialog.m2-workspace-dialog.m2-dialog-form{width:540px;min-width:0}
 
 /* The variable quality overview is a navigation table, not a cell-selection grid. */
 .m2-prof-table tbody tr{cursor:pointer}.m2-prof-table tbody tr:hover>td{background:var(--ct-active,#e7f0fa)}.m2-prof-table tbody tr.selected>td{background:var(--ct-active,#e7f0fa)}.m2-prof-table tbody tr:focus-within>td{background:var(--ct-active,#e7f0fa)}.m2-prof-table .m2-prof-field{width:100%;cursor:pointer}
+
+.m2-clean-column-picker{margin:10px 0}.m2-clean-column-picker .ct-column-list{max-height:300px}.m2-clean-column-count{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--ct-muted,#546b80)}.m2-clean-column-count strong{font-size:14px;color:var(--ct-text,#1b365d)}.m2-clean-column-picker .ct-column-tools button:disabled{opacity:.45;cursor:default}

@@ -10,3 +10,5 @@
 - Bảng Chất lượng theo biến là bảng điều hướng: bấm cả dòng để mở hồ sơ biến; tên biến là nút truy cập bằng bàn phím. Thanh chất lượng và số ngoại lai giữ hành động riêng; không dùng chọn vùng ô trên bảng điều hướng này.
 
 - Nhập CSV/XLSX/Google Sheets: chọn cột độc lập với phạm vi hàng; danh sách checkbox, Ctrl+click tiêu đề, xem trước sau nhập. Popup nhập sử dụng dialog HTML top layer. Nguồn CT5K được chọn cột trước khi nạp thủ công vào DataLab/Tami và khi chuyển từ DataHub. Các luồng tự động truy xuất của AI không mở popup. Dữ liệu nguồn giữ nguyên.
+
+- Tiền xử lý: Xóa cột dùng danh sách tích chọn nhiều cột và xem trước thay đổi. Một lần xác nhận tạo một bước lịch sử; giữ ít nhất một cột, tương thích thao tác cũ. Tìm kiếm trong danh sách không tự thay đổi cột đã chọn; chọn/bỏ chọn kết quả chỉ tác động các cột đang khớp từ khóa.
