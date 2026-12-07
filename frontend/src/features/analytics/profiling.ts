@@ -37,6 +37,12 @@ export function duplicateRows(f:Frame,keys:string[],skipMissing:boolean){
  f.rows.forEach((r,i)=>{const values=keys.map(k=>r[k]);if(skipMissing&&values.some(missing))return;const k=JSON.stringify(values.map(v=>missing(v)?null:v));const first=seen.get(k);if(first!==undefined)out.push({row:i+1,first});else seen.set(k,i+1)});
  return out;
 }
+// Keep each reference record once and place its duplicate records immediately after it.
+export function duplicateDetailRows(f:Frame,pairs:{row:number;first:number}[]){
+ const groups=new Map<number,number[]>();
+ for(const {row,first} of pairs){const group=groups.get(first);if(group)group.push(row);else groups.set(first,[row])}
+ return [...groups].sort((a,b)=>a[0]-b[0]).flatMap(([first,rows])=>[first,...rows].map(row=>({row,reference:row===first?null:first,values:f.fields.map(c=>f.rows[row-1][c.key]??null)})));
+}
 export function outlierRows(a:{row:number;value:number}[],method:string,threshold:number){
  const valid=a.filter(x=>Number.isFinite(x.value)),n=valid.length,s=stats(valid.map(x=>x.value)),iqr=s.q1===null||s.q3===null?null:s.q3-s.q1;
  const base={n,q1:s.q1,median:s.median,q3:s.q3,iqr,mean:s.mean,sd:s.sd};
