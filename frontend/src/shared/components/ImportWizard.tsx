@@ -1,7 +1,7 @@
 import {ColumnChecklist} from './ColumnPicker';
 import {useDragAutoScroll} from './useDragAutoScroll';
 import {useEffect,useMemo,useRef,useState,type KeyboardEvent as ReactKeyboardEvent,type ClipboardEvent} from 'react';
-import {loadSheets,suggest,prepare,toFrame,width,columnName,dataStartRow,importColumns,type Sheet,type ImportRange} from './importTable';
+import {loadSheets,suggest,prepare,toFrame,trimSheetRows,width,columnName,dataStartRow,importColumns,type Sheet,type ImportRange} from './importTable';
 import type {Frame} from '../../features/analytics/engine';
 import {PageNav} from './ui';
 import './importWizard.css';
@@ -16,7 +16,7 @@ export default function ImportWizard({file,sourceLabel,initialSelection,preloade
  const [drag,setDrag]=useState<{start:CellPoint;end:CellPoint}|null>(null);
  const dragRef=useRef<{start:CellPoint;end:CellPoint}|null>(null);
  const tableRef=useRef<HTMLDivElement>(null),keyboardAnchor=useRef<CellPoint|null>(null),keyboardActive=useRef<CellPoint|null>(null);
- useEffect(()=>{let alive=true;setLoading(true);setError('');(preloadedSheets?Promise.resolve(preloadedSheets):loadSheets(file)).then(ss=>{if(alive){const i=initialSelection&&ss[initialSelection.sheetIndex]?initialSelection.sheetIndex:0;setSheets(ss);setIdx(i);setRange(initialSelection&&i===initialSelection.sheetIndex?initialSelection.range:suggest(ss[i].rows));setPage(0)}}).catch(e=>{if(alive)setError(e instanceof Error?e.message:'Không đọc được tệp.')}).finally(()=>{if(alive)setLoading(false)});return()=>{alive=false}},[file,initialSelection,preloadedSheets]);
+ useEffect(()=>{let alive=true;setLoading(true);setError('');(preloadedSheets?Promise.resolve(preloadedSheets):loadSheets(file)).then(loaded=>{if(alive){const ss=loaded.map(trimSheetRows);const i=initialSelection&&ss[initialSelection.sheetIndex]?initialSelection.sheetIndex:0;setSheets(ss);setIdx(i);setRange(initialSelection&&i===initialSelection.sheetIndex?{...initialSelection.range,lastRow:Math.min(initialSelection.range.lastRow,ss[i].rows.length)}:suggest(ss[i].rows));setPage(0)}}).catch(e=>{if(alive)setError(e instanceof Error?e.message:'Không đọc được tệp.')}).finally(()=>{if(alive)setLoading(false)});return()=>{alive=false}},[file,initialSelection,preloadedSheets]);
  const modalRef=useRef<HTMLDialogElement>(null);
  useEffect(()=>{const el=modalRef.current;if(el&&!el.open)el.showModal();return()=>{if(el?.open)el.close()}},[]);
  useEffect(()=>{if(range)setRangeText(address(range))},[range]);

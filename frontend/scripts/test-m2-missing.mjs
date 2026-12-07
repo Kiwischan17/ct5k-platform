@@ -48,6 +48,26 @@ const grouping=rowsToFrame('test','CSV',[['Nhóm','Giá trị'],['N/A',1],['NULL
 // Exercise the actual visual builder (the non-histogram branch does not use ECharts rendering).
 const urlOf=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
 const engineUrl=urlOf(code);
+
+// Importing a whole column must not turn physical sheet padding into missing observations.
+const importSource=fs.readFileSync(new URL('../src/shared/components/importTable.ts',import.meta.url),'utf8').replace("from '../../features/analytics/engine'","from '"+engineUrl+"'");
+const {prepare,toFrame,suggest,trimSheetRows}=await import(urlOf(ts.transpileModule(importSource,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText));
+const paddedSheet={name:'Sheet1',rows:[['Year','Value','Empty'],[2020,0],[2021,12],[],[2023,null],[2024,null],[null,' '],[]]};
+const wholeCol={header:1,headerRows:1,lastRow:8,firstCol:2,lastCol:2,hasHeader:true};
+assert.equal(suggest(paddedSheet.rows).lastRow,6);
+assert.equal(trimSheetRows(paddedSheet).rows.length,6);
+assert.equal(paddedSheet.rows.length,8);
+assert.deepEqual(prepare(paddedSheet.rows,wholeCol).data,[[0],[12],[null],[null],[null]]);
+const selectedFrame=toFrame('test',paddedSheet,wholeCol);
+assert.equal(selectedFrame.rows.length,5);
+assert.equal(profile(selectedFrame)[0].missing,3);
+assert.equal(profile(selectedFrame)[0].min,0);
+assert.equal(profile(toFrame('test',paddedSheet,{...wholeCol,firstCol:3,lastCol:3}))[0].missing,5);
+assert.equal(prepare(paddedSheet.rows,{...wholeCol,lastRow:3}).data.length,2);
+assert.throws(()=>prepare(paddedSheet.rows,{...wholeCol,header:7,hasHeader:false}),/Không có dòng dữ liệu/);
+assert.equal(prepare([['A'],[false],[0],['N/A'],[' ']],{...wholeCol,lastRow:5,firstCol:1,lastCol:1}).lastRow,4);
+console.log('M2 import used-range tests passed');
+
 const chartStub=urlOf("export const initialChart={type:'line',x:'',y:'',group:'',method:'none',title:'',color:'#005A9C',legend:true,labels:false,xTitle:'',yTitle:''};export const palette=['#005A9C','#60C1E5'];export function chartOption(){throw Error('Unexpected chart branch')}");
 const visualSource=fs.readFileSync(new URL('../src/features/analytics/visuals.ts',import.meta.url),'utf8').replace(/from '\.\/engine'/g,"from '"+engineUrl+"'").replace(/from '\.\/charts'/g,"from '"+chartStub+"'");
 const visualCode=ts.transpileModule(visualSource,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;

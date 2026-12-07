@@ -2,6 +2,9 @@ import {parseCSV,type Frame,canonicalCell,infer,type Field} from '../../features
 export type Sheet={name:string;rows:unknown[][]};
 export type ImportRange={header:number;headerRows:number;lastRow:number;firstCol:number;lastCol:number;hasHeader:boolean;dataStart?:number;selectedCols?:number[]};
 export const populated=(v:unknown)=>v!==null&&v!==undefined&&!(typeof v==='string'&&!v.trim());
+// Physical blank padding is not an observation. Scan all source columns, not just the imported ones.
+export function lastPopulatedRow(rows:unknown[][]){let end=rows.length;while(end>0&&!rows[end-1].some(populated))end--;return end}
+export function trimSheetRows(sheet:Sheet):Sheet{const end=lastPopulatedRow(sheet.rows);return end===sheet.rows.length?sheet:{...sheet,rows:sheet.rows.slice(0,end)}}
 export const columnName=(n:number)=>{let s='';for(;n>0;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s};
 export function width(rows:unknown[][]){return rows.reduce((max,row)=>Math.max(max,row.length),0)}
 export function suggest(rows:unknown[][]):ImportRange{
@@ -15,7 +18,7 @@ export function suggest(rows:unknown[][]):ImportRange{
   if(points>score){best=i;score=points}
  }
  // Only a suggestion. Never commit until the user confirms the range.
- return {header:best+1,headerRows:1,lastRow:rows.length,firstCol:1,lastCol:w,hasHeader:true};
+ return {header:best+1,headerRows:1,lastRow:lastPopulatedRow(rows),firstCol:1,lastCol:w,hasHeader:true};
 }
 export const dataStartRow=(r:ImportRange)=>r.dataStart??r.header+(r.hasHeader?r.headerRows:0);
 export function validate(rows:unknown[][],r:ImportRange){
@@ -32,18 +35,21 @@ export function prepare(rows:unknown[][],r:ImportRange){
  let label=base,i=2;while(used.has(label))label=base+' ('+i+++')';used.add(label);return label;
  });
  const start=dataStartRow(r)-1;
- const data=rows.slice(start,r.lastRow).map(row=>cols.map(c=>row[c]??null));
- return {headers,data,start};
+ // Limit the selection to the source's actual row extent, before projecting selected columns.
+ const lastRow=Math.min(r.lastRow,lastPopulatedRow(rows));
+ if(lastRow<=start)throw Error('Không có dòng dữ liệu trong phạm vi đã chọn.');
+ const data=rows.slice(start,lastRow).map(row=>cols.map(c=>row[c]??null));
+ return {headers,data,start,lastRow};
 }
 export function toFrame(name:string,sheet:Sheet,r:ImportRange):Frame{
  const p=prepare(sheet.rows,r);
- // Keep the explicit row interval even when all selected columns are blank in a row.
+ // Keep the effective row interval, even when all selected columns are blank in a row.
  const fields:Field[]=p.headers.map((label,i)=>({key:'c'+i,label,role:'dimension',kind:'text'}));
  if(p.data.length>50000||fields.length>150)throw Error('Giới hạn 50.000 dòng và 150 cột.');
  const rows=p.data.map(row=>Object.fromEntries(fields.map((c,i)=>[c.key,canonicalCell(row[i])])));
  for(const c of fields)c.kind=infer(rows,c.key);
- const f:Frame={name:name+' ('+sheet.name+')',source:name,fields,rows,notes:['Giữ tất cả hàng trong phạm vi đã xác nhận, kể cả hàng trống ở các cột được chọn.']};
- return {...f,notes:[...f.notes,'Phạm vi nhập: '+columnName(r.firstCol)+r.header+':'+columnName(r.lastCol)+r.lastRow+'. Cột nhập: '+importColumns(r).map(columnName).join(', ')+'. '+(r.hasHeader?'Tiêu đề '+r.headerRows+' hàng.':'Tên cột tự tạo.')+' Dữ liệu bắt đầu ở hàng '+dataStartRow(r)+'. Không tự điền ô gộp hay bỏ dòng chú thích.']};
+ const f:Frame={name:name+' ('+sheet.name+')',source:name,fields,rows,notes:['Giữ các hàng trong phạm vi dữ liệu thực tế, kể cả hàng trống ở các cột được chọn.']};
+ return {...f,notes:[...f.notes,'Phạm vi nhập: '+columnName(r.firstCol)+r.header+':'+columnName(r.lastCol)+p.lastRow+'. Cột nhập: '+importColumns(r).map(columnName).join(', ')+'. '+(r.hasHeader?'Tiêu đề '+r.headerRows+' hàng.':'Tên cột tự tạo.')+' Dữ liệu bắt đầu ở hàng '+dataStartRow(r)+'. Không tự điền ô gộp hay bỏ dòng chú thích.']};
 }
 export async function loadSheets(file:File):Promise<Sheet[]>{
  if(!file.size||file.size>20*1024*1024)throw Error('Tệp phải có dữ liệu và tối đa 20 MB.');
