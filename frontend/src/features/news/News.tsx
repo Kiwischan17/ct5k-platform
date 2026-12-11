@@ -1,6 +1,6 @@
 import ModuleArt from '../../shared/components/ModuleArt';
 import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
-import {Link, NavLink, useLocation, useSearchParams} from 'react-router-dom';
+import {Link, useLocation, useNavigate, useSearchParams} from 'react-router-dom';
 import {Glyph} from '../../shared/components/ui';
 import {industries, sources, topics, type SourceId, type Topic} from './catalog.mjs';
 import {
@@ -166,6 +166,8 @@ function Pulse({items}: {items: Article[]}) {
 
 export default function News() {
   const {pathname} = useLocation();
+  const navigate = useNavigate();
+  const activeTab = tabs.find(tab => tab.path === pathname.replace(/\/$/, '')) ?? tabs[0];
   const [params, setParams] = useSearchParams();
   const {items, checkedAt, liveSources, status, refresh} = useFeed();
   const [user, setUser] = useState(readState);
@@ -253,7 +255,13 @@ export default function News() {
       {section === 'analytics' ? <Pulse items={items}/> : <div className="ct-news-art" aria-hidden="true"><ModuleArt kind="news"/></div>}
     </div>
     <nav className="mk-nav" aria-label="Điều hướng thị trường">
-      {tabs.map(tab => <NavLink key={tab.path} to={tab.path} end><Glyph name={tab.icon}/>{tab.label}</NavLink>)}
+      <div className="mk-nav-select">
+        <span className="mk-nav-leading" aria-hidden="true"><Glyph name={activeTab.icon}/></span>
+        <select aria-label="Chọn mục tin tức" value={activeTab.path} onChange={event => navigate(event.target.value)}>
+          {tabs.map(tab => <option key={tab.path} value={tab.path}>{tab.label}</option>)}
+        </select>
+        <span className="mk-nav-chevron" aria-hidden="true"><Glyph name="expand_more"/></span>
+      </div>
     </nav>
     <div className="mk-status">
       <p role="status"><span className={status === 'live' ? 'mk-live' : ''}/>{feedState}</p>

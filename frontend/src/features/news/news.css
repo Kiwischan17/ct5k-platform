@@ -20,11 +20,16 @@
 .mk-pulse-bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; gap: .23rem; height: 3rem; }
 .mk-pulse-bars span { background: #66b5dd; display: block; border-radius: .2rem .2rem 0 0; }
 .mk-pulse-bars span:last-child { background: var(--color-ocean); }
-.mk-nav { display: flex; gap: .45rem; min-width: 0; overflow-x: auto; scrollbar-width: thin; border-bottom: 1px solid var(--line); }
-.mk-nav a { display: inline-flex; flex: none; align-items: center; gap: .4rem; padding: .7rem .65rem; white-space: nowrap; font-size: .9rem; font-weight: 600; border-bottom: 2px solid transparent; }
-.mk-nav a:first-child { padding-left: .25rem; }
-.mk-nav a:focus-visible { outline-offset: -3px; }
-.mk-nav a.active { color: var(--color-ocean); border-color: var(--color-ocean); }
+.mk-nav { display: flex; align-items: center; min-width: 0; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+.mk-nav-select { position: relative; width: 15rem; max-width: 100%; color: var(--ct-accent-foreground); }
+.mk-nav-select select { appearance: none; width: 100%; min-height: 2.65rem; padding: .55rem 2.25rem .55rem 2.3rem; border: 1px solid var(--ct-border); border-radius: .65rem; background: var(--ct-active); color: var(--ct-accent-foreground); font: 600 .9rem/1.4 var(--font-ui); cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease; }
+.mk-nav-select select:hover { border-color: var(--ct-light-accent); }
+.mk-nav-select select:focus-visible { outline: 2px solid var(--ct-accent-foreground); outline-offset: 2px; }
+.mk-nav-select option { background: var(--ct-panel); color: var(--ct-text); }
+.mk-nav-leading, .mk-nav-chevron { position: absolute; top: 50%; transform: translateY(-50%); display: grid; place-items: center; pointer-events: none; }
+.mk-nav-leading { left: .75rem; }
+.mk-nav-chevron { right: .7rem; }
+@media (prefers-reduced-motion: reduce) { .mk-nav-select select { transition: none; } }
 .mk-nav .glyph, .mk-button .glyph, .mk-inline .glyph { font-size: 1.1rem; }
 .mk-status { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; margin: .35rem 0 .6rem; }
 .mk-status p { display: flex; align-items: center; gap: .35rem; color: var(--muted); font-size: .82rem; }
@@ -177,8 +182,8 @@
 @media (max-width: 38rem) {
   .mk-grid { grid-template-columns: minmax(0, 1fr); }
   .mk-hero { padding-bottom: .7rem; }
-  .mk-nav { gap: .35rem; }
-  .mk-nav a { min-height: 2.7rem; padding: .45rem .35rem; font-size: .82rem; }
+  .mk-nav-select { width: 100%; }
+  .mk-nav-select select { min-height: 2.7rem; font-size: .875rem; }
   .mk-feed-title { margin-top: .85rem; }
   .mk-filter-top .mk-search { flex-basis: 7rem; }
   .mk-search { padding-inline: .45rem; gap: .2rem; }
